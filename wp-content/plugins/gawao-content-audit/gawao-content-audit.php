@@ -3,7 +3,7 @@
  * Plugin Name: Gawao SEO Content Audit
  * Plugin URI: https://gawao.com
  * Description: Track Google Search Console index status and 28-day search traffic per post, identify zombie/unindexed posts, run 1-click SEO actions (Noindex, Draft, GSC Inspect), and get Gemini AI content improvement recommendations.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: กาเหว่า
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GAWAO_AUDIT_VERSION', '1.2.0' );
+define( 'GAWAO_AUDIT_VERSION', '1.2.1' );
 define( 'GAWAO_AUDIT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GAWAO_AUDIT_URL', plugin_dir_url( __FILE__ ) );
 define( 'GAWAO_AUDIT_BASENAME', plugin_basename( __FILE__ ) );

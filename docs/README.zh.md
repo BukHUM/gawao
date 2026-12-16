@@ -15,7 +15,7 @@
 | 產品名稱 | 類型 | 版本 | 核心特色 | 下載 |
 |---|---|---|---|---|
 | **[Gawao](../wp-content/themes/gawao/)** | 佈景主題 | `1.2.6` | 支援 6 語系的科技新聞與學習中心佈景主題：6 區雜誌首頁、YouTube 教學影片系統、Smart AdSense、Gawao Security Lite、深色模式與 Polylang 支援 | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-v1.2.6/gawao-v1.2.6.zip) |
-| **[Gawao SEO Content Audit](../wp-content/plugins/gawao-content-audit/)** | 外掛 | `1.2.0` | 追蹤每篇文章的 Google Search Console 索引狀態與 28 天搜尋流量、找出未索引文章、一鍵執行 SEO 操作並取得 Gemini AI 優化建議 | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.2.0/gawao-content-audit-v1.2.0.zip) |
+| **[Gawao SEO Content Audit](../wp-content/plugins/gawao-content-audit/)** | 外掛 | `1.2.1` | 追蹤每篇文章的 Google Search Console 索引狀態與 28 天搜尋流量、找出未索引文章、一鍵執行 SEO 操作並取得 Gemini AI 優化建議 | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.2.1/gawao-content-audit-v1.2.1.zip) |
 | **[Gawao Site Auditor](../wp-content/plugins/gawao-site-auditor/)** | 外掛 | `1.0.1` | 網站內外全面檢測：Cloudflare 快取/TTFB、PageSpeed Insights、資料庫 Autoload 清理、安全性強化、核心檔案校驗與 Telegram/Email 通知 | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.0.1/gawao-site-auditor-v1.0.1.zip) |
 
 > **提示：** 請務必從 **[GitHub Releases](https://github.com/BukHUM/gawao/releases)** 下載 `.zip` 安裝檔（不要點選綠色 `Code → Download ZIP`），才能直接於 WordPress 後台順利安裝。

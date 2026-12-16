@@ -351,7 +351,7 @@ class Gawao_Audit_Admin_UI {
 		<div class="wrap gawao-audit-wrap">
 			<div class="gawao-audit-header">
 				<div>
-					<h1><?php echo esc_html( self::t( 'SEO Content Audit' ) ); ?></h1>
+					<h1><?php echo esc_html( self::t( 'SEO Content Audit' ) ); ?> <span class="gawao-version-pill">v<?php echo esc_html( GAWAO_AUDIT_VERSION ); ?></span></h1>
 					<p class="gawao-audit-sub"><?php echo esc_html( self::t( 'Google Search Console Indexing, 28-Day Search Traffic & Gemini AI Recommendations' ) ); ?></p>
 				</div>
 				<div class="gawao-audit-header-nav">

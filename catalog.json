@@ -30,7 +30,7 @@
       "type": "plugin",
       "name": "Gawao SEO Content Audit",
       "tagline": "Track Google Search Console index status & 28-day search traffic per post, spot zombie/unindexed posts, run 1-click SEO actions, and get Gemini AI recommendations.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "released_at": "2026-12-16",
       "requires_wp": "6.0",
       "tested_up_to": "7.2",
@@ -38,10 +38,10 @@
       "author": "Gawao",
       "author_url": "https://gawao.com",
       "homepage": "https://gawao.com/free-gawao-seo-content-audit-wordpress-plugin/",
-      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.2.0/gawao-content-audit-v1.2.0.zip",
+      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.2.1/gawao-content-audit-v1.2.1.zip",
       "sections": {
         "description": "<p>Track Google Search Console index status and 28-day search traffic per post, identify zombie/unindexed posts, run 1-click SEO actions (Noindex, Draft, GSC Inspect), and get Gemini AI content improvement recommendations.</p><h4>Preview Screenshots</h4><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-content-audit-dashboard.webp\" alt=\"Gawao SEO Content Audit Dashboard\" width=\"480\" style=\"max-width:100%;height:auto;\" /></p><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-content-audit-ai-cron.webp\" alt=\"Gawao SEO Content Audit Gemini AI Recommendations &amp; Cron\" width=\"480\" style=\"max-width:100%;height:auto;\" /></p>",
-        "changelog": "<h4>1.2.0 (2026-12-16)</h4><ul><li>Initial public release on GitHub with GSC 28-day sync, 1-click SEO actions, and Gemini AI recommendations.</li></ul>"
+        "changelog": "<h4>1.2.1 (2026-12-16)</h4><ul><li>Add crisp version pill badge next to the SEO Content Audit header.</li><li>Fix vertical alignment of Dashicons inside action buttons.</li></ul><h4>1.2.0 (2026-12-16)</h4><ul><li>Initial public release on GitHub with GSC 28-day sync, 1-click SEO actions, and Gemini AI recommendations.</li></ul>"
       }
     },
     "gawao-site-auditor": {
