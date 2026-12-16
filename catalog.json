@@ -1,68 +1,68 @@
-﻿{
-    "schema_version":  1,
-    "suite":  "Gawao Suite",
-    "homepage":  "https://gawao.com",
-    "repository":  "https://github.com/BukHUM/gawao",
-    "updated_at":  "2026-12-16",
-    "products":  {
-                     "gawao":  {
-                                   "slug":  "gawao",
-                                   "type":  "theme",
-                                   "name":  "Gawao",
-                                   "tagline":  "Modern 6-language tech news \u0026 learning hub WordPress theme with 6-zone Magazine homepage, YouTube tutorial system, Smart AdSense, Gawao Security Lite, Dark Mode, and Polylang support.",
-                                   "version":  "1.2.6",
-                                   "released_at":  "2026-12-16",
-                                   "requires_wp":  "6.0",
-                                   "tested_up_to":  "6.9",
-                                   "requires_php":  "7.4",
-                                   "author":  "Gawao",
-                                   "author_url":  "https://gawao.com",
-                                   "homepage":  "https://github.com/BukHUM/gawao",
-                                   "download_url":  "https://github.com/BukHUM/gawao/releases/download/gawao-v1.2.6/gawao-v1.2.6.zip",
-                                   "sections":  {
-                                                    "description":  "Gawao is a modern 6-language tech news \u0026 learning hub WordPress theme featuring a 6-zone Magazine + Learning Hub homepage, YouTube tutorial video system, Smart AdSense slots, Gawao Security Lite, built-in Dark Mode, automatic Table of Contents, and full Polylang 6-language support.",
-                                                    "changelog":  "\u003ch4\u003e1.2.6 (2026-12-16)\u003c/h4\u003e\u003cul\u003e\u003cli\u003eLatest Gawao Theme v1.2.6 with 6-zone Magazine + Learning Hub, YouTube tutorial video support, Smart AdSense, Gawao Security Lite, and native GitHub Auto-Updater.\u003c/li\u003e\u003c/ul\u003e"
-                                                }
-                               },
-                     "gawao-content-audit":  {
-                                                 "slug":  "gawao-content-audit",
-                                                 "plugin_file":  "gawao-content-audit/gawao-content-audit.php",
-                                                 "type":  "plugin",
-                                                 "name":  "Gawao SEO Content Audit",
-                                                 "tagline":  "Track Google Search Console index status \u0026 28-day search traffic per post, spot zombie/unindexed posts, run 1-click SEO actions, and get Gemini AI recommendations.",
-                                                 "version":  "1.2.0",
-                                                 "released_at":  "2026-12-16",
-                                                 "requires_wp":  "6.0",
-                                                 "tested_up_to":  "6.9",
-                                                 "requires_php":  "7.4",
-                                                 "author":  "Gawao",
-                                                 "author_url":  "https://gawao.com",
-                                                 "homepage":  "https://gawao.com/free-gawao-seo-content-audit-wordpress-plugin/",
-                                                 "download_url":  "https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.2.0/gawao-content-audit-v1.2.0.zip",
-                                                 "sections":  {
-                                                                  "description":  "Track Google Search Console index status and 28-day search traffic per post, identify zombie/unindexed posts, run 1-click SEO actions (Noindex, Draft, GSC Inspect), and get Gemini AI content improvement recommendations.",
-                                                                  "changelog":  "\u003ch4\u003e1.2.0 (2026-12-16)\u003c/h4\u003e\u003cul\u003e\u003cli\u003eInitial public release on GitHub with GSC 28-day sync, 1-click SEO actions, and Gemini AI recommendations.\u003c/li\u003e\u003c/ul\u003e"
-                                                              }
-                                             },
-                     "gawao-site-auditor":  {
-                                                "slug":  "gawao-site-auditor",
-                                                "plugin_file":  "gawao-site-auditor/gawao-site-auditor.php",
-                                                "type":  "plugin",
-                                                "name":  "Gawao Site Auditor",
-                                                "tagline":  "Comprehensive Inside-Out \u0026 Outside-In WordPress Site Auditor: Performance, Cloudflare Cache/TTFB, PageSpeed Insights, DB Autoload, Security Hardening, and Telegram/Email Alerts.",
-                                                "version":  "1.0.0",
-                                                "released_at":  "2026-12-16",
-                                                "requires_wp":  "6.0",
-                                                "tested_up_to":  "6.9",
-                                                "requires_php":  "7.4",
-                                                "author":  "Gawao",
-                                                "author_url":  "https://gawao.com",
-                                                "homepage":  "https://github.com/BukHUM/gawao",
-                                                "download_url":  "https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.0.0/gawao-site-auditor-v1.0.0.zip",
-                                                "sections":  {
-                                                                 "description":  "Comprehensive WordPress Site Auditor (Inside-Out \u0026 Outside-In): Performance, Cloudflare Cache \u0026 TTFB, PageSpeed Insights, DB Autoload \u0026 Cleanup, Security Hardening, Core Checksums, Theme/Plugin Source Code Static Analysis, PHP Error Log Watcher, Technical SEO, and Scheduled Telegram/Email Alerts.",
-                                                                 "changelog":  "\u003ch4\u003e1.0.0 (2026-12-16)\u003c/h4\u003e\u003cul\u003e\u003cli\u003eInitial public release on GitHub.\u003c/li\u003e\u003c/ul\u003e"
-                                                             }
-                                            }
-                 }
+{
+  "schema_version": 1,
+  "suite": "Gawao Suite",
+  "homepage": "https://gawao.com",
+  "repository": "https://github.com/BukHUM/gawao",
+  "updated_at": "2026-12-16",
+  "products": {
+    "gawao": {
+      "slug": "gawao",
+      "type": "theme",
+      "name": "Gawao",
+      "tagline": "Modern 6-language tech news & learning hub WordPress theme with 6-zone Magazine homepage, YouTube tutorial system, Smart AdSense, Gawao Security Lite, Dark Mode, and Polylang support.",
+      "version": "1.2.6",
+      "released_at": "2026-12-16",
+      "requires_wp": "6.0",
+      "tested_up_to": "6.9",
+      "requires_php": "7.4",
+      "author": "Gawao",
+      "author_url": "https://gawao.com",
+      "homepage": "https://github.com/BukHUM/gawao",
+      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-v1.2.6/gawao-v1.2.6.zip",
+      "sections": {
+        "description": "Gawao is a modern 6-language tech news & learning hub WordPress theme featuring a 6-zone Magazine + Learning Hub homepage, YouTube tutorial video system, Smart AdSense slots, Gawao Security Lite, built-in Dark Mode, automatic Table of Contents, and full Polylang 6-language support.",
+        "changelog": "<h4>1.2.6 (2026-12-16)</h4><ul><li>Latest Gawao Theme v1.2.6 with 6-zone Magazine + Learning Hub, YouTube tutorial video support, Smart AdSense, Gawao Security Lite, and native GitHub Auto-Updater.</li></ul>"
+      }
+    },
+    "gawao-content-audit": {
+      "slug": "gawao-content-audit",
+      "plugin_file": "gawao-content-audit/gawao-content-audit.php",
+      "type": "plugin",
+      "name": "Gawao SEO Content Audit",
+      "tagline": "Track Google Search Console index status & 28-day search traffic per post, spot zombie/unindexed posts, run 1-click SEO actions, and get Gemini AI recommendations.",
+      "version": "1.2.0",
+      "released_at": "2026-12-16",
+      "requires_wp": "6.0",
+      "tested_up_to": "6.9",
+      "requires_php": "7.4",
+      "author": "Gawao",
+      "author_url": "https://gawao.com",
+      "homepage": "https://gawao.com/free-gawao-seo-content-audit-wordpress-plugin/",
+      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.2.0/gawao-content-audit-v1.2.0.zip",
+      "sections": {
+        "description": "Track Google Search Console index status and 28-day search traffic per post, identify zombie/unindexed posts, run 1-click SEO actions (Noindex, Draft, GSC Inspect), and get Gemini AI content improvement recommendations.",
+        "changelog": "<h4>1.2.0 (2026-12-16)</h4><ul><li>Initial public release on GitHub with GSC 28-day sync, 1-click SEO actions, and Gemini AI recommendations.</li></ul>"
+      }
+    },
+    "gawao-site-auditor": {
+      "slug": "gawao-site-auditor",
+      "plugin_file": "gawao-site-auditor/gawao-site-auditor.php",
+      "type": "plugin",
+      "name": "Gawao Site Auditor",
+      "tagline": "Comprehensive Inside-Out & Outside-In WordPress Site Auditor: Performance, Cloudflare Cache/TTFB, PageSpeed Insights, DB Autoload, Security Hardening, and Telegram/Email Alerts.",
+      "version": "1.0.1",
+      "released_at": "2026-12-16",
+      "requires_wp": "6.0",
+      "tested_up_to": "6.9",
+      "requires_php": "7.4",
+      "author": "Gawao",
+      "author_url": "https://gawao.com",
+      "homepage": "https://github.com/BukHUM/gawao",
+      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.0.1/gawao-site-auditor-v1.0.1.zip",
+      "sections": {
+        "description": "Comprehensive WordPress Site Auditor (Inside-Out & Outside-In): Performance, Cloudflare Cache & TTFB, PageSpeed Insights, DB Autoload & Cleanup, Security Hardening, Core Checksums, Theme/Plugin Source Code Static Analysis, PHP Error Log Watcher, Technical SEO, and Scheduled Telegram/Email Alerts.",
+        "changelog": "<h4>1.0.1 (2026-12-16)</h4><ul><li>Fix vertical alignment of the search Dashicon inside the Run Full Audit Now button.</li></ul><h4>1.0.0 (2026-12-16)</h4><ul><li>Initial public release on GitHub.</li></ul>"
+      }
+    }
+  }
 }

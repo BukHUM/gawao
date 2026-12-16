@@ -36,14 +36,31 @@
 }
 .gawao-sa-sub { margin: 4px 0 0; font-size: 13px; color: #64748b; }
 .gawao-sa-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.wp-core-ui .gawao-sa-actions .button,
 .gawao-sa-actions .button {
 	display: inline-flex;
 	align-items: center;
+	justify-content: center;
 	gap: 6px;
 	min-height: 36px;
 	padding: 0 15px;
 	border-radius: 9px;
 	font-weight: 600;
+	line-height: 1.2;
+}
+.gawao-sa-actions .button .dashicons {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	line-height: 1;
+	margin: 0;
+	vertical-align: middle;
+}
+.gawao-sa-actions .button .dashicons::before {
+	line-height: 1;
 }
 
 /* Tabs */
