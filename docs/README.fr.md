@@ -14,7 +14,7 @@ Dépôt open-source officiel de la **Gawao WordPress Suite** par [gawao.com](htt
 
 | Produit | Type | Version | Points forts | Téléchargement |
 |---|---|---|---|---|
-| **[Gawao](../wp-content/themes/gawao/)** | Thème | `1.0.0` | Thème blog & actualités minimaliste, Mode Sombre intégré, sommaire automatique, barre de progression de lecture, zéro dépendance CDN externe | [Télécharger ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-v1.0.0/gawao.zip) |
+| **[Gawao](../wp-content/themes/gawao/)** | Thème | `1.2.6` | Thème actualités tech & Learning Hub 6 langues : accueil Magazine 6 zones, système de tutoriels vidéo YouTube, Smart AdSense, Gawao Security Lite, Mode Sombre & Polylang | [Télécharger ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-v1.2.6/gawao.zip) |
 | **[Gawao SEO Content Audit](../wp-content/plugins/gawao-content-audit/)** | Extension | `1.2.0` | Suivi de l'indexation Google Search Console et du trafic 28 jours par article, détection des pages non indexées, actions SEO en 1 clic et recommandations Gemini IA | [Télécharger ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.2.0/gawao-content-audit.zip) |
 | **[Gawao Site Auditor](../wp-content/plugins/gawao-site-auditor/)** | Extension | `1.0.0` | Audit complet du site : Cache Cloudflare/TTFB, PageSpeed Insights, nettoyage DB Autoload, durcissement sécurité, intégrité des fichiers Core et alertes Telegram/E-mail | [Télécharger ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.0.0/gawao-site-auditor.zip) |
 
