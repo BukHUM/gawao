@@ -1,0 +1,331 @@
+# Copyright (C) 2026 Gawao
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Gawao 1.0.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: gawao\n"
+
+msgid "&copy; %1$s %2$s. All rights reserved."
+msgstr ""
+
+msgid "1 Column (List)"
+msgstr ""
+
+msgid "2 Columns"
+msgstr ""
+
+msgid "3 Columns"
+msgstr ""
+
+msgid "A clean summary callout box for highlighting main article points."
+msgstr ""
+
+msgid "About the Author"
+msgstr ""
+
+msgid "Accent Callout"
+msgstr ""
+
+msgid "Add widgets to appear in this footer column."
+msgstr ""
+
+msgid "Appears on the homepage, archives, and single posts when sidebar is enabled."
+msgstr ""
+
+msgid "Back to Homepage"
+msgstr ""
+
+msgid "Back to top"
+msgstr ""
+
+msgid "Breadcrumb"
+msgstr ""
+
+msgid "Clean Light"
+msgstr ""
+
+msgid "Close menu"
+msgstr ""
+
+msgid "Close search"
+msgstr ""
+
+msgid "Colors & Dark Mode"
+msgstr ""
+
+msgid "Comments"
+msgstr ""
+
+msgid "Comments are closed."
+msgstr ""
+
+msgid "Cons"
+msgstr ""
+
+msgid "Copied!"
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Copyright Text"
+msgstr ""
+
+msgid "Dark Mode"
+msgstr ""
+
+msgid "Default Color Scheme"
+msgstr ""
+
+msgid "Display Site Title beside Logo"
+msgstr ""
+
+msgid "Easy to configure and customize"
+msgstr ""
+
+msgid "Excerpt Length (words)"
+msgstr ""
+
+msgid "Fast performance and clean layout"
+msgstr ""
+
+msgid "Featured"
+msgstr ""
+
+msgid "Follow Visitor System Preference"
+msgstr ""
+
+msgid "Footer"
+msgstr ""
+
+msgid "Footer Column %d"
+msgstr ""
+
+msgid "Footer Copyright Menu"
+msgstr ""
+
+msgid "Footer Menu"
+msgstr ""
+
+msgid "Gawao Editorial"
+msgstr ""
+
+msgid "Gawao Theme Options"
+msgstr ""
+
+msgid "Header & Navigation"
+msgstr ""
+
+msgid "Hide table of contents"
+msgstr ""
+
+msgid "Highlight practical steps or key takeaways for busy readers."
+msgstr ""
+
+msgid "Home"
+msgstr ""
+
+msgid "Homepage & Archive Layout"
+msgstr ""
+
+msgid "It looks like nothing was found at this location. Try searching for what you need."
+msgstr ""
+
+msgid "Keep each bullet concise and scannable."
+msgstr ""
+
+msgid "Key Takeaways"
+msgstr ""
+
+msgid "Key Takeaways Box"
+msgstr ""
+
+msgid "Light Mode"
+msgstr ""
+
+msgid "Mention who might need an alternative"
+msgstr ""
+
+msgid "Mobile Navigation"
+msgstr ""
+
+msgid "Mobile Navigation Menu"
+msgstr ""
+
+msgid "Newer Comments"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "Next Article"
+msgstr ""
+
+msgid "Note any trade-offs or limitations here"
+msgstr ""
+
+msgid "Nothing Found"
+msgstr ""
+
+msgid "Older Comments"
+msgstr ""
+
+msgid "Open menu"
+msgstr ""
+
+msgid "Open search"
+msgstr ""
+
+msgid "Optional custom copyright text. Supports {year} and {sitename}."
+msgstr ""
+
+msgid "Page Not Found"
+msgstr ""
+
+msgid "Page links"
+msgstr ""
+
+msgid "Pages:"
+msgstr ""
+
+msgid "Pill Outline"
+msgstr ""
+
+msgid "Pinned"
+msgstr ""
+
+msgid "Post Grid Columns (Desktop)"
+msgstr ""
+
+msgid "Post pages"
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "Previous Article"
+msgstr ""
+
+msgid "Primary Accent Color"
+msgstr ""
+
+msgid "Primary Navigation"
+msgstr ""
+
+msgid "Primary Sidebar"
+msgstr ""
+
+msgid "Privacy Policy"
+msgstr ""
+
+msgid "Pros"
+msgstr ""
+
+msgid "Pros and Cons Comparison"
+msgstr ""
+
+msgid "Related Articles"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Search Articles"
+msgstr ""
+
+msgid "Search Results"
+msgstr ""
+
+msgid "Search Results for: %s"
+msgstr ""
+
+msgid "Search articles&hellip;"
+msgstr ""
+
+msgid "Search for:"
+msgstr ""
+
+msgid "Search site"
+msgstr ""
+
+msgid "Show Author Bio Box"
+msgstr ""
+
+msgid "Show Automatic Table of Contents"
+msgstr ""
+
+msgid "Show Breadcrumbs"
+msgstr ""
+
+msgid "Show Dark Mode Toggle in Header"
+msgstr ""
+
+msgid "Show Estimated Reading Time"
+msgstr ""
+
+msgid "Show Featured Hero Post on Homepage"
+msgstr ""
+
+msgid "Show Reading Progress Bar"
+msgstr ""
+
+msgid "Show Related Posts"
+msgstr ""
+
+msgid "Show Search Button in Header"
+msgstr ""
+
+msgid "Show Sidebar on Homepage & Archives"
+msgstr ""
+
+msgid "Show Sidebar on Single Posts"
+msgstr ""
+
+msgid "Show Sidebar on Static Pages"
+msgstr ""
+
+msgid "Show table of contents"
+msgstr ""
+
+msgid "Single Post & Page"
+msgstr ""
+
+msgid "Skip to content"
+msgstr ""
+
+msgid "Sorry, no articles matched your search keywords. Please try again with different terms."
+msgstr ""
+
+msgid "Summarize the most important insight from your article here."
+msgstr ""
+
+msgid "Switch to dark mode"
+msgstr ""
+
+msgid "Switch to light mode"
+msgstr ""
+
+msgid "Table of Contents"
+msgstr ""
+
+msgid "Tags"
+msgstr ""
+
+msgid "The page you are looking for may have been moved, deleted, or never existed."
+msgstr ""
+
+msgid "Theme: Gawao by %s"
+msgstr ""
+
+msgid "Two-column comparison layout ideal for product reviews and guides."
+msgstr ""
+
+msgid "Updated %s"
+msgstr ""
+
+msgid "Written by"
+msgstr ""
+

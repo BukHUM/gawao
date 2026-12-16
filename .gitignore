@@ -1,0 +1,46 @@
+# ==============================================================================
+# Gawao WordPress Suite — Whitelist .gitignore
+# ==============================================================================
+# Local workspace is a full Laragon WordPress installation.
+# Ignore everything by default so WordPress core, third-party plugins, uploads,
+# and secrets can NEVER be committed to this public repository.
+# ==============================================================================
+
+/*
+
+# --- Root Suite Files ---
+!/.gitignore
+!/README.md
+!/LICENSE
+!/catalog.json
+!/core/
+!/tools/
+
+# --- WordPress Content (Gawao Theme & Plugins Only) ---
+!/wp-content/
+/wp-content/*
+
+!/wp-content/themes/
+/wp-content/themes/*
+!/wp-content/themes/gawao/
+
+!/wp-content/plugins/
+/wp-content/plugins/*
+!/wp-content/plugins/gawao-content-audit/
+!/wp-content/plugins/gawao-site-auditor/
+
+# --- Always Ignore Everywhere (Safety Net) ---
+.env
+.env.*
+secret.txt
+appassword.txt
+*tonkla-api-for-web-*.json
+wp-config.php
+.htaccess
+node_modules/
+vendor/
+dist/
+*.zip
+*.log
+.DS_Store
+Thumbs.db

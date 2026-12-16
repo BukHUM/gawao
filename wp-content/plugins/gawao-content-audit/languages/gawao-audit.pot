@@ -1,0 +1,602 @@
+# Copyright (C) 2026 Gawao
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Gawao SEO Content Audit 1.2.0\n"
+"Report-Msgid-Bugs-To: https://gawao.com\n"
+"POT-Creation-Date: 2026-12-12 03:50+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: gawao-audit\n"
+
+msgid "Content Audit"
+msgstr ""
+
+msgid "SEO Content Audit"
+msgstr ""
+
+msgid "Google Search Console Indexing, 28-Day Search Traffic & Gemini AI Recommendations"
+msgstr ""
+
+msgid "Dashboard"
+msgstr ""
+
+msgid "Settings & Setup Guide"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Plugin by"
+msgstr ""
+
+msgid "Gawao"
+msgstr ""
+
+msgid "Google Index"
+msgstr ""
+
+msgid "28d Search"
+msgstr ""
+
+msgid "Indexed"
+msgstr ""
+
+msgid "Not Indexed"
+msgstr ""
+
+msgid "Error"
+msgstr ""
+
+msgid "Unchecked"
+msgstr ""
+
+msgid "Configured"
+msgstr ""
+
+msgid "Keep & Refresh"
+msgstr ""
+
+msgid "Fix Title / CTR"
+msgstr ""
+
+msgid "Boost Index"
+msgstr ""
+
+msgid "Merge Post"
+msgstr ""
+
+msgid "Noindex / Prune"
+msgstr ""
+
+msgid "Connect Google Search Console to start auditing"
+msgstr ""
+
+msgid "Add your GSC Property URL and Service Account JSON in Settings to sync 28-day search traffic and check Google index status automatically."
+msgstr ""
+
+msgid "Open Settings & Setup Guide"
+msgstr ""
+
+msgid "Published Posts"
+msgstr ""
+
+msgid "unchecked"
+msgstr ""
+
+msgid "Indexed in Google"
+msgstr ""
+
+msgid "Verdict: PASS"
+msgstr ""
+
+msgid "Zombie (Not Indexed & 0 Traffic)"
+msgstr ""
+
+msgid "Candidates to refresh / noindex / prune"
+msgstr ""
+
+msgid "All Not Indexed"
+msgstr ""
+
+msgid "Waiting / Crawled / Excluded"
+msgstr ""
+
+msgid "Low CTR Opportunities"
+msgstr ""
+
+msgid "Indexed, 50+ Imp, CTR < 1.5%"
+msgstr ""
+
+msgid "Sync 28d Traffic (GSC)"
+msgstr ""
+
+msgid "Inspect Next 15 URLs"
+msgstr ""
+
+msgid "Daily Inspection Quota:"
+msgstr ""
+
+msgid "Last traffic sync:"
+msgstr ""
+
+msgid "All Languages"
+msgstr ""
+
+msgid "Sort: Publish Date"
+msgstr ""
+
+msgid "Sort: 28d Clicks"
+msgstr ""
+
+msgid "Sort: 28d Impressions"
+msgstr ""
+
+msgid "Sort: Avg Position"
+msgstr ""
+
+msgid "High → Low / Newest"
+msgstr ""
+
+msgid "Low → High / Oldest"
+msgstr ""
+
+msgid "Search title..."
+msgstr ""
+
+msgid "Filter"
+msgstr ""
+
+msgid "Auto-Inspect:"
+msgstr ""
+
+msgid "Auto-Submit Index:"
+msgstr ""
+
+msgid "ON"
+msgstr ""
+
+msgid "OFF"
+msgstr ""
+
+msgid "Every 15 min"
+msgstr ""
+
+msgid "Hourly"
+msgstr ""
+
+msgid "Every 6h"
+msgstr ""
+
+msgid "Twice daily"
+msgstr ""
+
+msgid "Daily"
+msgstr ""
+
+msgid "URLs/run"
+msgstr ""
+
+msgid "Indexing Quota Today:"
+msgstr ""
+
+msgid "Next Auto-Run:"
+msgstr ""
+
+msgid "Last Auto-Run:"
+msgstr ""
+
+msgid "inspected"
+msgstr ""
+
+msgid "submitted"
+msgstr ""
+
+msgid "Submit Unindexed Batch"
+msgstr ""
+
+msgid "Schedule Settings →"
+msgstr ""
+
+msgid "WP-Cron Health Check"
+msgstr ""
+
+msgid "Check wp-cron.php"
+msgstr ""
+
+msgid "Run Auto-Batch Now"
+msgstr ""
+
+msgid "Ready"
+msgstr ""
+
+msgid "Needs Attention"
+msgstr ""
+
+msgid "External Cron Mode"
+msgstr ""
+
+msgid "WP-Cron is enabled in WordPress and scheduled properly."
+msgstr ""
+
+msgid "DISABLE_WP_CRON is set to true in wp-config.php. Make sure your hosting Server Cron (cPanel / Plesk / crontab) runs wp-cron.php every 15 minutes."
+msgstr ""
+
+msgid "Scheduled cron event appears overdue. Click \"Check wp-cron.php\" below or configure a Server Cron."
+msgstr ""
+
+msgid "Auto-Inspect is currently disabled."
+msgstr ""
+
+msgid "Recommended Server Cron Command (Optional for 100% reliability):"
+msgstr ""
+
+msgid "Could not reach wp-cron.php (%s) — please set up a Server Cron on your hosting panel."
+msgstr ""
+
+msgid "wp-cron.php is reachable & ready (HTTP %d)!"
+msgstr ""
+
+msgid "Note: DISABLE_WP_CRON is true — make sure your Server Cron triggers it."
+msgstr ""
+
+msgid "wp-cron.php returned HTTP %d (possibly blocked by Firewall / Cloudflare / Basic Auth). Consider setting up a Server Cron."
+msgstr ""
+
+msgid "Auto-batch finished: %1$d inspected, %2$d submitted"
+msgstr ""
+
+msgid "Article"
+msgstr ""
+
+msgid "Google Index Status"
+msgstr ""
+
+msgid "28d Search Traffic"
+msgstr ""
+
+msgid "AI Verdict"
+msgstr ""
+
+msgid "Actions"
+msgstr ""
+
+msgid "No posts match the current filter."
+msgstr ""
+
+msgid "Published:"
+msgstr ""
+
+msgid "View"
+msgstr ""
+
+msgid "Checked:"
+msgstr ""
+
+msgid "Submitted:"
+msgstr ""
+
+msgid "clicks"
+msgstr ""
+
+msgid "imp"
+msgstr ""
+
+msgid "Pos:"
+msgstr ""
+
+msgid "Showing page"
+msgstr ""
+
+msgid "of"
+msgstr ""
+
+msgid "posts"
+msgstr ""
+
+msgid "Inspect Google Index now"
+msgstr ""
+
+msgid "Submit URL to Google Indexing API"
+msgstr ""
+
+msgid "Get Gemini AI SEO Recommendation"
+msgstr ""
+
+msgid "Open in Google Search Console"
+msgstr ""
+
+msgid "Set to noindex (Rank Math)"
+msgstr ""
+
+msgid "Restore to index (Rank Math)"
+msgstr ""
+
+msgid "Move post to Draft"
+msgstr ""
+
+msgid "Set to noindex (Rank Math updated)."
+msgstr ""
+
+msgid "Restored to index (Rank Math updated)."
+msgstr ""
+
+msgid "Post moved to Draft."
+msgstr ""
+
+msgid "Gemini AI SEO Recommendation"
+msgstr ""
+
+msgid "Re-analyze with AI"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Diagnosis & Next Step"
+msgstr ""
+
+msgid "Key Issues Found"
+msgstr ""
+
+msgid "Suggested High-CTR Titles"
+msgstr ""
+
+msgid "Content Improvements"
+msgstr ""
+
+msgid "Internal Linking Tips"
+msgstr ""
+
+msgid "Priority:"
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Copied!"
+msgstr ""
+
+msgid "1. Google Search Console API"
+msgstr ""
+
+msgid "GSC Property URL"
+msgstr ""
+
+msgid "Use exact property format from Google Search Console (e.g. sc-domain:gawao.com for Domain property, or https://gawao.com/ for URL-prefix property)."
+msgstr ""
+
+msgid "Google Service Account JSON Key"
+msgstr ""
+
+msgid "Clear key"
+msgstr ""
+
+msgid "Paste new Service Account JSON to replace existing key..."
+msgstr ""
+
+msgid "Paste the full contents of your Google Cloud Service Account .json key file here..."
+msgstr ""
+
+msgid "Test GSC Connection"
+msgstr ""
+
+msgid "2. Gemini AI Recommendations"
+msgstr ""
+
+msgid "Gemini API Key"
+msgstr ""
+
+msgid "Leave blank to keep existing key..."
+msgstr ""
+
+msgid "Supports both Google AI Studio keys (AIza...) and Vertex AI Express keys (AQ....) automatically."
+msgstr ""
+
+msgid "Test Gemini API"
+msgstr ""
+
+msgid "Gemini Model"
+msgstr ""
+
+msgid "— Connect & click \"Test Gemini API\" first to load models —"
+msgstr ""
+
+msgid "Loaded %d models from API. Click Test Gemini API anytime to refresh the list."
+msgstr ""
+
+msgid "Available models will be fetched automatically after a successful API connection."
+msgstr ""
+
+msgid "AI Explanation Language"
+msgstr ""
+
+msgid "Auto (Match Admin Language)"
+msgstr ""
+
+msgid "3. Automation, Auto-Indexing & Thresholds"
+msgstr ""
+
+msgid "Enable automatic drip inspection & daily traffic sync (WP-Cron)"
+msgstr ""
+
+msgid "Gradually inspects unchecked/stale posts in small background batches without slowing down your server."
+msgstr ""
+
+msgid "Auto-Inspect Frequency"
+msgstr ""
+
+msgid "Every 15 Minutes (Fast catch-up)"
+msgstr ""
+
+msgid "Every Hour (Recommended)"
+msgstr ""
+
+msgid "Every 6 Hours"
+msgstr ""
+
+msgid "Twice Daily (Every 12 Hours)"
+msgstr ""
+
+msgid "Once Daily"
+msgstr ""
+
+msgid "URLs Inspected per Auto-Run"
+msgstr ""
+
+msgid "Recommended: 10–15 URLs per run (stops automatically at Daily Cap)."
+msgstr ""
+
+msgid "Daily Inspection Quota Cap"
+msgstr ""
+
+msgid "Google allows 2,000/day. Recommended: 500."
+msgstr ""
+
+msgid "Re-inspect Interval (Days)"
+msgstr ""
+
+msgid "Zombie Post Age Threshold (Days)"
+msgstr ""
+
+msgid "Auto-Submit Unindexed Posts (Google Indexing API)"
+msgstr ""
+
+msgid "Automatically submit Not-Indexed posts to Google Indexing API during auto-runs"
+msgstr ""
+
+msgid "Safe guardrails: automatically skips noindex posts, enforces daily cap & cooldown. Requires Web Search Indexing API enabled in GCP + Service Account set as Owner in Search Console."
+msgstr ""
+
+msgid "Daily Auto-Submit Limit"
+msgstr ""
+
+msgid "Google max is 200/day. Recommended: 20–50/day."
+msgstr ""
+
+msgid "Re-submit Cooldown (Days)"
+msgstr ""
+
+msgid "Wait at least this many days before auto-submitting the same URL again."
+msgstr ""
+
+msgid "Save Settings"
+msgstr ""
+
+msgid "Settings saved & automation schedule updated."
+msgstr ""
+
+msgid "Setup Guide (5 Minutes)"
+msgstr ""
+
+msgid "Enable Search Console API"
+msgstr ""
+
+msgid "Open Google Cloud Console, select your project, and click Enable on Google Search Console API."
+msgstr ""
+
+msgid "Create a Service Account JSON Key"
+msgstr ""
+
+msgid "Go to IAM & Admin → Service Accounts → Create Service Account → Keys tab → Add Key → Create new key → JSON."
+msgstr ""
+
+msgid "Grant Access in Search Console"
+msgstr ""
+
+msgid "Copy client_email from the JSON file, open Google Search Console → Settings → Users and permissions → Add user (Owner recommended for both Inspection & Indexing API)."
+msgstr ""
+
+msgid "Get a Gemini API Key"
+msgstr ""
+
+msgid "Open Google AI Studio, click Create API Key, paste it on the left, and click Test Gemini API to load live models."
+msgstr ""
+
+msgid "Save & Sync"
+msgstr ""
+
+msgid "Click Save Settings, test both connections, then open the Dashboard tab to sync 28-day traffic and inspect URLs."
+msgstr ""
+
+msgid "Enable Web Search Indexing API (Optional for Auto-Submit)"
+msgstr ""
+
+msgid "Enable Web Search Indexing API in the same GCP project and make sure the Service Account has Owner access in Search Console."
+msgstr ""
+
+msgid "Testing..."
+msgstr ""
+
+msgid "Testing & loading models..."
+msgstr ""
+
+msgid "Checking wp-cron.php..."
+msgstr ""
+
+msgid "Running auto-batch..."
+msgstr ""
+
+msgid "Syncing 28d Traffic..."
+msgstr ""
+
+msgid "Inspecting 15 URLs..."
+msgstr ""
+
+msgid "Submitting..."
+msgstr ""
+
+msgid "Request failed."
+msgstr ""
+
+msgid "Network error while syncing GSC Analytics."
+msgstr ""
+
+msgid "Batch inspection failed."
+msgstr ""
+
+msgid "Request timed out or failed."
+msgstr ""
+
+msgid "Inspect failed."
+msgstr ""
+
+msgid "Inspect request failed."
+msgstr ""
+
+msgid "Submit failed."
+msgstr ""
+
+msgid "Submit request failed."
+msgstr ""
+
+msgid "Batch submit failed."
+msgstr ""
+
+msgid "Batch submit request failed."
+msgstr ""
+
+msgid "AI analysis failed."
+msgstr ""
+
+msgid "AI request failed."
+msgstr ""
+
+msgid "Action failed."
+msgstr ""
+
+msgid "Move this post to Draft? It will no longer be publicly accessible."
+msgstr ""
+
+msgid "No eligible unindexed posts to submit (check cooldown / noindex / daily cap)."
+msgstr ""
+
+msgid "Submitted to Google Indexing API!"
+msgstr ""
+
+msgid "Reloading..."
+msgstr ""
+
+msgid "Loaded %d models from API. Select a model and click Save Settings."
+msgstr ""
