@@ -3418,11 +3418,21 @@ function chrysoberyl_settings_page()
                     <div style="display:flex;flex-direction:column;gap:14px;">
                         <div style="border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;padding:14px 18px;">
                             <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
-                                <span style="background:#1a73e8;color:#fff;font-weight:700;font-size:12px;padding:2px 10px;border-radius:999px;">v1.2.10 (<?php echo esc_html(gawao_admin_t('Latest', 'ล่าสุด')); ?>)</span>
+                                <span style="background:#1a73e8;color:#fff;font-weight:700;font-size:12px;padding:2px 10px;border-radius:999px;">v1.2.11 (<?php echo esc_html(gawao_admin_t('Latest', 'ล่าสุด')); ?>)</span>
                                 <strong style="color:#1e3a8a;font-size:13.5px;"><?php echo esc_html(gawao_admin_t('December 16, 2026 (2026-12-16)', '16 ธันวาคม 2026 (2026-12-16)')); ?></strong>
                             </div>
                             <ul style="margin:0;padding-left:18px;line-height:1.7;color:#1e293b;">
-                                <li><?php echo wp_kses_post(gawao_admin_t('<strong>Fixed User Profile Avatar Uploader &amp; Added Direct File Upload:</strong> Deferred <code>wp.media</code> initialization until click time (after footer scripts load) and added a direct <em>Upload File from Computer</em> option with instant circular preview.', '<strong>แก้ปุ่มอัปโหลดรูปโปรไฟล์ผู้เขียน (Avatar) + เพิ่มปุ่มเลือกไฟล์จากเครื่องโดยตรง:</strong> แก้จังหวะเรียก <code>wp.media</code> ให้ทำงานหลังโหลดสคริปต์ท้ายหน้าเสร็จ พร้อมเพิ่มตัวเลือกอัปโหลดไฟล์รูปจากคอมพิวเตอร์โดยตรงและพรีวิววงกลมทันที')); ?></li>
+                                <li><?php echo wp_kses_post(gawao_admin_t('<strong>1:1 Rounded-Square Author Avatar:</strong> Updated Author Avatar in the Author Box (<code>104×104px</code>), Article Header (<code>40×40px</code>), Author Archive, and User Profile preview from a circle to a clean <code>1:1</code> rounded square so square artwork is displayed in full, plus auto-detected GitHub icon for <code>*.github.io</code> custom links.', '<strong>ปรับรูปโปรไฟล์ผู้เขียนเป็นสี่เหลี่ยมจัตุรัส <code>1:1</code>:</strong> เปลี่ยนกรอบ Avatar ในกล่องผู้เขียน (<code>104×104px</code>), หัวบทความ (<code>40×40px</code>), หน้าผู้เขียน และพรีวิวหลังบ้านจากวงกลมเป็นสี่เหลี่ยมจัตุรัส <code>1:1</code> ขอบมน เห็นรายละเอียดรูปครบเต็มเฟรม พร้อมตรวจจับไอคอน GitHub อัตโนมัติสำหรับลิงก์ <code>*.github.io</code>')); ?></li>
+                            </ul>
+                        </div>
+
+                        <div style="border:1px solid #e2e8f0;background:#fff;border-radius:10px;padding:14px 18px;">
+                            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                                <span style="background:#e2e8f0;color:#0f172a;font-weight:700;font-size:12px;padding:2px 10px;border-radius:999px;">v1.2.10</span>
+                                <strong style="color:#334155;font-size:13.5px;"><?php echo esc_html(gawao_admin_t('December 16, 2026 (2026-12-16)', '16 ธันวาคม 2026 (2026-12-16)')); ?></strong>
+                            </div>
+                            <ul style="margin:0;padding-left:18px;line-height:1.7;color:#334155;">
+                                <li><?php echo wp_kses_post(gawao_admin_t('<strong>Fixed User Profile Avatar Uploader &amp; Added Direct File Upload:</strong> Deferred <code>wp.media</code> initialization until click time (after footer scripts load) and added a direct <em>Upload File from Computer</em> option with instant preview.', '<strong>แก้ปุ่มอัปโหลดรูปโปรไฟล์ผู้เขียน (Avatar) + เพิ่มปุ่มเลือกไฟล์จากเครื่องโดยตรง:</strong> แก้จังหวะเรียก <code>wp.media</code> ให้ทำงานหลังโหลดสคริปต์ท้ายหน้าเสร็จ พร้อมเพิ่มตัวเลือกอัปโหลดไฟล์รูปจากคอมพิวเตอร์โดยตรง')); ?></li>
                                 <li><?php echo wp_kses_post(gawao_admin_t('<strong>User-Locale Aware Admin Language:</strong> User Profile &amp; Theme Settings fields now strictly respect each user\'s configured WordPress Profile Language (English / Thai).', '<strong>แสดงภาษาหลังบ้านตามภาษาที่ผู้ใช้ตั้งค่าไว้ (User Profile Language):</strong> หน้าโปรไฟล์ผู้เขียนและหน้าตั้งค่าธีมแสดงภาษาอังกฤษหรือไทยตามค่า Language ที่ User ตั้งไว้โดยอัตโนมัติ')); ?></li>
                             </ul>
                         </div>

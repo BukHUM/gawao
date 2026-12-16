@@ -3,7 +3,7 @@ Contributors: tonklait
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.10
+Stable tag: 1.2.11
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,9 @@ The theme uses icon classes that work with Font Awesome. To display icons, you c
 For code syntax highlighting in posts, you can install a plugin like "Prism Syntax Highlighter" or "Enlighter" from the WordPress plugin repository.
 
 == Changelog ==
+
+= 1.2.11 - 2026-12-16 =
+* Changed Author Avatar display from circular crop to a sleek 1:1 rounded square (104x104px in Author Box / Author Archive, 40x40px in article header, and 92x92px in Users -> Profile) so full square artwork is clearly visible without corner clipping, plus GitHub Pages (*.github.io) icon auto-detection.
 
 = 1.2.10 - 2026-12-16 =
 * Fixed User Profile Avatar Uploader button by initializing wp.media on DOMContentLoaded / click time (after WP admin footer media scripts load) and added a direct "Upload File from Computer" option with instant circular preview.

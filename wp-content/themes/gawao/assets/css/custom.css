@@ -6548,19 +6548,28 @@ html.dark .gawao-hm-ft-intro h2 {
     line-height: 0;
 }
 
+.gawao-meta-avatar {
+    width: 40px !important;
+    height: 40px !important;
+    aspect-ratio: 1 / 1;
+    border-radius: 0.625rem !important;
+    object-fit: cover;
+}
+
 .gawao-author-avatar {
-    width: 72px !important;
-    height: 72px !important;
-    border-radius: 9999px !important;
+    width: 88px !important;
+    height: 88px !important;
+    aspect-ratio: 1 / 1;
+    border-radius: 0.875rem !important;
     object-fit: cover;
     border: 3px solid #ffffff;
-    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1);
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.1);
 }
 
 @media (min-width: 640px) {
     .gawao-author-avatar {
-        width: 84px !important;
-        height: 84px !important;
+        width: 104px !important;
+        height: 104px !important;
     }
 }
 

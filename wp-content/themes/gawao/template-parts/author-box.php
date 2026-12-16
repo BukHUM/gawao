@@ -98,7 +98,7 @@ if ( empty( $about_url ) ) {
 <div class="gawao-author-wrap mt-16 pt-8 border-t border-gray-200" aria-label="<?php esc_attr_e( 'About the author', 'gawao' ); ?>">
     <div class="gawao-author-card">
         <a href="<?php echo esc_url( $author_posts_url ); ?>" class="gawao-author-avatar-link" tabindex="-1" aria-hidden="true">
-            <?php echo get_avatar( $author_id, 96, '', $author_name, array( 'class' => 'gawao-author-avatar', 'loading' => 'lazy', 'decoding' => 'async' ) ); ?>
+            <?php echo get_avatar( $author_id, 200, '', $author_name, array( 'class' => 'gawao-author-avatar', 'loading' => 'lazy', 'decoding' => 'async' ) ); ?>
         </a>
         <div class="gawao-author-body">
             <div class="gawao-author-head">

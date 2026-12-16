@@ -76,7 +76,7 @@ $breadcrumb_hidden_on_mobile = get_option( 'chrysoberyl_breadcrumb_show_on_mobil
                 <!-- Author & Date row (mockup: avatar, author, date, reading time, share) -->
                 <div class="flex flex-wrap items-center gap-6 text-sm text-google-gray-500 pb-8 border-b border-gray-200">
                     <div class="flex items-center gap-3">
-                        <?php echo get_avatar( get_the_author_meta( 'ID' ), 40, '', '', array( 'class' => 'w-10 h-10 rounded-full object-cover' ) ); ?>
+                        <?php echo get_avatar( get_the_author_meta( 'ID' ), 80, '', '', array( 'class' => 'w-10 h-10 gawao-meta-avatar object-cover' ) ); ?>
                         <div>
                             <span class="block font-medium text-google-gray"><?php the_author(); ?></span>
                             <span class="text-xs"><?php echo esc_html( __( 'Author', 'gawao' ) ); ?></span>

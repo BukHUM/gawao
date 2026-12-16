@@ -148,7 +148,7 @@ function gawao_get_user_custom_avatar_url( $user_id, $size = 96 ) {
 
 	$att_id = absint( get_user_meta( $user_id, '_gawao_avatar_id', true ) );
 	if ( $att_id > 0 ) {
-		$img_size = ( $size <= 150 ) ? 'thumbnail' : 'medium';
+		$img_size = ( $size <= 96 ) ? 'thumbnail' : 'medium';
 		$img_url  = wp_get_attachment_image_url( $att_id, $img_size );
 		if ( ! $img_url ) {
 			$img_url = wp_get_attachment_url( $att_id );
@@ -188,7 +188,7 @@ function gawao_filter_pre_get_avatar_data( $args, $id_or_email ) {
 
 	return $args;
 }
-add_filter( 'pre_get_avatar_data', 'gawao_filter_pre_get_avatar_data', 10, 2 );
+add_filter( 'pre_get_avatar_data', 'gawao_filter_pre_get_avatar_data', 999, 2 );
 
 /**
  * Detect matching platform icon SVG from any URL (for custom extra links).
@@ -201,6 +201,7 @@ function gawao_detect_link_icon_svg( $url ) {
 	$host      = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
 	$map       = array(
 		'github.com'    => 'github',
+		'github.io'     => 'github',
 		'youtube.com'   => 'youtube',
 		'youtu.be'      => 'youtube',
 		'x.com'         => 'x',
@@ -394,7 +395,7 @@ function gawao_render_user_profile_fields( $user ) {
 	<style>
 		.gawao-up-card { background:#fff; border:1px solid #dcdcde; border-radius:10px; padding:18px 22px; max-width:880px; margin:14px 0 24px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
 		.gawao-up-avatar-row { display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
-		.gawao-up-avatar-img { width:88px; height:88px; border-radius:50%; object-fit:cover; border:3px solid #f0f6fc; box-shadow:0 2px 8px rgba(0,0,0,.1); background:#f6f7f7; }
+		.gawao-up-avatar-img { width:92px; height:92px; aspect-ratio:1/1; border-radius:14px; object-fit:cover; border:3px solid #f0f6fc; box-shadow:0 2px 8px rgba(0,0,0,.1); background:#f6f7f7; }
 		.gawao-up-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(360px, 1fr)); gap:12px 18px; margin-top:10px; }
 		.gawao-up-field label { display:flex; align-items:center; gap:7px; font-weight:600; font-size:13px; color:#1d2327; margin-bottom:5px; }
 		.gawao-up-field label svg { width:16px; height:16px; color:#2271b1; flex-shrink:0; }

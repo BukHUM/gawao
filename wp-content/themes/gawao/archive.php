@@ -39,7 +39,7 @@ $archive_h1 = trim( $archive_h1 );
                 $arch_social_links = function_exists( 'gawao_get_author_profile_links' ) ? gawao_get_author_profile_links( $arch_author_id ) : array();
                 ?>
                 <div class="gawao-author-card mt-5">
-                    <?php echo get_avatar( $arch_author_id, 96, '', $archive_h1, array( 'class' => 'gawao-author-avatar', 'loading' => 'eager', 'decoding' => 'async' ) ); ?>
+                    <?php echo get_avatar( $arch_author_id, 200, '', $archive_h1, array( 'class' => 'gawao-author-avatar', 'loading' => 'eager', 'decoding' => 'async' ) ); ?>
                     <div class="gawao-author-body">
                         <div class="gawao-author-head">
                             <h1 class="text-3xl md:text-4xl font-semibold text-google-gray m-0"><?php echo esc_html( $archive_h1 ); ?></h1>
