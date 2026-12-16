@@ -14,7 +14,7 @@ Offizielles Open-Source-Repository der **Gawao WordPress Suite** von [gawao.com]
 
 | Produkt | Typ | Version | Highlights | Download |
 |---|---|---|---|---|
-| **[Gawao](../wp-content/themes/gawao/)** | Theme | `1.2.6` | Modernes 6-sprachiges Tech-News- & Learning-Hub-Theme: 6-Zonen-Magazin-Startseite, YouTube-Tutorial-System, Smart AdSense, Gawao Security Lite, Dark Mode & Polylang | [ZIP herunterladen](https://github.com/BukHUM/gawao/releases/download/gawao-v1.2.6/gawao-v1.2.6.zip) |
+| **[Gawao](../wp-content/themes/gawao/)** | Theme | `1.2.7` | Modernes 6-sprachiges Tech-News- & Learning-Hub-Theme: 6-Zonen-Magazin-Startseite, YouTube-Tutorial-System, Smart AdSense, Gawao Security Lite, Dark Mode & Polylang | [ZIP herunterladen](https://github.com/BukHUM/gawao/releases/download/gawao-v1.2.7/gawao-v1.2.7.zip) |
 | **[Gawao SEO Content Audit](../wp-content/plugins/gawao-content-audit/)** | Plugin | `1.2.1` | Überwacht Google-Search-Console-Indexstatus & 28-Tage-Traffic pro Beitrag, findet nicht indexierte Beiträge, 1-Klick-SEO-Aktionen & Gemini-KI-Empfehlungen | [ZIP herunterladen](https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.2.1/gawao-content-audit-v1.2.1.zip) |
 | **[Gawao Site Auditor](../wp-content/plugins/gawao-site-auditor/)** | Plugin | `1.0.1` | Umfassendes Site-Audit: Cloudflare Cache/TTFB, PageSpeed Insights, DB-Autoload-Bereinigung, Security Hardening, Core-Checksums & Telegram-/E-Mail-Benachrichtigungen | [ZIP herunterladen](https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.0.1/gawao-site-auditor-v1.0.1.zip) |
 

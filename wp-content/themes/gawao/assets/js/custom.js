@@ -1116,26 +1116,70 @@ function initTableOfContents() {
         const config = JSON.parse(tocContainer.getAttribute('data-toc-config') || '{}') || {};
         const headingsSelector = (config.headings || 'h2,h3,h4').split(',').map(h => h.trim()).join(', ');
         
+        // Helper: sync floating TOC collapsed class & aria-expanded
+        function setTocCollapsedState(toc, collapsed) {
+            if (!toc) return;
+            var content = toc.querySelector('.chrysoberyl-toc-content');
+            var toggleBtn = toc.querySelector('.chrysoberyl-toc-toggle');
+            var icon = toggleBtn ? toggleBtn.querySelector('.chrysoberyl-toc-icon') : null;
+            if (content) {
+                content.classList.toggle('chrysoberyl-toc-content-collapsed', collapsed);
+            }
+            toc.classList.toggle('chrysoberyl-toc-is-collapsed', collapsed);
+            if (toggleBtn) {
+                toggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+            }
+            if (icon) {
+                icon.classList.toggle('fa-chevron-down', !collapsed);
+                icon.classList.toggle('fa-chevron-up', collapsed);
+            }
+        }
+
+        // Smart Floating TOC Drawer Mode: on desktop viewports < 2040px (where 1440px container leaves <300px gutter),
+        // collapse into a compact floating pill above Back-to-Top so it NEVER overlaps the right sidebar.
+        var isFloatingToc = tocContainer.classList.contains('chrysoberyl-toc-floating');
+        function syncFloatingTocLayout() {
+            if (!isFloatingToc) return;
+            var w = window.innerWidth;
+            var needsDrawer = w >= 768 && w < 2040;
+            var wasDrawer = tocContainer.classList.contains('chrysoberyl-toc-drawer-mode');
+            tocContainer.classList.toggle('chrysoberyl-toc-drawer-mode', needsDrawer);
+            if (needsDrawer && !wasDrawer) {
+                setTocCollapsedState(tocContainer, true);
+            } else if (!needsDrawer && wasDrawer && w >= 2040) {
+                setTocCollapsedState(tocContainer, false);
+            }
+        }
+
         // TOC toggle: document-level delegation in capture phase so it works on page single (TOC in footer)
         if (!document.body.hasAttribute('data-chrysoberyl-toc-delegate')) {
             document.body.setAttribute('data-chrysoberyl-toc-delegate', '1');
             document.body.addEventListener('click', function(e) {
                 var toggleBtn = e.target.closest('.chrysoberyl-toc-toggle');
-                if (!toggleBtn) return;
-                var toc = toggleBtn.closest('.chrysoberyl-toc');
-                if (!toc) return;
-                e.preventDefault();
-                e.stopPropagation();
-                var content = toc.querySelector('.chrysoberyl-toc-content');
-                var icon = toggleBtn.querySelector('.chrysoberyl-toc-icon');
-                if (content) {
-                    content.classList.toggle('chrysoberyl-toc-content-collapsed');
-                    if (icon) {
-                        icon.classList.toggle('fa-chevron-down');
-                        icon.classList.toggle('fa-chevron-up');
-                    }
+                if (toggleBtn) {
+                    var toc = toggleBtn.closest('.chrysoberyl-toc');
+                    if (!toc) return;
+                    e.preventDefault();
+                    e.stopPropagation();
+                    var content = toc.querySelector('.chrysoberyl-toc-content');
+                    var isNowCollapsed = content ? !content.classList.contains('chrysoberyl-toc-content-collapsed') : false;
+                    setTocCollapsedState(toc, isNowCollapsed);
+                    return;
+                }
+                // Close floating TOC drawer when clicking outside
+                var openDrawer = document.querySelector('.chrysoberyl-toc-floating.chrysoberyl-toc-drawer-mode:not(.chrysoberyl-toc-is-collapsed)');
+                if (openDrawer && !e.target.closest('.chrysoberyl-toc-floating')) {
+                    setTocCollapsedState(openDrawer, true);
                 }
             }, true);
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    var openDrawer = document.querySelector('.chrysoberyl-toc-floating.chrysoberyl-toc-drawer-mode:not(.chrysoberyl-toc-is-collapsed)');
+                    if (openDrawer) {
+                        setTocCollapsedState(openDrawer, true);
+                    }
+                }
+            });
         }
         var mobileDrawer = document.querySelector('.chrysoberyl-toc-mobile-drawer');
         var mobileToggle = document.querySelector('.chrysoberyl-toc-mobile-toggle');
@@ -1236,28 +1280,30 @@ function initTableOfContents() {
                 return false;
             }
             
-            // Exclude specific headings by text content
-            const headingText = heading.textContent.trim().toLowerCase();
-            const excludedTexts = [
+            // Exclude boilerplate headings ONLY by exact normalized match
+            // (never substring-match words like 'comment' or 'tag', which break French "Comment...", German "Tag/Alltag", and English "storage/outage/stage")
+            const headingText = heading.textContent.trim().toLowerCase().replace(/\s+/g, ' ');
+            const excludedExact = [
                 'ข่าวที่เกี่ยวข้อง',
+                'บทความที่เกี่ยวข้อง',
                 'related',
-                'leave a reply',
-                'ความคิดเห็น',
-                'comments',
-                'tags',
-                'tag',
                 'related posts',
+                'related articles',
                 'related news',
                 'related videos',
                 'related galleries',
-                'reply',
+                'leave a reply',
+                'leave a reply cancel reply',
                 'ความคิดเห็น',
+                'comments',
                 'comment',
-                'reply to',
+                'tags',
+                'tag',
+                'reply',
                 'cancel reply'
             ];
             
-            if (excludedTexts.some(text => headingText.includes(text))) {
+            if (excludedExact.includes(headingText)) {
                 return false;
             }
             
@@ -1320,6 +1366,10 @@ function initTableOfContents() {
                                 top: targetPosition,
                                 behavior: 'smooth'
                             });
+                            // Auto-collapse floating TOC drawer after selecting a heading
+                            if (tocContainer.classList.contains('chrysoberyl-toc-drawer-mode')) {
+                                setTocCollapsedState(tocContainer, true);
+                            }
                         }
                     }
                 });
@@ -1373,12 +1423,19 @@ function initTableOfContents() {
             updateActiveSection(headings, tocNav, mobileTocNav);
         }
         
+        // Apply Smart Floating TOC Drawer Mode (prevents overlap on <2040px viewports)
+        if (isFloatingToc) {
+            syncFloatingTocLayout();
+            let tocResizeTimer;
+            window.addEventListener('resize', function() {
+                clearTimeout(tocResizeTimer);
+                tocResizeTimer = setTimeout(syncFloatingTocLayout, 150);
+            }, { passive: true });
+        }
+
         // Auto-collapse on mobile
         if (config.autoCollapseMobile && window.innerWidth < 768) {
-            const content = tocContainer.querySelector('.chrysoberyl-toc-content');
-            if (content) {
-                content.classList.add('chrysoberyl-toc-content-collapsed');
-            }
+            setTocCollapsedState(tocContainer, true);
         }
         
     } catch (error) {

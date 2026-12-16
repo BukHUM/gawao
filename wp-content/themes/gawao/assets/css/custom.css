@@ -4576,8 +4576,8 @@ html.dark .chrysoberyl-categories-list .chrysoberyl-cat-link.is-current-cat {
 }
 
 .chrysoberyl-toc-floating {
-    width: 272px;
-    max-width: 280px !important;
+    width: 268px;
+    max-width: 272px !important;
     max-height: calc(100vh - 140px) !important;
     overflow: visible !important;
 }
@@ -4586,6 +4586,70 @@ html.dark .chrysoberyl-categories-list .chrysoberyl-cat-link.is-current-cat {
     max-height: calc(100vh - 140px);
     overflow-y: auto;
     box-shadow: 0 12px 32px rgba(15, 23, 42, 0.09) !important;
+}
+
+/* Smart Floating TOC Drawer Mode (768px - 2039px):
+   Never overlaps the 1440px container or right sidebar. Docks cleanly above #back-to-top as a compact pill. */
+@media (min-width: 768px) and (max-width: 2039px) {
+    .chrysoberyl-toc-floating {
+        top: auto !important;
+        bottom: 5.5rem !important;
+        right: 2rem !important;
+        transform: none !important;
+        z-index: 60 !important;
+        width: 312px !important;
+        max-width: calc(100vw - 3rem) !important;
+        max-height: min(68vh, 520px) !important;
+        transition: width 0.2s ease, transform 0.2s ease;
+    }
+
+    .chrysoberyl-toc-floating .chrysoberyl-toc-container {
+        max-height: min(68vh, 520px) !important;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        background: rgba(255, 255, 255, 0.96) !important;
+        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+    }
+
+    .chrysoberyl-toc-floating.chrysoberyl-toc-is-collapsed {
+        width: auto !important;
+        max-width: 240px !important;
+    }
+
+    .chrysoberyl-toc-floating.chrysoberyl-toc-is-collapsed .chrysoberyl-toc-container {
+        padding: 0.625rem 1rem !important;
+        border-radius: 9999px !important;
+        overflow: hidden !important;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12), 0 1px 3px rgba(15, 23, 42, 0.08) !important;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .chrysoberyl-toc-floating.chrysoberyl-toc-is-collapsed .chrysoberyl-toc-container:hover {
+        transform: translateY(-2px);
+        border-color: #93c5fd !important;
+        box-shadow: 0 12px 28px rgba(26, 115, 232, 0.18) !important;
+    }
+
+    .chrysoberyl-toc-floating.chrysoberyl-toc-is-collapsed .chrysoberyl-toc-toggle {
+        padding: 0 !important;
+        margin: 0 !important;
+        border-bottom: 0 !important;
+        gap: 0.6rem;
+    }
+
+    .chrysoberyl-toc-floating.chrysoberyl-toc-is-collapsed .chrysoberyl-toc-content {
+        display: none !important;
+    }
+
+    .dark .chrysoberyl-toc-floating .chrysoberyl-toc-container {
+        background: rgba(15, 23, 42, 0.94) !important;
+        border-color: #334155 !important;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    .dark .chrysoberyl-toc-floating .chrysoberyl-toc-title {
+        color: #f1f5f9 !important;
+    }
 }
 
 .chrysoberyl-toc .chrysoberyl-toc-toggle,

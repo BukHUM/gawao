@@ -3,7 +3,7 @@ Contributors: tonklait
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.5
+Stable tag: 1.2.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,11 @@ The theme uses icon classes that work with Font Awesome. To display icons, you c
 For code syntax highlighting in posts, you can install a plugin like "Prism Syntax Highlighter" or "Enlighter" from the WordPress plugin repository.
 
 == Changelog ==
+
+= 1.2.7 - 2026-12-16 =
+* Upgraded Floating Table of Contents UX/UI: automatically switches to a compact floating pill + upward popover drawer above Back-to-Top on 768px–2039px desktop viewports so it never overlaps the 1440px container or right sidebar (docks open in the right gutter on ultra-wide >=2040px screens), with auto-collapse on link click / Escape / outside click and full Dark Mode styling.
+* Fixed multilingual TOC heading filter bug where substring matching ('comment', 'tag') stripped valid headings in French ("Comment..."), German ("Tag/Alltag"), and English ("outage/storage/stage").
+* Updated WordPress compatibility header to Tested up to 7.2.
 
 = 1.2.6 - 2026-12-16 =
 * Unified desktop container max-width to 1440px across Single Posts (matching Home, Navbar, Footer, Category Archives, Static Pages, Video Hub, and Search Results 100%).

@@ -14,7 +14,7 @@ Official open-source repository for the **Gawao WordPress Suite** by [gawao.com]
 
 | Product | Type | Version | Highlights | Download |
 |---|---|---|---|---|
-| **[Gawao](wp-content/themes/gawao/)** | Theme | `1.2.6` | Modern 6-language tech news & learning hub theme: 6-zone Magazine layout, YouTube tutorial system, Smart AdSense, Gawao Security Lite, Dark Mode, Polylang ready | [Download ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-v1.2.6/gawao-v1.2.6.zip) |
+| **[Gawao](wp-content/themes/gawao/)** | Theme | `1.2.7` | Modern 6-language tech news & learning hub theme: 6-zone Magazine layout, YouTube tutorial system, Smart AdSense, Gawao Security Lite, Dark Mode, Polylang ready | [Download ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-v1.2.7/gawao-v1.2.7.zip) |
 | **[Gawao SEO Content Audit](wp-content/plugins/gawao-content-audit/)** | Plugin | `1.2.1` | Track Google Search Console index status & 28-day traffic per post, spot zombie/unindexed posts, run 1-click SEO actions, Gemini AI recommendations | [Download ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.2.1/gawao-content-audit-v1.2.1.zip) |
 | **[Gawao Site Auditor](wp-content/plugins/gawao-site-auditor/)** | Plugin | `1.0.1` | Inside-Out & Outside-In site audit: Cloudflare Cache/TTFB, PageSpeed Insights, DB Autoload cleanup, Security Hardening, Core Checksums, Telegram/Email alerts | [Download ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.0.1/gawao-site-auditor-v1.0.1.zip) |
 
