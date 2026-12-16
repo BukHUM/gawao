@@ -191,20 +191,24 @@ if ( ! class_exists( 'Gawao_GitHub_Updater' ) ) {
 					continue;
 				}
 
+				$item = (object) array(
+					'id'           => 'gawao-suite/' . $slug,
+					'slug'         => $slug,
+					'plugin'       => $plugin['plugin_file'],
+					'new_version'  => $remote['version'],
+					'url'          => ! empty( $remote['homepage'] ) ? $remote['homepage'] : 'https://github.com/BukHUM/gawao',
+					'package'      => $remote['download_url'],
+					'requires'     => ! empty( $remote['requires_wp'] ) ? $remote['requires_wp'] : '6.0',
+					'tested'       => ! empty( $remote['tested_up_to'] ) ? $remote['tested_up_to'] : '',
+					'requires_php' => ! empty( $remote['requires_php'] ) ? $remote['requires_php'] : '7.4',
+				);
+
 				if ( version_compare( $remote['version'], $plugin['version'], '>' ) ) {
-					$transient->response[ $plugin['plugin_file'] ] = (object) array(
-						'id'           => 'gawao-suite/' . $slug,
-						'slug'         => $slug,
-						'plugin'       => $plugin['plugin_file'],
-						'new_version'  => $remote['version'],
-						'url'          => ! empty( $remote['homepage'] ) ? $remote['homepage'] : 'https://github.com/BukHUM/gawao',
-						'package'      => $remote['download_url'],
-						'requires'     => ! empty( $remote['requires_wp'] ) ? $remote['requires_wp'] : '6.0',
-						'tested'       => ! empty( $remote['tested_up_to'] ) ? $remote['tested_up_to'] : '',
-						'requires_php' => ! empty( $remote['requires_php'] ) ? $remote['requires_php'] : '7.4',
-					);
+					$transient->response[ $plugin['plugin_file'] ] = $item;
+					unset( $transient->no_update[ $plugin['plugin_file'] ] );
 				} else {
 					unset( $transient->response[ $plugin['plugin_file'] ] );
+					$transient->no_update[ $plugin['plugin_file'] ] = $item;
 				}
 			}
 
@@ -236,17 +240,21 @@ if ( ! class_exists( 'Gawao_GitHub_Updater' ) ) {
 					continue;
 				}
 
+				$item = array(
+					'theme'        => $slug,
+					'new_version'  => $remote['version'],
+					'url'          => ! empty( $remote['homepage'] ) ? $remote['homepage'] : 'https://github.com/BukHUM/gawao',
+					'package'      => $remote['download_url'],
+					'requires'     => ! empty( $remote['requires_wp'] ) ? $remote['requires_wp'] : '6.0',
+					'requires_php' => ! empty( $remote['requires_php'] ) ? $remote['requires_php'] : '7.4',
+				);
+
 				if ( version_compare( $remote['version'], $theme['version'], '>' ) ) {
-					$transient->response[ $slug ] = array(
-						'theme'        => $slug,
-						'new_version'  => $remote['version'],
-						'url'          => ! empty( $remote['homepage'] ) ? $remote['homepage'] : 'https://github.com/BukHUM/gawao',
-						'package'      => $remote['download_url'],
-						'requires'     => ! empty( $remote['requires_wp'] ) ? $remote['requires_wp'] : '6.0',
-						'requires_php' => ! empty( $remote['requires_php'] ) ? $remote['requires_php'] : '7.4',
-					);
+					$transient->response[ $slug ] = $item;
+					unset( $transient->no_update[ $slug ] );
 				} else {
 					unset( $transient->response[ $slug ] );
+					$transient->no_update[ $slug ] = $item;
 				}
 			}
 
