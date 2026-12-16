@@ -93,9 +93,17 @@ function Build-ProductZip {
                 Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
         }
 
-        # Build ZIP with forward slashes for Linux/Unix WordPress servers
-        Add-Type -AssemblyName System.IO.Compression.FileSystem
-        [System.IO.Compression.ZipFile]::CreateFromDirectory($stageRoot, $zipPath, [System.IO.Compression.CompressionLevel]::Optimal, $false)
+        # Build ZIP with POSIX forward slashes ('/') for 100% compatibility on Linux WordPress servers
+        $py = Get-Command python -ErrorAction SilentlyContinue
+        if ($py) {
+            $pyScript = "import os, sys, zipfile; root, out = sys.argv[1], sys.argv[2]`nwith zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as zf:`n  for dp, _, fns in os.walk(root):`n    for fn in sorted(fns):`n      fp = os.path.join(dp, fn)`n      zf.write(fp, os.path.relpath(fp, root).replace(os.sep, '/'))`n"
+            & $py.Source -c $pyScript $stageRoot $zipPath
+            if ($LASTEXITCODE -ne 0) { throw "Python zipfile failed" }
+        }
+        else {
+            Add-Type -AssemblyName System.IO.Compression.FileSystem
+            [System.IO.Compression.ZipFile]::CreateFromDirectory($stageRoot, $zipPath, [System.IO.Compression.CompressionLevel]::Optimal, $false)
+        }
     }
     finally {
         if (Test-Path $stageRoot) {
