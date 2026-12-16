@@ -4,9 +4,9 @@
 [![WordPress 6.0+](https://img.shields.io/badge/WordPress-6.0%2B-21759b.svg)](https://wordpress.org/)
 [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/)
 
-Official open-source repository for the **Gawao WordPress Suite** by [gawao.com](https://gawao.com) — fast, lightweight, zero-bloat WordPress themes and plugins built for publishers, bloggers, and site owners.
+**Languages:** **English** | [ไทย](docs/README.th.md) | [Tiếng Việt](docs/README.vi.md) | [Deutsch](docs/README.de.md) | [Français](docs/README.fr.md) | [繁體中文](docs/README.zh.md)
 
-> คลังรวม **ธีมและปลั๊กอิน WordPress แจกฟรี** จากทีม [Gawao.com](https://gawao.com) เน้นความเร็ว โปร่งใส ไม่ยัดสคริปต์ภายนอก และรองรับการแจ้งเตือนอัปเดตตรงจากหลังบ้าน WordPress
+Official open-source repository for the **Gawao WordPress Suite** by [gawao.com](https://gawao.com) — fast, lightweight, zero-bloat WordPress themes and plugins built for publishers, bloggers, and site owners.
 
 ---
 
@@ -15,14 +15,14 @@ Official open-source repository for the **Gawao WordPress Suite** by [gawao.com]
 | Product | Type | Version | Highlights | Download |
 |---|---|---|---|---|
 | **[Gawao](wp-content/themes/gawao/)** | Theme | `1.0.0` | Minimalist blog & news theme, built-in Dark Mode, automatic Table of Contents, reading progress bar, zero external CDN dependencies | [Download ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-v1.0.0/gawao.zip) |
-| **[Gawao SEO Content Audit](wp-content/plugins/gawao-content-audit/)** | Plugin | `1.2.0` | Track Google Search Console index status & 28-day traffic per post, find zombie/unindexed posts, 1-click SEO actions, Gemini AI recommendations | [Download ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.2.0/gawao-content-audit.zip) |
+| **[Gawao SEO Content Audit](wp-content/plugins/gawao-content-audit/)** | Plugin | `1.2.0` | Track Google Search Console index status & 28-day traffic per post, spot zombie/unindexed posts, run 1-click SEO actions, Gemini AI recommendations | [Download ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.2.0/gawao-content-audit.zip) |
 | **[Gawao Site Auditor](wp-content/plugins/gawao-site-auditor/)** | Plugin | `1.0.0` | Inside-Out & Outside-In site audit: Cloudflare Cache/TTFB, PageSpeed Insights, DB Autoload cleanup, Security Hardening, Core Checksums, Telegram/Email alerts | [Download ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.0.0/gawao-site-auditor.zip) |
 
-> **Tip:** Always download the `.zip` asset from **[GitHub Releases](https://github.com/BukHUM/gawao/releases)** (not the green `Code → Download ZIP` button), so WordPress installs the theme/plugin folder cleanly.
+> **Tip:** Always download the `.zip` asset from **[GitHub Releases](https://github.com/BukHUM/gawao/releases)** (not the green `Code → Download ZIP` button), so WordPress installs the theme or plugin folder cleanly.
 
 ---
 
-## Installation (วิธีติดตั้ง)
+## Installation
 
 ### WordPress Theme (`Gawao`)
 1. Download `gawao.zip` from [Releases](https://github.com/BukHUM/gawao/releases).
@@ -36,27 +36,28 @@ Official open-source repository for the **Gawao WordPress Suite** by [gawao.com]
 
 ---
 
-## Automatic Updates from GitHub (ระบบอัปเดตจากหลังบ้าน WordPress)
+## Automatic Updates from GitHub
 
-Gawao Suite uses a lightweight, zero-dependency updater ([`core/gawao-updater/class-gawao-github-updater.php`](core/gawao-updater/class-gawao-github-updater.php)) powered by [`catalog.json`](catalog.json):
+Every theme and plugin in this repository includes a lightweight, zero-dependency updater ([`core/gawao-updater/class-gawao-github-updater.php`](core/gawao-updater/class-gawao-github-updater.php)) powered by [`catalog.json`](catalog.json):
 
 1. WordPress checks `https://raw.githubusercontent.com/BukHUM/gawao/main/catalog.json` (cached via WP Transient for 12 hours, or immediately when clicking **Dashboard → Updates → Check Again**).
-2. When a newer version is published on **GitHub Releases**, WordPress displays the native update notification right in **Dashboard → Updates**, **Appearance → Themes**, and **Plugins**.
-3. Click **Update Now** to install the latest release directly from `wp-admin` — just like official WordPress.org plugins.
+2. When a newer version is published on **GitHub Releases**, WordPress displays the native update notification in **Dashboard → Updates**, **Appearance → Themes**, and **Plugins**.
+3. Click **Update Now** to install the latest release directly from `wp-admin`.
 
 ---
 
-## Repository Structure (โครงสร้างโฟลเดอร์)
+## Repository Structure
 
 ```text
 gawao/
-├── README.md                                        # Suite overview & download table
+├── README.md                                        # Suite overview (English)
 ├── catalog.json                                     # Central product catalog & auto-update feed
+├── docs/                                            # Localized READMEs (TH, VI, DE, FR, ZH)
 ├── core/
 │   └── gawao-updater/
 │       └── class-gawao-github-updater.php           # Reusable WP native updater (Themes & Plugins)
 ├── tools/
-│   └── build-release.ps1                            # Builds clean WP ZIPs & updates catalog.json
+│   └── build-release.ps1                            # Builds clean WP ZIPs & publishes GitHub Releases
 └── wp-content/
     ├── themes/
     │   └── gawao/                                   # Gawao WordPress Theme
@@ -69,16 +70,12 @@ gawao/
 
 ## Release Workflow (For Maintainers)
 
-1. Bump the `Version:` header in `style.css` (theme) or the main plugin `.php` file, and update the changelog.
-2. Package the installable ZIP and update `catalog.json`:
-   ```powershell
-   .\tools\build-release.ps1 -Product gawao-content-audit
-   ```
-3. Commit and push `catalog.json` + source changes to `main`, then publish the ZIP to GitHub Releases:
+1. Bump the `Version:` header in `style.css` (theme) or the main plugin `.php` file, and update the changelog in `catalog.json`.
+2. Build the installable ZIP, update `catalog.json`, and publish to GitHub Releases:
    ```powershell
    .\tools\build-release.ps1 -Product gawao-content-audit -Publish -Notes "Release notes here"
    ```
-   Every WordPress site running the plugin/theme will automatically see the update in `wp-admin`.
+3. Commit and push `catalog.json` + source changes to `main`. Every WordPress site running the theme or plugin will automatically detect the update in `wp-admin`.
 
 ---
 
