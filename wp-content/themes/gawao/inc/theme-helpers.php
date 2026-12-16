@@ -1734,3 +1734,35 @@ function gawao_optimize_avatar_img($avatar)
 }
 add_filter('get_avatar', 'gawao_optimize_avatar_img', 99);
 
+/**
+ * Check whether the current logged-in WP Admin user's configured profile language is Thai.
+ * Respects Users -> Profile -> Language (`locale` user_meta), falling back to get_user_locale().
+ *
+ * @return bool
+ */
+function gawao_admin_is_thai()
+{
+    $uid = function_exists('get_current_user_id') ? (int) get_current_user_id() : 0;
+    if ($uid > 0) {
+        $u_loc = get_user_meta($uid, 'locale', true);
+        if (is_string($u_loc) && '' !== trim($u_loc)) {
+            return (0 === strpos(strtolower(trim($u_loc)), 'th'));
+        }
+    }
+    $loc = function_exists('get_user_locale') ? get_user_locale($uid) : get_locale();
+    return (0 === strpos(strtolower((string) $loc), 'th'));
+}
+
+/**
+ * Return English or Thai admin UI text matching the logged-in user's configured language.
+ *
+ * @param string $en English string (default for all non-Thai user locales).
+ * @param string $th Thai string (used when user locale is Thai).
+ * @return string
+ */
+function gawao_admin_t($en, $th = '')
+{
+    return ('' !== $th && gawao_admin_is_thai()) ? $th : $en;
+}
+
+

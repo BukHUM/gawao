@@ -1365,7 +1365,7 @@ function chrysoberyl_settings_page()
                 <p class="gawao-admin-subtitle"><?php _e('ปรับแต่งโลโก้ หน้าแรก ฟุตเตอร์ การค้นหา สารบัญ และวิดเจ็ตของธีม Gawao', 'gawao'); ?></p>
             </div>
             <div class="gawao-admin-header-actions">
-                <a href="#changelog" class="gawao-version-pill" style="text-decoration:none;cursor:pointer;" title="คลิกเพื่อดูประวัติการอัปเดตธีม">Gawao v<?php echo esc_html(wp_get_theme()->get('Version')); ?> &middot; 16 ธ.ค. 2026</a>
+                <a href="#changelog" class="gawao-version-pill" style="text-decoration:none;cursor:pointer;" title="<?php echo esc_attr(gawao_admin_t('Click to view Theme Changelog', 'คลิกเพื่อดูประวัติการอัปเดตธีม')); ?>">Gawao v<?php echo esc_html(wp_get_theme()->get('Version')); ?> &middot; <?php echo esc_html(gawao_admin_t('2026-12-16', '16 ธ.ค. 2026')); ?></a>
                 <button type="submit" form="chrysoberyl-settings-form" name="chrysoberyl_save_settings" value="1" class="button button-primary gawao-save-btn">
                     <span class="dashicons dashicons-saved" aria-hidden="true"></span>
                     <?php esc_html_e('Save Settings', 'gawao'); ?>
@@ -3346,18 +3346,18 @@ function chrysoberyl_settings_page()
                         <?php _e('Homepage Magazine + Learning Hub & Manual AdSense (4 Slots)', 'gawao'); ?>
                     </h2>
                     <p class="description" style="margin:0 0 16px;">
-                        <?php _e('ควบคุมโครงสร้างหน้าแรก 6 โซน (รองรับ Polylang ครบทั้ง 6 ภาษาอัตโนมัติ) และช่องวางโค้ดโฆษณา Manual AdSense บนหน้าแรกทั้ง 4 จุด — ช่องไหนเว้นว่างไว้ ระบบจะซ่อนให้อัตโนมัติ ไม่มีกรอบเปล่าโผล่หน้าบ้าน', 'gawao'); ?>
+                        <?php echo esc_html(gawao_admin_t('Configure the 6-zone Homepage (supports all 6 Polylang languages automatically) and 4 Manual AdSense placements. Leave any ad field blank to hide that slot automatically.', 'ควบคุมโครงสร้างหน้าแรก 6 โซน (รองรับ Polylang ครบทั้ง 6 ภาษาอัตโนมัติ) และช่องวางโค้ดโฆษณา Manual AdSense บนหน้าแรกทั้ง 4 จุด — ช่องไหนเว้นว่างไว้ ระบบจะซ่อนให้อัตโนมัติ ไม่มีกรอบเปล่าโผล่หน้าบ้าน')); ?>
                     </p>
                     <table class="form-table">
                         <tr>
                             <th scope="row"><?php _e('Homepage Layout Mode', 'gawao'); ?></th>
                             <td>
                                 <select name="chrysoberyl_home_layout" style="min-width:340px;">
-                                    <option value="magazine" <?php selected($hm_layout_val, 'magazine'); ?>><?php _e('Magazine + Learning Hub (6 โซนแยกหมวดหมู่ — แนะนำ)', 'gawao'); ?></option>
-                                    <option value="classic" <?php selected($hm_layout_val, 'classic'); ?>><?php _e('Classic Chronological Feed (ฟีดข่าวล่าสุดรวมแบบเดิม)', 'gawao'); ?></option>
+                                    <option value="magazine" <?php selected($hm_layout_val, 'magazine'); ?>><?php echo esc_html(gawao_admin_t('Magazine + Learning Hub (6 Category Zones — Recommended)', 'Magazine + Learning Hub (6 โซนแยกหมวดหมู่ — แนะนำ)')); ?></option>
+                                    <option value="classic" <?php selected($hm_layout_val, 'classic'); ?>><?php echo esc_html(gawao_admin_t('Classic Chronological Feed', 'Classic Chronological Feed (ฟีดข่าวล่าสุดรวมแบบเดิม)')); ?></option>
                                 </select>
                                 <p class="description">
-                                    <?php _e('สลับรูปแบบหน้าแรกได้ทันทีโดยไม่ต้องสร้าง Page ใหม่หรือแก้ Settings → Reading', 'gawao'); ?>
+                                    <?php echo esc_html(gawao_admin_t('Switch homepage layout instantly without creating a static page or changing Settings → Reading.', 'สลับรูปแบบหน้าแรกได้ทันทีโดยไม่ต้องสร้าง Page ใหม่หรือแก้ Settings → Reading')); ?>
                                 </p>
                             </td>
                         </tr>
@@ -3368,36 +3368,36 @@ function chrysoberyl_settings_page()
                                     <input type="hidden" name="gawao_ads_home_enabled" value="0" />
                                     <input type="checkbox" name="gawao_ads_home_enabled" value="1" <?php checked($ads_home_enabled, '1'); ?> />
                                     <span class="toggle-slider"></span>
-                                    <span class="toggle-label"><?php _e('เปิดแสดง Manual AdSense บนหน้าแรก (หมายเหตุ: ถ้าเปิด Hide ads for Administrators ด้านบนไว้ เวลาเช็กโฆษณาให้เปิดดูในโหมดไม่ระบุตัวตน / Incognito)', 'gawao'); ?></span>
+                                    <span class="toggle-label"><?php echo esc_html(gawao_admin_t('Show Manual AdSense slots on the Homepage (Note: if "Hide ads for Administrators" is enabled above, preview ads in an Incognito window).', 'เปิดแสดง Manual AdSense บนหน้าแรก (หมายเหตุ: ถ้าเปิด Hide ads for Administrators ด้านบนไว้ เวลาเช็กโฆษณาให้เปิดดูในโหมดไม่ระบุตัวตน / Incognito)')); ?></span>
                                 </label>
                             </td>
                         </tr>
                         <tr>
                             <th scope="row"><?php _e('Homepage Ad #1: Below Hero / Hub Strip', 'gawao'); ?></th>
                             <td>
-                                <input type="text" name="gawao_ads_home_1" value="<?php echo esc_attr($ads_home_1); ?>" placeholder="<?php esc_attr_e('วางเลข Slot ID หรือวางโค้ด <ins class="adsbygoogle"> ทั้งก้อน', 'gawao'); ?>" class="regular-text" style="max-width:440px;width:100%;" />
-                                <p class="description"><?php _e('จุดพักสายตาแรกใต้แถบทางลัด (Viewability 80%+) · แนะนำสร้าง Ad Unit แบบ Display Ads (แนวนอน / Horizontal)', 'gawao'); ?></p>
+                                <input type="text" name="gawao_ads_home_1" value="<?php echo esc_attr($ads_home_1); ?>" placeholder="<?php echo esc_attr(gawao_admin_t('Paste Slot ID or full <ins class="adsbygoogle"> snippet', 'วางเลข Slot ID หรือวางโค้ด <ins class="adsbygoogle"> ทั้งก้อน')); ?>" class="regular-text" style="max-width:440px;width:100%;" />
+                                <p class="description"><?php echo esc_html(gawao_admin_t('High-viewability banner below the Quick Hub strip (80%+ viewability) · Recommended: Display Ads (Horizontal).', 'จุดพักสายตาแรกใต้แถบทางลัด (Viewability 80%+) · แนะนำสร้าง Ad Unit แบบ Display Ads (แนวนอน / Horizontal)')); ?></p>
                             </td>
                         </tr>
                         <tr>
                             <th scope="row"><?php _e('Homepage Ad #2: News Grid Card #4 (In-Feed)', 'gawao'); ?></th>
                             <td>
-                                <input type="text" name="gawao_ads_home_2" value="<?php echo esc_attr($ads_home_2); ?>" placeholder="<?php esc_attr_e('วางโค้ด <ins> ของ In-Feed Ad ทั้งก้อน (ระบบดึง layout-key ให้อัตโนมัติ) หรือใส่ Slot ID', 'gawao'); ?>" class="regular-text" style="max-width:440px;width:100%;" />
-                                <p class="description"><?php _e('แทรกเนียนเป็นการ์ดใบที่ 4 ในหมวดข่าวสาร (CTR สูงสุดทั้งคอมและมือถือ) · แนะนำสร้างแบบ In-feed ads แล้ววางโค้ด <ins> ทั้งก้อน', 'gawao'); ?></p>
+                                <input type="text" name="gawao_ads_home_2" value="<?php echo esc_attr($ads_home_2); ?>" placeholder="<?php echo esc_attr(gawao_admin_t('Paste full In-Feed <ins> snippet or Slot ID', 'วางโค้ด <ins> ของ In-Feed Ad ทั้งก้อน (ระบบดึง layout-key ให้อัตโนมัติ) หรือใส่ Slot ID')); ?>" class="regular-text" style="max-width:440px;width:100%;" />
+                                <p class="description"><?php echo esc_html(gawao_admin_t('Blends seamlessly as Card #4 in the News grid · Recommended: In-feed ads (paste full <ins> snippet) or Display Square.', 'แทรกเนียนเป็นการ์ดใบที่ 4 ในหมวดข่าวสาร (CTR สูงสุดทั้งคอมและมือถือ) · แนะนำสร้างแบบ In-feed ads แล้ววางโค้ด <ins> ทั้งก้อน')); ?></p>
                             </td>
                         </tr>
                         <tr>
                             <th scope="row"><?php _e('Homepage Ad #3: Right Sidebar Sticky (Desktop)', 'gawao'); ?></th>
                             <td>
-                                <input type="text" name="gawao_ads_home_3" value="<?php echo esc_attr($ads_home_3); ?>" placeholder="<?php esc_attr_e('วางเลข Slot ID หรือโค้ด <ins> (รองรับ 300×600 Half-Page และ 300×250)', 'gawao'); ?>" class="regular-text" style="max-width:440px;width:100%;" />
-                                <p class="description"><?php _e('เลื่อนตามสายตาใน Sidebar ขวาบนจอคอม (ซ่อนอัตโนมัติบนมือถือ) · แนะนำสร้างแบบ Display Ads (แนวตั้ง / Vertical)', 'gawao'); ?></p>
+                                <input type="text" name="gawao_ads_home_3" value="<?php echo esc_attr($ads_home_3); ?>" placeholder="<?php echo esc_attr(gawao_admin_t('Paste Slot ID or <ins> snippet (supports 300x600 / 300x250 / auto)', 'วางเลข Slot ID หรือโค้ด <ins> (รองรับ 300×600 Half-Page และ 300×250)')); ?>" class="regular-text" style="max-width:440px;width:100%;" />
+                                <p class="description"><?php echo esc_html(gawao_admin_t('Sticky right sidebar placement on desktop (automatically hidden on mobile) · Recommended: Display Ads (Vertical / Square).', 'เลื่อนตามสายตาใน Sidebar ขวาบนจอคอม (ซ่อนอัตโนมัติบนมือถือ) · แนะนำสร้างแบบ Display Ads (แนวตั้ง / Vertical)')); ?></p>
                             </td>
                         </tr>
                         <tr>
                             <th scope="row"><?php _e('Homepage Ad #4: Before AI & Deep Reviews', 'gawao'); ?></th>
                             <td>
-                                <input type="text" name="gawao_ads_home_4" value="<?php echo esc_attr($ads_home_4); ?>" placeholder="<?php esc_attr_e('วางเลข Slot ID หรือโค้ด <ins>', 'gawao'); ?>" class="regular-text" style="max-width:440px;width:100%;" />
-                                <p class="description"><?php _e('คั่นระหว่างหมวดความรู้ & วิธีใช้ กับหมวด AI & รีวิวเจาะลึก (ดักโฆษณา CPC สูง) · แนะนำสร้างแบบ Display Ads (แนวนอน / Responsive)', 'gawao'); ?></p>
+                                <input type="text" name="gawao_ads_home_4" value="<?php echo esc_attr($ads_home_4); ?>" placeholder="<?php echo esc_attr(gawao_admin_t('Paste Slot ID or <ins> snippet', 'วางเลข Slot ID หรือโค้ด <ins>')); ?>" class="regular-text" style="max-width:440px;width:100%;" />
+                                <p class="description"><?php echo esc_html(gawao_admin_t('Placed between Guides & How-To and AI & Deep Reviews · Recommended: Display Ads (Horizontal / Responsive).', 'คั่นระหว่างหมวดความรู้ & วิธีใช้ กับหมวด AI & รีวิวเจาะลึก (ดักโฆษณา CPC สูง) · แนะนำสร้างแบบ Display Ads (แนวนอน / Responsive)')); ?></p>
                             </td>
                         </tr>
                     </table>
@@ -3409,19 +3409,30 @@ function chrysoberyl_settings_page()
                 <div class="chrysoberyl-settings-section">
                     <h2 class="chrysoberyl-section-title">
                         <span class="dashicons dashicons-backup"></span>
-                        ประวัติการอัปเดตธีม Gawao (Theme Changelog)
+                        <?php echo esc_html(gawao_admin_t('Gawao Theme Changelog', 'ประวัติการอัปเดตธีม Gawao (Theme Changelog)')); ?>
                     </h2>
                     <p class="description" style="margin:0 0 18px;">
-                        บันทึกการแก้ไขฟีเจอร์ UX/UI, SEO, ความปลอดภัย และโฆษณาของธีม Gawao พร้อมวันที่อัปเดตในแต่ละเวอร์ชัน
+                        <?php echo esc_html(gawao_admin_t('Dated release history of Gawao theme UX/UI, SEO, Security, and AdSense updates.', 'บันทึกการแก้ไขฟีเจอร์ UX/UI, SEO, ความปลอดภัย และโฆษณาของธีม Gawao พร้อมวันที่อัปเดตในแต่ละเวอร์ชัน')); ?>
                     </p>
 
                     <div style="display:flex;flex-direction:column;gap:14px;">
                         <div style="border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;padding:14px 18px;">
                             <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
-                                <span style="background:#1a73e8;color:#fff;font-weight:700;font-size:12px;padding:2px 10px;border-radius:999px;">v1.2.9 (ล่าสุด)</span>
-                                <strong style="color:#1e3a8a;font-size:13.5px;">16 ธันวาคม 2026 (2026-12-16)</strong>
+                                <span style="background:#1a73e8;color:#fff;font-weight:700;font-size:12px;padding:2px 10px;border-radius:999px;">v1.2.10 (<?php echo esc_html(gawao_admin_t('Latest', 'ล่าสุด')); ?>)</span>
+                                <strong style="color:#1e3a8a;font-size:13.5px;"><?php echo esc_html(gawao_admin_t('December 16, 2026 (2026-12-16)', '16 ธันวาคม 2026 (2026-12-16)')); ?></strong>
                             </div>
                             <ul style="margin:0;padding-left:18px;line-height:1.7;color:#1e293b;">
+                                <li><?php echo wp_kses_post(gawao_admin_t('<strong>Fixed User Profile Avatar Uploader &amp; Added Direct File Upload:</strong> Deferred <code>wp.media</code> initialization until click time (after footer scripts load) and added a direct <em>Upload File from Computer</em> option with instant circular preview.', '<strong>แก้ปุ่มอัปโหลดรูปโปรไฟล์ผู้เขียน (Avatar) + เพิ่มปุ่มเลือกไฟล์จากเครื่องโดยตรง:</strong> แก้จังหวะเรียก <code>wp.media</code> ให้ทำงานหลังโหลดสคริปต์ท้ายหน้าเสร็จ พร้อมเพิ่มตัวเลือกอัปโหลดไฟล์รูปจากคอมพิวเตอร์โดยตรงและพรีวิววงกลมทันที')); ?></li>
+                                <li><?php echo wp_kses_post(gawao_admin_t('<strong>User-Locale Aware Admin Language:</strong> User Profile &amp; Theme Settings fields now strictly respect each user\'s configured WordPress Profile Language (English / Thai).', '<strong>แสดงภาษาหลังบ้านตามภาษาที่ผู้ใช้ตั้งค่าไว้ (User Profile Language):</strong> หน้าโปรไฟล์ผู้เขียนและหน้าตั้งค่าธีมแสดงภาษาอังกฤษหรือไทยตามค่า Language ที่ User ตั้งไว้โดยอัตโนมัติ')); ?></li>
+                            </ul>
+                        </div>
+
+                        <div style="border:1px solid #e2e8f0;background:#fff;border-radius:10px;padding:14px 18px;">
+                            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                                <span style="background:#e2e8f0;color:#0f172a;font-weight:700;font-size:12px;padding:2px 10px;border-radius:999px;">v1.2.9</span>
+                                <strong style="color:#334155;font-size:13.5px;">16 ธันวาคม 2026 (2026-12-16)</strong>
+                            </div>
+                            <ul style="margin:0;padding-left:18px;line-height:1.7;color:#334155;">
                                 <li><strong>เพิ่มระบบอัปโหลดรูปโปรไฟล์ผู้เขียน (Custom User Avatar):</strong> เลือกรูปหรืออัปโหลด Avatar ได้โดยตรงในหน้า <code>Users → Profile / Edit User</code> แสดงผลแทน Gravatar อัตโนมัติทุกจุดทั่วเว็บไซต์ (หัวบทความ, Author Box, หน้าผู้เขียน, คอมเมนต์ และหลังบ้าน)</li>
                                 <li><strong>เพิ่มระบบลิงก์โปรไฟล์ผู้เขียนหลายช่องทาง (GitHub, Social &amp; Unlimited Custom Links):</strong> รองรับ 12 แพลตฟอร์มยอดนิยมพร้อมไอคอน SVG (<code>GitHub, YouTube, X, Facebook, LinkedIn, Instagram, TikTok, Threads, LINE, Telegram, Discord, Website</code>) และปุ่ม <strong>+ เพิ่มลิงก์อื่นๆ ได้ไม่จำกัด</strong> (เช่น GitLab, Hugging Face, Medium, Portfolio) พร้อมส่งเข้า Schema <code>Person.sameAs</code> เสริม E-E-A-T SEO อัตโนมัติ</li>
                             </ul>
@@ -3533,7 +3544,7 @@ function chrysoberyl_settings_page()
             <div class="chrysoberyl-settings-footer">
                 <div class="gawao-save-status" id="gawao-save-status">
                     <span class="gawao-save-dot" aria-hidden="true"></span>
-                    <span class="gawao-save-status-text"><?php esc_html_e('กดปุ่ม Save Settings เพื่อบันทึกการตั้งค่าทั้งหมด', 'gawao'); ?></span>
+                    <span class="gawao-save-status-text"><?php echo esc_html(gawao_admin_t('Click Save Settings to save all changes.', 'กดปุ่ม Save Settings เพื่อบันทึกการตั้งค่าทั้งหมด')); ?></span>
                 </div>
                 <button type="submit" name="chrysoberyl_save_settings" value="1" class="button button-primary button-large gawao-save-btn">
                     <span class="dashicons dashicons-saved" aria-hidden="true"></span>
@@ -4618,7 +4629,7 @@ function chrysoberyl_settings_page()
                     var $status = $('#gawao-save-status');
                     if ($status.length && !$status.hasClass('is-dirty')) {
                         $status.addClass('is-dirty');
-                        $status.find('.gawao-save-status-text').text('<?php echo esc_js(__('มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก — กรุณากด Save Settings', 'gawao')); ?>');
+                        $status.find('.gawao-save-status-text').text('<?php echo esc_js(gawao_admin_t('You have unsaved changes — please click Save Settings.', 'มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก — กรุณากด Save Settings')); ?>');
                     }
                 });
             });

@@ -1,10 +1,11 @@
 <?php
 /**
  * Gawao Author Profile Enhancements:
- * 1. Custom User Avatar Uploader (Media Library + URL fallback, zero Gravatar dependency)
+ * 1. Custom User Avatar Uploader (Media Library modal + direct computer file upload + URL fallback, zero Gravatar dependency)
  * 2. Multi-Link Author Social & Developer Profiles (GitHub, YouTube, X, LinkedIn, Facebook,
  *    Instagram, TikTok, Threads, LINE, Telegram, Discord, Website + Unlimited Custom Links)
  * 3. Automatic Rank Math JSON-LD Person `sameAs` enrichment for E-E-A-T SEO
+ * 4. Respects logged-in user's configured WordPress Profile Language (English / Thai)
  *
  * @package Gawao
  * @since 1.2.9
@@ -12,6 +13,21 @@
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
+}
+
+/**
+ * Localize admin string according to the logged-in user's configured WordPress language.
+ *
+ * @param string $en English text.
+ * @param string $th Thai text.
+ * @return string
+ */
+function gawao_up_t( $en, $th = '' ) {
+	if ( function_exists( 'gawao_admin_t' ) ) {
+		return gawao_admin_t( $en, $th );
+	}
+	$loc = function_exists( 'get_user_locale' ) ? get_user_locale() : get_locale();
+	return ( '' !== $th && 0 === strpos( strtolower( (string) $loc ), 'th' ) ) ? $th : $en;
 }
 
 /**
@@ -233,7 +249,6 @@ function gawao_get_author_profile_links( $user_id ) {
 	foreach ( $platforms as $key => $meta ) {
 		$raw_url = isset( $saved_map[ $key ] ) ? trim( (string) $saved_map[ $key ] ) : '';
 		if ( '' === $raw_url && 'website' === $key ) {
-			// Fallback to standard WP user_url if not gawao.com root
 			$wp_url = trim( (string) get_the_author_meta( 'url', $user_id ) );
 			if ( '' !== $wp_url && false === strpos( $wp_url, 'gawao.com' ) ) {
 				$raw_url = $wp_url;
@@ -308,8 +323,8 @@ function gawao_enrich_rankmath_author_sameas( $data ) {
 	}
 	foreach ( $data as $key => $entity ) {
 		if ( is_array( $entity ) && isset( $entity['@type'] ) && 'Person' === $entity['@type'] ) {
-			$existing                    = isset( $entity['sameAs'] ) && is_array( $entity['sameAs'] ) ? $entity['sameAs'] : array();
-			$data[ $key ]['sameAs']      = array_values( array_unique( array_merge( $existing, $urls ) ) );
+			$existing               = isset( $entity['sameAs'] ) && is_array( $entity['sameAs'] ) ? $entity['sameAs'] : array();
+			$data[ $key ]['sameAs'] = array_values( array_unique( array_merge( $existing, $urls ) ) );
 		}
 	}
 	return $data;
@@ -317,15 +332,27 @@ function gawao_enrich_rankmath_author_sameas( $data ) {
 add_filter( 'rank_math/json_ld', 'gawao_enrich_rankmath_author_sameas', 25 );
 
 /**
+ * Enable multipart file upload on User Profile & Edit User form so direct computer file uploads work seamlessly.
+ */
+function gawao_user_edit_form_multipart_tag() {
+	echo ' enctype="multipart/form-data"';
+}
+add_action( 'user_edit_form_tag', 'gawao_user_edit_form_multipart_tag' );
+
+/**
  * Enqueue WP Media uploader on User Profile & Edit User admin screens.
  *
  * @param string $hook Current admin page hook.
  */
 function gawao_enqueue_user_profile_admin_assets( $hook ) {
-	if ( 'profile.php' !== $hook && 'user-edit.php' !== $hook ) {
+	global $pagenow;
+	$targets = array( 'profile.php', 'user-edit.php' );
+	if ( ! in_array( $hook, $targets, true ) && ! in_array( (string) $pagenow, $targets, true ) ) {
 		return;
 	}
-	wp_enqueue_media();
+	if ( current_user_can( 'upload_files' ) ) {
+		wp_enqueue_media();
+	}
 }
 add_action( 'admin_enqueue_scripts', 'gawao_enqueue_user_profile_admin_assets' );
 
@@ -339,9 +366,14 @@ function gawao_render_user_profile_fields( $user ) {
 		return;
 	}
 
-	$att_id      = absint( get_user_meta( $user->ID, '_gawao_avatar_id', true ) );
-	$avatar_url  = trim( (string) get_user_meta( $user->ID, '_gawao_avatar_url', true ) );
-	$preview_url = gawao_get_user_custom_avatar_url( $user->ID, 128 );
+	if ( current_user_can( 'upload_files' ) ) {
+		wp_enqueue_media();
+	}
+
+	$att_id          = absint( get_user_meta( $user->ID, '_gawao_avatar_id', true ) );
+	$avatar_url      = trim( (string) get_user_meta( $user->ID, '_gawao_avatar_url', true ) );
+	$preview_url     = gawao_get_user_custom_avatar_url( $user->ID, 128 );
+	$default_mystery = 'https://secure.gravatar.com/avatar/?s=128&d=mm&r=g';
 	if ( '' === $preview_url ) {
 		$preview_url = get_avatar_url( $user->ID, array( 'size' => 128 ) );
 	}
@@ -370,36 +402,42 @@ function gawao_render_user_profile_fields( $user ) {
 		.gawao-up-repeater-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap; }
 		.gawao-up-repeater-row .gawao-up-lbl { width:200px; flex-shrink:0; }
 		.gawao-up-repeater-row .gawao-up-url { flex:1; min-width:240px; }
+		.gawao-up-file-badge { display:inline-block; font-size:12px; color:#15803d; background:#dcfce7; border:1px solid #bbf7d0; padding:2px 9px; border-radius:999px; font-weight:600; }
 	</style>
 
-	<h2 id="gawao-author-profile"><?php esc_html_e( 'โปรไฟล์ผู้เขียน Gawao — รูป Avatar & ลิงก์โซเชียล/นักพัฒนา', 'gawao' ); ?></h2>
+	<h2 id="gawao-author-profile"><?php echo esc_html( gawao_up_t( 'Gawao Author Profile — Avatar & Social / Developer Links', 'โปรไฟล์ผู้เขียน Gawao — รูป Avatar & ลิงก์โซเชียล/นักพัฒนา' ) ); ?></h2>
 	<div class="gawao-up-card">
-		<h3 style="margin-top:0;margin-bottom:12px;"><?php esc_html_e( '1. รูปโปรไฟล์ผู้เขียน (Custom Avatar)', 'gawao' ); ?></h3>
+		<h3 style="margin-top:0;margin-bottom:12px;"><?php echo esc_html( gawao_up_t( '1. Author Avatar (Custom Profile Picture)', '1. รูปโปรไฟล์ผู้เขียน (Custom Avatar)' ) ); ?></h3>
 		<div class="gawao-up-avatar-row">
-			<img id="gawao-avatar-preview" src="<?php echo esc_url( $preview_url ); ?>" data-default="<?php echo esc_url( get_avatar_url( $user->ID, array( 'size' => 128, 'default' => 'mystery' ) ) ); ?>" alt="" class="gawao-up-avatar-img" />
+			<img id="gawao-avatar-preview" src="<?php echo esc_url( $preview_url ); ?>" data-default="<?php echo esc_url( $default_mystery ); ?>" alt="" class="gawao-up-avatar-img" />
 			<div style="flex:1;min-width:260px;">
 				<input type="hidden" name="gawao_avatar_id" id="gawao-avatar-id" value="<?php echo esc_attr( $att_id ? $att_id : '' ); ?>" />
-				<p style="margin:0 0 8px;display:flex;gap:8px;flex-wrap:wrap;">
-					<button type="button" class="button button-primary" id="gawao-avatar-upload-btn"><?php esc_html_e( 'เลือกรูป / อัปโหลด Avatar', 'gawao' ); ?></button>
-					<button type="button" class="button" id="gawao-avatar-remove-btn" <?php echo ( ! $att_id && '' === $avatar_url ) ? 'style="display:none;"' : ''; ?>><?php esc_html_e( 'ลบรูปโปรไฟล์', 'gawao' ); ?></button>
+				<input type="file" name="gawao_avatar_file" id="gawao-avatar-file" accept="image/webp,image/png,image/jpeg,image/gif" style="display:none;" />
+				<p style="margin:0 0 8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+					<?php if ( current_user_can( 'upload_files' ) ) : ?>
+						<button type="button" class="button button-primary" id="gawao-avatar-upload-btn"><?php echo esc_html( gawao_up_t( 'Select / Upload Avatar', 'เลือกรูป / อัปโหลด Avatar' ) ); ?></button>
+					<?php endif; ?>
+					<button type="button" class="button <?php echo ! current_user_can( 'upload_files' ) ? 'button-primary' : ''; ?>" id="gawao-avatar-file-btn"><?php echo esc_html( gawao_up_t( 'Upload File from Computer', 'เลือกไฟล์จากเครื่อง' ) ); ?></button>
+					<button type="button" class="button" id="gawao-avatar-remove-btn" <?php echo ( ! $att_id && '' === $avatar_url ) ? 'style="display:none;"' : ''; ?>><?php echo esc_html( gawao_up_t( 'Remove Avatar', 'ลบรูปโปรไฟล์' ) ); ?></button>
+					<span id="gawao-avatar-file-status" class="gawao-up-file-badge" style="display:none;"></span>
 				</p>
 				<p class="description" style="margin:0 0 8px;">
-					<?php esc_html_e( 'แนะนำรูปสี่เหลี่ยมจัตุรัสอย่างน้อย 200×200px (WebP, PNG หรือ JPG) แสดงผลแทน Gravatar ทุกจุดบนเว็บไซต์อัตโนมัติ', 'gawao' ); ?>
+					<?php echo esc_html( gawao_up_t( 'Recommended: square image >= 200x200px (WebP, PNG, or JPG). Replaces Gravatar everywhere across the site automatically (remember to click "Update Profile" at the bottom to save).', 'แนะนำรูปสี่เหลี่ยมจัตุรัสอย่างน้อย 200×200px (WebP, PNG หรือ JPG) แสดงผลแทน Gravatar ทุกจุดบนเว็บไซต์อัตโนมัติ (เมื่อเลือกแล้วอย่าลืมกดปุ่มบันทึกโปรไฟล์ด้านล่าง)' ) ); ?>
 				</p>
-				<input type="url" name="gawao_avatar_url" id="gawao-avatar-url" value="<?php echo esc_attr( $avatar_url ); ?>" class="regular-text" placeholder="<?php esc_attr_e( 'หรือวางลิงก์รูปภาพโดยตรง (https://...)', 'gawao' ); ?>" style="width:100%;max-width:460px;" />
+				<input type="url" name="gawao_avatar_url" id="gawao-avatar-url" value="<?php echo esc_attr( $avatar_url ); ?>" class="regular-text" placeholder="<?php echo esc_attr( gawao_up_t( 'Or paste a direct image URL (https://...)', 'หรือวางลิงก์รูปภาพโดยตรง (https://...)' ) ); ?>" style="width:100%;max-width:460px;" />
 			</div>
 		</div>
 
 		<hr style="margin:20px 0;border:0;border-top:1px solid #e2e8f0;" />
 
-		<h3 style="margin:0 0 6px;"><?php esc_html_e( '2. ตำแหน่ง/ป้ายกำกับผู้เขียน & ลิงก์โปรไฟล์ (GitHub, Social, Website ฯลฯ)', 'gawao' ); ?></h3>
+		<h3 style="margin:0 0 6px;"><?php echo esc_html( gawao_up_t( '2. Author Role Badge & Profile Links (GitHub, Social, Website, etc.)', '2. ตำแหน่ง/ป้ายกำกับผู้เขียน & ลิงก์โปรไฟล์ (GitHub, Social, Website ฯลฯ)' ) ); ?></h3>
 		<p class="description" style="margin:0 0 14px;">
-			<?php esc_html_e( 'ใส่เฉพาะช่องที่ต้องการแสดงในกล่องผู้เขียน (Author Box) ท้ายบทความ และส่งเป็น Schema sameAs สำหรับ E-E-A-T SEO อัตโนมัติ', 'gawao' ); ?>
+			<?php echo esc_html( gawao_up_t( 'Fill in only the platforms you want displayed in the Author Box below articles. Populated URLs are also added to Rank Math Person `sameAs` Schema for E-E-A-T SEO.', 'ใส่เฉพาะช่องที่ต้องการแสดงในกล่องผู้เขียน (Author Box) ท้ายบทความ และส่งเป็น Schema sameAs สำหรับ E-E-A-T SEO อัตโนมัติ' ) ); ?>
 		</p>
 
 		<div class="gawao-up-field" style="margin-bottom:16px;max-width:460px;">
-			<label for="gawao_author_role"><?php esc_html_e( 'ตำแหน่ง / ป้ายกำกับข้างชื่อ (เว้นว่างเพื่อใช้ค่ามาตรฐานตามภาษาอัตโนมัติ)', 'gawao' ); ?></label>
-			<input type="text" name="gawao_author_role" id="gawao_author_role" value="<?php echo esc_attr( $custom_role ); ?>" placeholder="<?php esc_attr_e( 'เช่น กองบรรณาธิการ & ทีมพัฒนา · ก่อตั้งปี 2016', 'gawao' ); ?>" />
+			<label for="gawao_author_role"><?php echo esc_html( gawao_up_t( 'Role / Title Badge next to Author Name (leave blank for automatic multilingual editorial badge)', 'ตำแหน่ง / ป้ายกำกับข้างชื่อ (เว้นว่างเพื่อใช้ค่ามาตรฐานตามภาษาอัตโนมัติ)' ) ); ?></label>
+			<input type="text" name="gawao_author_role" id="gawao_author_role" value="<?php echo esc_attr( $custom_role ); ?>" placeholder="<?php echo esc_attr( gawao_up_t( 'e.g. Editorial & Engineering Team · Est. 2016', 'เช่น กองบรรณาธิการ & ทีมพัฒนา · ก่อตั้งปี 2016' ) ); ?>" />
 		</div>
 
 		<div class="gawao-up-grid">
@@ -418,7 +456,7 @@ function gawao_render_user_profile_fields( $user ) {
 
 		<div style="margin-top:20px;">
 			<label style="display:block;font-weight:600;font-size:13px;margin-bottom:6px;">
-				<?php esc_html_e( 'ลิงก์เพิ่มเติมอื่นๆ (เพิ่มได้ไม่จำกัด เช่น GitLab, Hugging Face, Medium, Substack, Portfolio ฯลฯ)', 'gawao' ); ?>
+				<?php echo esc_html( gawao_up_t( 'Additional Custom Links (unlimited — e.g. GitLab, Hugging Face, Medium, Substack, Portfolio)', 'ลิงก์เพิ่มเติมอื่นๆ (เพิ่มได้ไม่จำกัด เช่น GitLab, Hugging Face, Medium, Substack, Portfolio ฯลฯ)' ) ); ?>
 			</label>
 			<div id="gawao-custom-links-list">
 				<?php foreach ( $custom_links as $row ) :
@@ -429,70 +467,112 @@ function gawao_render_user_profile_fields( $user ) {
 					}
 					?>
 					<div class="gawao-up-repeater-row">
-						<input type="text" name="gawao_custom_link_label[]" value="<?php echo esc_attr( $c_lbl ); ?>" class="gawao-up-lbl" placeholder="<?php esc_attr_e( 'ชื่อปุ่ม เช่น GitLab / Medium', 'gawao' ); ?>" />
+						<input type="text" name="gawao_custom_link_label[]" value="<?php echo esc_attr( $c_lbl ); ?>" class="gawao-up-lbl" placeholder="<?php echo esc_attr( gawao_up_t( 'Label (e.g. GitLab / Medium)', 'ชื่อปุ่ม เช่น GitLab / Medium' ) ); ?>" />
 						<input type="url" name="gawao_custom_link_url[]" value="<?php echo esc_attr( $c_url ); ?>" class="gawao-up-url" placeholder="https://..." />
-						<button type="button" class="button gawao-remove-link-row" aria-label="<?php esc_attr_e( 'ลบลิงก์นี้', 'gawao' ); ?>">&times;</button>
+						<button type="button" class="button gawao-remove-link-row" aria-label="<?php echo esc_attr( gawao_up_t( 'Remove link', 'ลบลิงก์นี้' ) ); ?>">&times;</button>
 					</div>
 				<?php endforeach; ?>
 			</div>
 			<button type="button" class="button" id="gawao-add-custom-link-btn" style="margin-top:4px;">
-				+ <?php esc_html_e( 'เพิ่มลิงก์อื่นๆ', 'gawao' ); ?>
+				+ <?php echo esc_html( gawao_up_t( 'Add Custom Link', 'เพิ่มลิงก์อื่นๆ' ) ); ?>
 			</button>
 		</div>
 	</div>
 
 	<script>
-	(function() {
+	document.addEventListener('DOMContentLoaded', function() {
 		var frame;
-		var uploadBtn = document.getElementById('gawao-avatar-upload-btn');
-		var removeBtn = document.getElementById('gawao-avatar-remove-btn');
-		var idInput   = document.getElementById('gawao-avatar-id');
-		var urlInput  = document.getElementById('gawao-avatar-url');
-		var preview   = document.getElementById('gawao-avatar-preview');
+		var uploadBtn  = document.getElementById('gawao-avatar-upload-btn');
+		var fileBtn    = document.getElementById('gawao-avatar-file-btn');
+		var fileInput  = document.getElementById('gawao-avatar-file');
+		var fileStatus = document.getElementById('gawao-avatar-file-status');
+		var removeBtn  = document.getElementById('gawao-avatar-remove-btn');
+		var idInput    = document.getElementById('gawao-avatar-id');
+		var urlInput   = document.getElementById('gawao-avatar-url');
+		var preview    = document.getElementById('gawao-avatar-preview');
 
-		if (uploadBtn && typeof wp !== 'undefined' && wp.media) {
+		// 1. Media Library Modal (wp.media loaded in admin_footer -> checked at click time!)
+		if (uploadBtn) {
 			uploadBtn.addEventListener('click', function(e) {
 				e.preventDefault();
-				if (frame) { frame.open(); return; }
-				frame = wp.media({
-					title: '<?php echo esc_js( __( 'เลือกรูปโปรไฟล์ผู้เขียน (Avatar)', 'gawao' ) ); ?>',
-					button: { text: '<?php echo esc_js( __( 'ใช้รูปนี้เป็น Avatar', 'gawao' ) ); ?>' },
-					library: { type: 'image' },
-					multiple: false
-				});
-				frame.on('select', function() {
-					var att = frame.state().get('selection').first().toJSON();
-					idInput.value = att.id || '';
-					var thumb = (att.sizes && att.sizes.thumbnail && att.sizes.thumbnail.url) ? att.sizes.thumbnail.url : att.url;
-					urlInput.value = att.url || '';
-					if (preview && thumb) { preview.src = thumb; }
-					if (removeBtn) { removeBtn.style.display = ''; }
-				});
-				frame.open();
+				if (typeof window.wp !== 'undefined' && window.wp.media) {
+					if (frame) { frame.open(); return; }
+					frame = window.wp.media({
+						title: '<?php echo esc_js( gawao_up_t( 'Select or Upload Author Avatar', 'เลือกรูปโปรไฟล์ผู้เขียน (Avatar)' ) ); ?>',
+						button: { text: '<?php echo esc_js( gawao_up_t( 'Use as Avatar', 'ใช้รูปนี้เป็น Avatar' ) ); ?>' },
+						library: { type: 'image' },
+						multiple: false
+					});
+					frame.on('select', function() {
+						var att = frame.state().get('selection').first().toJSON();
+						idInput.value = att.id || '';
+						var thumb = (att.sizes && att.sizes.thumbnail && att.sizes.thumbnail.url) ? att.sizes.thumbnail.url : att.url;
+						urlInput.value = att.url || '';
+						if (fileInput) { fileInput.value = ''; }
+						if (fileStatus) { fileStatus.style.display = 'none'; }
+						if (preview && thumb) { preview.src = thumb; }
+						if (removeBtn) { removeBtn.style.display = ''; }
+					});
+					frame.open();
+				} else if (fileInput) {
+					fileInput.click();
+				}
 			});
 		}
 
+		// 2. Direct Computer File Picker (instant FileReader preview + saved via media_handle_upload on Update Profile)
+		if (fileBtn && fileInput) {
+			fileBtn.addEventListener('click', function(e) {
+				e.preventDefault();
+				fileInput.click();
+			});
+			fileInput.addEventListener('change', function() {
+				if (fileInput.files && fileInput.files[0]) {
+					var f = fileInput.files[0];
+					var reader = new FileReader();
+					reader.onload = function(ev) {
+						if (preview && ev.target && ev.target.result) {
+							preview.src = ev.target.result;
+						}
+					};
+					reader.readAsDataURL(f);
+					if (fileStatus) {
+						fileStatus.textContent = '<?php echo esc_js( gawao_up_t( 'Ready to upload on save: ', 'พร้อมอัปโหลดเมื่อกดบันทึก: ' ) ); ?>' + f.name;
+						fileStatus.style.display = '';
+					}
+					if (removeBtn) { removeBtn.style.display = ''; }
+				}
+			});
+		}
+
+		// 3. Remove Avatar
 		if (removeBtn) {
 			removeBtn.addEventListener('click', function(e) {
 				e.preventDefault();
 				idInput.value = '';
 				urlInput.value = '';
+				if (fileInput) { fileInput.value = ''; }
+				if (fileStatus) { fileStatus.style.display = 'none'; }
 				if (preview && preview.dataset.default) { preview.src = preview.dataset.default; }
 				removeBtn.style.display = 'none';
 			});
 		}
 
+		// 4. Direct URL paste
 		if (urlInput) {
 			urlInput.addEventListener('change', function() {
 				var v = urlInput.value.trim();
 				if (v) {
 					idInput.value = '';
+					if (fileInput) { fileInput.value = ''; }
+					if (fileStatus) { fileStatus.style.display = 'none'; }
 					if (preview) { preview.src = v; }
 					if (removeBtn) { removeBtn.style.display = ''; }
 				}
 			});
 		}
 
+		// 5. Unlimited Custom Links Repeater
 		var listEl = document.getElementById('gawao-custom-links-list');
 		var addBtn = document.getElementById('gawao-add-custom-link-btn');
 		if (addBtn && listEl) {
@@ -501,7 +581,7 @@ function gawao_render_user_profile_fields( $user ) {
 				var row = document.createElement('div');
 				row.className = 'gawao-up-repeater-row';
 				row.innerHTML =
-					'<input type="text" name="gawao_custom_link_label[]" value="" class="gawao-up-lbl" placeholder="<?php echo esc_js( __( 'ชื่อปุ่ม เช่น GitLab / Medium', 'gawao' ) ); ?>" />' +
+					'<input type="text" name="gawao_custom_link_label[]" value="" class="gawao-up-lbl" placeholder="<?php echo esc_js( gawao_up_t( 'Label (e.g. GitLab / Medium)', 'ชื่อปุ่ม เช่น GitLab / Medium' ) ); ?>" />' +
 					'<input type="url" name="gawao_custom_link_url[]" value="" class="gawao-up-url" placeholder="https://..." />' +
 					'<button type="button" class="button gawao-remove-link-row" aria-label="Remove">&times;</button>';
 				listEl.appendChild(row);
@@ -515,7 +595,7 @@ function gawao_render_user_profile_fields( $user ) {
 				}
 			});
 		}
-	})();
+	});
 	</script>
 	<?php
 }
@@ -539,9 +619,22 @@ function gawao_save_user_profile_fields( $user_id ) {
 		return;
 	}
 
-	// 1. Custom Avatar
+	// 1. Custom Avatar (direct file upload takes precedence if a new file was chosen, else Media Library ID / URL)
 	$att_id     = isset( $_POST['gawao_avatar_id'] ) ? absint( $_POST['gawao_avatar_id'] ) : 0;
 	$avatar_url = isset( $_POST['gawao_avatar_url'] ) ? esc_url_raw( trim( wp_unslash( $_POST['gawao_avatar_url'] ) ) ) : '';
+
+	if ( ! empty( $_FILES['gawao_avatar_file']['name'] ) && empty( $_FILES['gawao_avatar_file']['error'] ) ) {
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+
+		$uploaded_id = media_handle_upload( 'gawao_avatar_file', 0 );
+		if ( ! is_wp_error( $uploaded_id ) && $uploaded_id > 0 ) {
+			$att_id     = absint( $uploaded_id );
+			$avatar_url = (string) wp_get_attachment_url( $att_id );
+		}
+	}
+
 	if ( $att_id > 0 && ! wp_attachment_is_image( $att_id ) ) {
 		$att_id = 0;
 	}
