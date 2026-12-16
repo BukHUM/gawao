@@ -14,9 +14,9 @@ Kho mã nguồn mở chính thức của **Gawao WordPress Suite** từ [gawao.c
 
 | Sản phẩm | Loại | Phiên bản | Tính năng nổi bật | Tải xuống |
 |---|---|---|---|---|
-| **[Gawao](../wp-content/themes/gawao/)** | Theme | `1.2.6` | Theme tin tức công nghệ & Learning Hub 6 ngôn ngữ: trang chủ Magazine 6 khu vực, hệ thống video hướng dẫn YouTube, Smart AdSense, Gawao Security Lite, Dark Mode & Polylang | [Tải ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-v1.2.6/gawao.zip) |
-| **[Gawao SEO Content Audit](../wp-content/plugins/gawao-content-audit/)** | Plugin | `1.2.0` | Theo dõi trạng thái index & lưu lượng 28 ngày từ Google Search Console theo từng bài viết, lọc bài chưa index, thao tác SEO 1 chạm và gợi ý tối ưu bằng Gemini AI | [Tải ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.2.0/gawao-content-audit.zip) |
-| **[Gawao Site Auditor](../wp-content/plugins/gawao-site-auditor/)** | Plugin | `1.0.0` | Kiểm tra toàn diện website: Cloudflare Cache/TTFB, PageSpeed Insights, dọn dẹp DB Autoload, tăng cường bảo mật, kiểm tra Core Checksums và cảnh báo qua Telegram/Email | [Tải ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.0.0/gawao-site-auditor.zip) |
+| **[Gawao](../wp-content/themes/gawao/)** | Theme | `1.2.6` | Theme tin tức công nghệ & Learning Hub 6 ngôn ngữ: trang chủ Magazine 6 khu vực, hệ thống video hướng dẫn YouTube, Smart AdSense, Gawao Security Lite, Dark Mode & Polylang | [Tải ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-v1.2.6/gawao-v1.2.6.zip) |
+| **[Gawao SEO Content Audit](../wp-content/plugins/gawao-content-audit/)** | Plugin | `1.2.0` | Theo dõi trạng thái index & lưu lượng 28 ngày từ Google Search Console theo từng bài viết, lọc bài chưa index, thao tác SEO 1 chạm và gợi ý tối ưu bằng Gemini AI | [Tải ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.2.0/gawao-content-audit-v1.2.0.zip) |
+| **[Gawao Site Auditor](../wp-content/plugins/gawao-site-auditor/)** | Plugin | `1.0.0` | Kiểm tra toàn diện website: Cloudflare Cache/TTFB, PageSpeed Insights, dọn dẹp DB Autoload, tăng cường bảo mật, kiểm tra Core Checksums và cảnh báo qua Telegram/Email | [Tải ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.0.0/gawao-site-auditor-v1.0.0.zip) |
 
 > **Lưu ý:** Luôn tải tệp `.zip` từ mục **[GitHub Releases](https://github.com/BukHUM/gawao/releases)** (không dùng nút xanh `Code → Download ZIP`) để WordPress cài đặt đúng cấu trúc thư mục.
 

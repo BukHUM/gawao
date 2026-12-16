@@ -68,7 +68,7 @@ function Build-ProductZip {
 
     $version = Get-ProductVersion -HeaderPath (Join-Path $srcDir $info.HeaderFile)
     $tag     = "$Slug-v$version"
-    $zipName = "$Slug.zip"
+    $zipName = "$Slug-v$version.zip"
     $zipPath = Join-Path $DistDir $zipName
 
     if (-not (Test-Path $DistDir)) {

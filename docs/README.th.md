@@ -14,9 +14,9 @@
 
 | ชื่อสินค้า | ประเภท | เวอร์ชัน | จุดเด่น | ดาวน์โหลด |
 |---|---|---|---|---|
-| **[Gawao](../wp-content/themes/gawao/)** | ธีม (Theme) | `1.2.6` | ธีมข่าวไอทีและ Learning Hub รองรับ 6 ภาษา: หน้าแรก 6 โซน Magazine, ระบบวิดีโอสอนใช้งาน YouTube, Smart AdSense, Gawao Security Lite, Dark Mode และ Polylang | [ดาวน์โหลด ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-v1.2.6/gawao.zip) |
-| **[Gawao SEO Content Audit](../wp-content/plugins/gawao-content-audit/)** | ปลั๊กอิน (Plugin) | `1.2.0` | เช็กสถานะ Index และทราฟฟิก 28 วันจาก Google Search Console รายบทความ, หาบทความไม่ติด Index, สั่งจัดการ SEO ในคลิกเดียว พร้อมคำแนะนำจาก Gemini AI | [ดาวน์โหลด ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.2.0/gawao-content-audit.zip) |
-| **[Gawao Site Auditor](../wp-content/plugins/gawao-site-auditor/)** | ปลั๊กอิน (Plugin) | `1.0.0` | ตรวจสุขภาพเว็บครบทั้งภายในและภายนอก: Cloudflare Cache/TTFB, PageSpeed Insights, ล้าง DB Autoload, Security Hardening, ตรวจ Core Checksums และแจ้งเตือนผ่าน Telegram/Email | [ดาวน์โหลด ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.0.0/gawao-site-auditor.zip) |
+| **[Gawao](../wp-content/themes/gawao/)** | ธีม (Theme) | `1.2.6` | ธีมข่าวไอทีและ Learning Hub รองรับ 6 ภาษา: หน้าแรก 6 โซน Magazine, ระบบวิดีโอสอนใช้งาน YouTube, Smart AdSense, Gawao Security Lite, Dark Mode และ Polylang | [ดาวน์โหลด ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-v1.2.6/gawao-v1.2.6.zip) |
+| **[Gawao SEO Content Audit](../wp-content/plugins/gawao-content-audit/)** | ปลั๊กอิน (Plugin) | `1.2.0` | เช็กสถานะ Index และทราฟฟิก 28 วันจาก Google Search Console รายบทความ, หาบทความไม่ติด Index, สั่งจัดการ SEO ในคลิกเดียว พร้อมคำแนะนำจาก Gemini AI | [ดาวน์โหลด ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.2.0/gawao-content-audit-v1.2.0.zip) |
+| **[Gawao Site Auditor](../wp-content/plugins/gawao-site-auditor/)** | ปลั๊กอิน (Plugin) | `1.0.0` | ตรวจสุขภาพเว็บครบทั้งภายในและภายนอก: Cloudflare Cache/TTFB, PageSpeed Insights, ล้าง DB Autoload, Security Hardening, ตรวจ Core Checksums และแจ้งเตือนผ่าน Telegram/Email | [ดาวน์โหลด ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.0.0/gawao-site-auditor-v1.0.0.zip) |
 
 > **คำแนะนำ:** ดาวน์โหลดไฟล์ `.zip` จากหน้า **[GitHub Releases](https://github.com/BukHUM/gawao/releases)** เสมอ (อย่าใช้ปุ่มสีเขียว `Code → Download ZIP`) เพื่อให้ WordPress ติดตั้งโฟลเดอร์ธีม/ปลั๊กอินได้ทันที
 
