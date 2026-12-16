@@ -34,12 +34,42 @@ $archive_h1 = trim( $archive_h1 );
         <!-- Archive Hero (mockup: category / tag / author) -->
         <section class="mb-12">
             <?php get_template_part( 'template-parts/breadcrumb' ); ?>
+            <?php if ( is_author() ) :
+                $arch_author_id    = absint( get_queried_object_id() );
+                $arch_social_links = function_exists( 'gawao_get_author_profile_links' ) ? gawao_get_author_profile_links( $arch_author_id ) : array();
+                ?>
+                <div class="gawao-author-card mt-5">
+                    <?php echo get_avatar( $arch_author_id, 96, '', $archive_h1, array( 'class' => 'gawao-author-avatar', 'loading' => 'eager', 'decoding' => 'async' ) ); ?>
+                    <div class="gawao-author-body">
+                        <div class="gawao-author-head">
+                            <h1 class="text-3xl md:text-4xl font-semibold text-google-gray m-0"><?php echo esc_html( $archive_h1 ); ?></h1>
+                        </div>
+                        <?php
+                        $description = get_the_archive_description();
+                        if ( $description ) :
+                            ?>
+                            <p class="gawao-author-bio"><?php echo wp_kses_post( $description ); ?></p>
+                        <?php endif; ?>
+                        <?php if ( ! empty( $arch_social_links ) ) : ?>
+                            <div class="gawao-author-actions">
+                                <?php foreach ( $arch_social_links as $soc ) : ?>
+                                    <a href="<?php echo esc_url( $soc['url'] ); ?>" class="gawao-author-btn is-social" target="_blank" rel="noopener noreferrer me" title="<?php echo esc_attr( $soc['label'] ); ?>">
+                                        <span class="gawao-author-soc-ico"><?php echo $soc['svg']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+                                        <span><?php echo esc_html( $soc['label'] ); ?></span>
+                                    </a>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            <?php else : ?>
             <h1 class="text-4xl md:text-5xl font-normal text-google-gray mb-4 mt-4"><?php echo esc_html( $archive_h1 ); ?></h1>
             <?php
             $description = get_the_archive_description();
             if ( $description ) :
                 ?>
                 <p class="text-lg text-google-gray-500 max-w-3xl"><?php echo wp_kses_post( $description ); ?></p>
+            <?php endif; ?>
             <?php endif; ?>
             <?php if ( is_tag() ) : ?>
                 <?php

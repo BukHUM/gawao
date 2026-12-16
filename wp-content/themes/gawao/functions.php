@@ -84,6 +84,10 @@ $gawao_media_attach_file = get_template_directory() . '/inc/media-auto-attach.ph
 if ( file_exists( $gawao_media_attach_file ) ) {
     require_once $gawao_media_attach_file;
 }
+$gawao_user_profile_file = get_template_directory() . '/inc/user-profile.php';
+if ( file_exists( $gawao_user_profile_file ) ) {
+    require_once $gawao_user_profile_file;
+}
 
 // Admin-only files (not parsed on frontend requests)
 if ( is_admin() ) {

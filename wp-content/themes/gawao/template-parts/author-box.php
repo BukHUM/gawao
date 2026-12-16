@@ -67,7 +67,10 @@ $eeat_i18n = array(
     ),
 );
 
-$lang_pack = isset( $eeat_i18n[ $cur_lang ] ) ? $eeat_i18n[ $cur_lang ] : $eeat_i18n['en'];
+$lang_pack   = isset( $eeat_i18n[ $cur_lang ] ) ? $eeat_i18n[ $cur_lang ] : $eeat_i18n['en'];
+$custom_role = trim( (string) get_user_meta( $author_id, '_gawao_author_role', true ) );
+$badge_text  = '' !== $custom_role ? $custom_role : $lang_pack['badge'];
+$social_list = function_exists( 'gawao_get_author_profile_links' ) ? gawao_get_author_profile_links( $author_id ) : array();
 
 if ( empty( $author_bio ) ) {
     $wp_desc = (string) get_the_author_meta( 'description', $author_id );
@@ -92,44 +95,48 @@ if ( empty( $about_url ) ) {
 }
 ?>
 
-<div class="mt-16 pt-8 border-t border-gray-200" aria-label="<?php esc_attr_e( 'About the author', 'gawao' ); ?>">
-    <div class="flex flex-col sm:flex-row items-start gap-5 bg-google-gray-50 rounded-card p-6 border border-gray-100">
-        <?php echo get_avatar( $author_id, 80, '', $author_name, array( 'class' => 'w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover flex-shrink-0', 'loading' => 'lazy', 'decoding' => 'async' ) ); ?>
-        <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-2 mb-2">
-                <h3 class="font-semibold text-google-gray text-base m-0">
-                    <a href="<?php echo esc_url( $author_posts_url ); ?>" class="hover:text-google-blue transition-colors">
+<div class="gawao-author-wrap mt-16 pt-8 border-t border-gray-200" aria-label="<?php esc_attr_e( 'About the author', 'gawao' ); ?>">
+    <div class="gawao-author-card">
+        <a href="<?php echo esc_url( $author_posts_url ); ?>" class="gawao-author-avatar-link" tabindex="-1" aria-hidden="true">
+            <?php echo get_avatar( $author_id, 96, '', $author_name, array( 'class' => 'gawao-author-avatar', 'loading' => 'lazy', 'decoding' => 'async' ) ); ?>
+        </a>
+        <div class="gawao-author-body">
+            <div class="gawao-author-head">
+                <h3 class="gawao-author-name">
+                    <a href="<?php echo esc_url( $author_posts_url ); ?>">
                         <?php echo esc_html( $author_name ); ?>
                     </a>
                 </h3>
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-google-blue border border-blue-100">
-                    <?php echo esc_html( $lang_pack['badge'] ); ?>
+                <span class="gawao-author-badge">
+                    <?php echo esc_html( $badge_text ); ?>
                 </span>
             </div>
             <?php if ( ! empty( $author_bio ) ) : ?>
-                <p class="text-sm text-google-gray-500 mb-3.5 leading-relaxed">
+                <p class="gawao-author-bio">
                     <?php echo wp_kses_post( nl2br( $author_bio ) ); ?>
                 </p>
             <?php endif; ?>
-            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium">
-                <a href="<?php echo esc_url( $about_url ); ?>" class="inline-flex items-center gap-1.5 text-google-blue hover:underline">
-                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <div class="gawao-author-actions">
+                <a href="<?php echo esc_url( $about_url ); ?>" class="gawao-author-btn is-primary">
+                    <svg class="gawao-author-btn-ico" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                     </svg>
                     <span><?php echo esc_html( $lang_pack['about_lbl'] ); ?></span>
                 </a>
-                <a href="<?php echo esc_url( $author_posts_url ); ?>" class="inline-flex items-center gap-1.5 text-google-gray-500 hover:text-google-blue transition-colors" aria-label="<?php esc_attr_e( 'All posts by author', 'gawao' ); ?>">
-                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <a href="<?php echo esc_url( $author_posts_url ); ?>" class="gawao-author-btn is-secondary" aria-label="<?php esc_attr_e( 'All posts by author', 'gawao' ); ?>">
+                    <svg class="gawao-author-btn-ico" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6" />
                     </svg>
                     <span><?php echo esc_html( $lang_pack['posts_lbl'] ); ?></span>
                 </a>
-                <?php if ( ! empty( $author_url ) && false === strpos( $author_url, 'gawao.com' ) ) : ?>
-                    <a href="<?php echo esc_url( $author_url ); ?>" class="inline-flex items-center gap-1 text-google-gray-500 hover:text-google-blue transition-colors" aria-label="<?php esc_attr_e( 'Author website', 'gawao' ); ?>" rel="noopener noreferrer" target="_blank">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" />
-                        </svg>
-                    </a>
+                <?php if ( ! empty( $social_list ) ) : ?>
+                    <span class="gawao-author-divider" aria-hidden="true"></span>
+                    <?php foreach ( $social_list as $soc ) : ?>
+                        <a href="<?php echo esc_url( $soc['url'] ); ?>" class="gawao-author-btn is-social" target="_blank" rel="noopener noreferrer me" title="<?php echo esc_attr( $soc['label'] ); ?>" aria-label="<?php echo esc_attr( $soc['label'] ); ?>">
+                            <span class="gawao-author-soc-ico"><?php echo $soc['svg']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+                            <span><?php echo esc_html( $soc['label'] ); ?></span>
+                        </a>
+                    <?php endforeach; ?>
                 <?php endif; ?>
             </div>
         </div>

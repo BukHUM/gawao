@@ -3418,10 +3418,31 @@ function chrysoberyl_settings_page()
                     <div style="display:flex;flex-direction:column;gap:14px;">
                         <div style="border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;padding:14px 18px;">
                             <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
-                                <span style="background:#1a73e8;color:#fff;font-weight:700;font-size:12px;padding:2px 10px;border-radius:999px;">v1.2.7 (ล่าสุด)</span>
+                                <span style="background:#1a73e8;color:#fff;font-weight:700;font-size:12px;padding:2px 10px;border-radius:999px;">v1.2.9 (ล่าสุด)</span>
                                 <strong style="color:#1e3a8a;font-size:13.5px;">16 ธันวาคม 2026 (2026-12-16)</strong>
                             </div>
                             <ul style="margin:0;padding-left:18px;line-height:1.7;color:#1e293b;">
+                                <li><strong>เพิ่มระบบอัปโหลดรูปโปรไฟล์ผู้เขียน (Custom User Avatar):</strong> เลือกรูปหรืออัปโหลด Avatar ได้โดยตรงในหน้า <code>Users → Profile / Edit User</code> แสดงผลแทน Gravatar อัตโนมัติทุกจุดทั่วเว็บไซต์ (หัวบทความ, Author Box, หน้าผู้เขียน, คอมเมนต์ และหลังบ้าน)</li>
+                                <li><strong>เพิ่มระบบลิงก์โปรไฟล์ผู้เขียนหลายช่องทาง (GitHub, Social &amp; Unlimited Custom Links):</strong> รองรับ 12 แพลตฟอร์มยอดนิยมพร้อมไอคอน SVG (<code>GitHub, YouTube, X, Facebook, LinkedIn, Instagram, TikTok, Threads, LINE, Telegram, Discord, Website</code>) และปุ่ม <strong>+ เพิ่มลิงก์อื่นๆ ได้ไม่จำกัด</strong> (เช่น GitLab, Hugging Face, Medium, Portfolio) พร้อมส่งเข้า Schema <code>Person.sameAs</code> เสริม E-E-A-T SEO อัตโนมัติ</li>
+                            </ul>
+                        </div>
+
+                        <div style="border:1px solid #e2e8f0;background:#fff;border-radius:10px;padding:14px 18px;">
+                            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                                <span style="background:#e2e8f0;color:#0f172a;font-weight:700;font-size:12px;padding:2px 10px;border-radius:999px;">v1.2.8</span>
+                                <strong style="color:#334155;font-size:13.5px;">16 ธันวาคม 2026 (2026-12-16)</strong>
+                            </div>
+                            <ul style="margin:0;padding-left:18px;line-height:1.7;color:#334155;">
+                                <li><strong>ปรับปรุงดีไซน์กล่องผู้เขียน (Author Box UX/UI):</strong> เพิ่มระยะห่างระหว่างรูปโปรไฟล์ (<code>84×84px</code> พร้อมวงแหวนขอบขาว) กับข้อความรายละเอียดเป็น <code>28px</code> และปรับลิงก์ <em>เกี่ยวกับเรา &amp; มาตรฐานกองบรรณาธิการ</em> กับ <em>บทความทั้งหมด</em> เป็นปุ่ม Pill แยกกันชัดเจน เว้นระยะห่างสบายตา รองรับ Dark Mode เต็มรูปแบบ</li>
+                            </ul>
+                        </div>
+
+                        <div style="border:1px solid #e2e8f0;background:#fff;border-radius:10px;padding:14px 18px;">
+                            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                                <span style="background:#e2e8f0;color:#0f172a;font-weight:700;font-size:12px;padding:2px 10px;border-radius:999px;">v1.2.7</span>
+                                <strong style="color:#334155;font-size:13.5px;">16 ธันวาคม 2026 (2026-12-16)</strong>
+                            </div>
+                            <ul style="margin:0;padding-left:18px;line-height:1.7;color:#334155;">
                                 <li><strong>อัปเกรด UX/UI สารบัญลอย (Floating TOC) ไม่ทับ Sidebar ขวา 100%:</strong> บนหน้าจอ <code>768px–2039px</code> ปรับเป็นปุ่มลอยขนาดกะทัดรัดเหนือปุ่ม Back-to-Top ที่กดขยายขึ้นด้านบนได้ พร้อมพับเก็บอัตโนมัติเมื่อเลือกหัวข้อ/กด Esc/คลิกนอกกรอบ และรองรับ Dark Mode (ส่วนจอ Ultra-wide <code>&gt;= 2040px</code> เปิดค้างไว้ด้านข้างอัตโนมัติ)</li>
                                 <li><strong>แก้บั๊กสารบัญ (TOC) ไม่แสดงหรือหัวข้อหายในภาษาอื่น (FR/DE/EN):</strong> เปลี่ยนการกรองหัวข้อจาก substring match (ที่เคยตัดคำว่า <code>comment</code> ในภาษาฝรั่งเศส และ <code>tag</code> ในภาษาเยอรมัน/อังกฤษทิ้ง) เป็น exact match เฉพาะหัวข้อ boilerplate เท่านั้น</li>
                             </ul>
