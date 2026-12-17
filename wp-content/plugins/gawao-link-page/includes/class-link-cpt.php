@@ -67,7 +67,7 @@ class Gawao_Link_CPT {
 				'publicly_queryable'  => false,
 				'exclude_from_search' => true,
 				'show_ui'             => true,
-				'show_in_menu'        => true,
+				'show_in_menu'        => false,
 				'show_in_admin_bar'   => true,
 				'show_in_rest'        => false,
 				'menu_position'       => 59,
@@ -112,6 +112,58 @@ class Gawao_Link_CPT {
 				'query_var'         => false,
 			)
 		);
+
+		add_filter( 'parent_file', array( __CLASS__, 'keep_suite_parent_menu' ) );
+		add_filter( 'submenu_file', array( __CLASS__, 'keep_suite_submenu_highlight' ) );
+		add_action( 'all_admin_notices', array( __CLASS__, 'render_cpt_subnav_bar' ) );
+	}
+
+	/**
+	 * Keep `Gawao Suite` expanded when managing `gawao_link` posts or `gawao_link_cat` terms.
+	 *
+	 * @param string $parent_file Current parent menu slug.
+	 * @return string
+	 */
+	public static function keep_suite_parent_menu( $parent_file ) {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( $screen && ( self::POST_TYPE === $screen->post_type || self::TAXONOMY === $screen->taxonomy ) && class_exists( 'Gawao_Suite_Core' ) ) {
+			return Gawao_Suite_Core::MENU_SLUG;
+		}
+		return $parent_file;
+	}
+
+	/**
+	 * Highlight `Link Page` under `Gawao Suite` on CPT/taxonomy screens.
+	 *
+	 * @param string|null $submenu_file Current submenu slug.
+	 * @return string|null
+	 */
+	public static function keep_suite_submenu_highlight( $submenu_file ) {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( $screen && ( self::POST_TYPE === $screen->post_type || self::TAXONOMY === $screen->taxonomy ) && class_exists( 'Gawao_Suite_Core' ) ) {
+			return 'gawao-link-page';
+		}
+		return $submenu_file;
+	}
+
+	/**
+	 * Render clean navigation bar on `gawao_link` & `gawao_link_cat` admin screens.
+	 */
+	public static function render_cpt_subnav_bar() {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || ( self::POST_TYPE !== $screen->post_type && self::TAXONOMY !== $screen->taxonomy ) ) {
+			return;
+		}
+		$hub_url  = admin_url( 'admin.php?page=gawao-link-page' );
+		$list_url = admin_url( 'edit.php?post_type=' . self::POST_TYPE );
+		$new_url  = admin_url( 'post-new.php?post_type=' . self::POST_TYPE );
+		$cat_url  = admin_url( 'edit-tags.php?taxonomy=' . self::TAXONOMY . '&post_type=' . self::POST_TYPE );
+		echo '<div style="margin:16px 20px 0 0;padding:10px 16px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;">';
+		echo '<a href="' . esc_url( $hub_url ) . '" class="button">&larr; Link Page Dashboard</a>';
+		echo '<a href="' . esc_url( $list_url ) . '" class="button">All Links</a>';
+		echo '<a href="' . esc_url( $new_url ) . '" class="button button-primary">+ Add New Link</a>';
+		echo '<a href="' . esc_url( $cat_url ) . '" class="button">Link Categories</a>';
+		echo '</div>';
 	}
 
 	/**

@@ -97,7 +97,7 @@
       "is_new": true,
       "name": "Gawao Link Page",
       "tagline": "3-in-1 Visual Resource Directory, Link-in-Bio Hub (Linktree alternative), and Privacy-First Outbound Click Tracker with 1-click URL auto-fetch & local WebP screenshots.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "released_at": "2026-12-17",
       "requires_wp": "6.0",
       "tested_up_to": "7.2",
@@ -105,10 +105,10 @@
       "author": "Gawao",
       "author_url": "https://gawao.com",
       "homepage": "https://github.com/BukHUM/gawao",
-      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-link-page-v1.0.0/gawao-link-page-v1.0.0.zip",
+      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-link-page-v1.0.1/gawao-link-page-v1.0.1.zip",
       "sections": {
         "description": "<p>Build stunning visual link galleries, curated tool directories, and mobile-first Link-in-Bio pages directly on your own WordPress domain.</p><ul><li><strong>1-Click Async URL Fetcher &amp; WebP Screenshots:</strong> Automatically extracts site title, description, OG image, favicon, and live website screenshot cached locally as WebP.</li><li><strong>4 Display Modes + Instant Filter:</strong> Browser-Frame Screenshot Grid, Compact Resource List, Affiliate Cards, and <code>[gawao_bio]</code> Link-in-Bio Hub with instant search &amp; category pills.</li><li><strong>Click Analytics, Pretty Redirects &amp; Broken Link Watcher:</strong> Cookie-free 7d/30d/Total click tracking, <code>/go/slug</code> redirects, SEO <code>nofollow</code>/<code>sponsored</code> toggles, and weekly broken link health checks.</li><li><strong>1-Click Migration:</strong> Import existing links from WP Links Page.</li></ul><h4>Preview</h4><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-link-page-modal.webp?v=3\" alt=\"Gawao Link Page UI Preview\" /></p><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-suite-dashboard-modal.webp?v=3\" alt=\"Gawao Suite Unified Dashboard\" /></p>",
-        "changelog": "<h4>1.0.0 (2026-12-17)</h4><ul><li>Initial public release as part of Gawao Suite.</li></ul>"
+        "changelog": "<h4>1.0.1 (2026-12-17)</h4><ul><li>Consolidated Custom Post Type screens cleanly inside the unified <strong>Gawao Suite</strong> menu (removed duplicate top-level sidebar menu).</li></ul><h4>1.0.0 (2026-12-17)</h4><ul><li>Initial public release as part of Gawao Suite.</li></ul>"
       }
     },
     "gawao-timeline": {
@@ -119,7 +119,7 @@
       "is_new": true,
       "name": "Gawao Timeline",
       "tagline": "Zero-bloat Vertical, Compact & Horizontal Roadmap Timelines with unlimited timeline groups, dynamic blog post mode, sticky milestone jump bar, Gutenberg block, and Cool Timeline importer.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "released_at": "2026-12-17",
       "requires_wp": "6.0",
       "tested_up_to": "7.2",
@@ -127,10 +127,10 @@
       "author": "Gawao",
       "author_url": "https://gawao.com",
       "homepage": "https://github.com/BukHUM/gawao",
-      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-timeline-v1.0.0/gawao-timeline-v1.0.0.zip",
+      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-timeline-v1.0.1/gawao-timeline-v1.0.1.zip",
       "sections": {
         "description": "<p>Showcase company history, product roadmaps, changelogs, or step-by-step tutorials with fast, Dark-Mode-ready timelines — zero jQuery and zero FontAwesome CDN bloat.</p><ul><li><strong>Unlimited Timelines &amp; 4 Modes:</strong> Vertical Alternating, Vertical Compact (Docs/Changelog), Horizontal Scroll-Snap Roadmap, plus Dynamic Blog Post Timeline (<code>source=\"posts\"</code>).</li><li><strong>Roadmap Status Pills &amp; Sticky Jump Bar:</strong> Custom labels (<code>Q1 2027</code>, <code>Step 01</code>), Completed/In Progress/Planned badges, inline SVG icons, and live filter tabs.</li><li><strong>Gutenberg Block + Visual Shortcode Builder + JSON-LD Schema:</strong> Includes <code>gawao/timeline</code> block and <code>ItemList</code> structured data.</li><li><strong>1-Click Migration:</strong> Import stories directly from Cool Timeline.</li></ul><h4>Preview</h4><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-timeline-modal.webp?v=3\" alt=\"Gawao Timeline UI Preview\" /></p><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-suite-dashboard-modal.webp?v=3\" alt=\"Gawao Suite Unified Dashboard\" /></p>",
-        "changelog": "<h4>1.0.0 (2026-12-17)</h4><ul><li>Initial public release as part of Gawao Suite.</li></ul>"
+        "changelog": "<h4>1.0.1 (2026-12-17)</h4><ul><li>Consolidated Custom Post Type screens cleanly inside the unified <strong>Gawao Suite</strong> menu (removed duplicate top-level sidebar menu).</li></ul><h4>1.0.0 (2026-12-17)</h4><ul><li>Initial public release as part of Gawao Suite.</li></ul>"
       }
     }
   }
