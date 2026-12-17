@@ -9,7 +9,7 @@
 #>
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet("gawao", "gawao-content-audit", "gawao-site-auditor", "gawao-user-avatar", "gawao-link-page", "gawao-timeline", "all")]
+    [ValidateSet("gawao-suite-core", "gawao", "gawao-content-audit", "gawao-site-auditor", "gawao-user-avatar", "gawao-link-page", "gawao-timeline", "all")]
     [string]$Product,
 
     [switch]$Publish,
@@ -26,6 +26,11 @@ $SuiteCore   = Join-Path $RepoRoot "core\gawao-suite"
 $RepoSlug    = "BukHUM/gawao"
 
 $ProductMap = @{
+    "gawao-suite-core" = @{
+        Type       = "core"
+        SourceDir  = Join-Path $RepoRoot "core\gawao-suite"
+        HeaderFile = "class-gawao-suite-core.php"
+    }
     "gawao" = @{
         Type       = "theme"
         SourceDir  = Join-Path $RepoRoot "wp-content\themes\gawao"
@@ -61,7 +66,7 @@ $ProductMap = @{
 function Get-ProductVersion {
     param([string]$HeaderPath)
     $content = Get-Content -Path $HeaderPath -Raw -Encoding UTF8
-    if ($content -match '(?mi)^\s*(?:\*\s*)?Version:\s*([0-9]+\.[0-9]+(?:\.[0-9]+)?(?:-[A-Za-z0-9.]+)?)') {
+    if ($content -match '(?mi)^\s*(?:\*\s*(?:@version|Version:)\s*|Version:\s*)([0-9]+\.[0-9]+(?:\.[0-9]+)?(?:-[A-Za-z0-9.]+)?)') {
         return $Matches[1].Trim()
     }
     throw "Could not detect Version header in $HeaderPath"
@@ -134,13 +139,14 @@ function Build-ProductZip {
     # Clean UTF-8 JSON update via Python so HTML tags & Unicode aren't escaped
     $today = (Get-Date).ToString("yyyy-MM-dd")
     $dlUrl = "https://github.com/$RepoSlug/releases/download/$tag/$zipName"
-    $pyJson = "import json, sys; p, slug, ver, dt, url = sys.argv[1:6]; d = json.load(open(p, encoding='utf-8-sig'));`nif slug in d.get('products', {}):`n  d['products'][slug]['version'] = ver; d['products'][slug]['released_at'] = dt; d['products'][slug]['download_url'] = url; d['updated_at'] = dt`n  json.dump(d, open(p, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)"
+    $pyJson = "import json, sys; p, slug, ver, dt, url = sys.argv[1:6]; d = json.load(open(p, encoding='utf-8-sig'));`nif slug == 'gawao-suite-core':`n  d['core'] = {'slug': 'gawao-suite-core', 'name': 'Gawao Suite Core', 'version': ver, 'released_at': dt, 'download_url': url}; d['updated_at'] = dt`nelif slug in d.get('products', {}):`n  d['products'][slug]['version'] = ver; d['products'][slug]['released_at'] = dt; d['products'][slug]['download_url'] = url; d['updated_at'] = dt`njson.dump(d, open(p, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)"
     & python -c $pyJson $CatalogPath $Slug $version $today $dlUrl
     Write-Host "[OK] Updated catalog.json -> $Slug v$version ($dlUrl)" -ForegroundColor Cyan
 
     if ($Publish) {
         $catalog      = Get-Content -Path $CatalogPath -Raw -Encoding UTF8 | ConvertFrom-Json
-        $releaseTitle = "$($catalog.products.$Slug.name) v$version"
+        $prodName     = if ($Slug -eq "gawao-suite-core") { "Gawao Suite Core" } else { $catalog.products.$Slug.name }
+        $releaseTitle = "$prodName v$version"
         $releaseNotes = if ($Notes) { $Notes } else { "Release $releaseTitle ($today)." }
         Write-Host "[RUN] Publishing GitHub Release $tag ..." -ForegroundColor Yellow
         & gh release create $tag $zipPath --repo $RepoSlug --title $releaseTitle --notes $releaseNotes
@@ -154,7 +160,7 @@ function Build-ProductZip {
     }
 }
 
-$targets = if ($Product -eq "all") { @("gawao", "gawao-content-audit", "gawao-site-auditor", "gawao-user-avatar", "gawao-link-page", "gawao-timeline") } else { @($Product) }
+$targets = if ($Product -eq "all") { @("gawao-suite-core", "gawao", "gawao-content-audit", "gawao-site-auditor", "gawao-user-avatar", "gawao-link-page", "gawao-timeline") } else { @($Product) }
 foreach ($t in $targets) {
     Build-ProductZip -Slug $t
 }

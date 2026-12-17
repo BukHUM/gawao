@@ -4,7 +4,7 @@
  * 1-Click GitHub Product Installer/Activator/Updater & Shared UI Shell.
  *
  * @package Gawao_Suite
- * @version 1.0.3
+ * @version 1.0.4
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,7 +15,7 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 
 	class Gawao_Suite_Core {
 
-		const VERSION       = '1.0.3';
+		const VERSION       = '1.0.4';
 		const MENU_SLUG     = 'gawao-suite';
 		const CATALOG_URL   = 'https://raw.githubusercontent.com/BukHUM/gawao/main/catalog.json';
 		const TRANSIENT_KEY = 'gawao_suite_github_catalog';
@@ -168,6 +168,10 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 			}
 			$installed_plugins = get_plugins();
 			$count             = 0;
+
+			if ( ! empty( $cached['core']['version'] ) && version_compare( (string) $cached['core']['version'], self::VERSION, '>' ) ) {
+				$count++;
+			}
 
 			foreach ( $cached['products'] as $slug => $item ) {
 				$type = ! empty( $item['type'] ) ? $item['type'] : 'plugin';
@@ -331,6 +335,12 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 				}
 				$enriched[ $slug ] = array_merge( $item, array( '_status' => $st ) );
 			}
+
+			$remote_core_ver = ! empty( $catalog['core']['version'] ) ? (string) $catalog['core']['version'] : self::VERSION;
+			$core_has_update = version_compare( $remote_core_ver, self::VERSION, '>' );
+			if ( $core_has_update ) {
+				$update_count++;
+			}
 			?>
 			<div class="wrap gawao-hub-wrap">
 				<div class="gawao-hub-header">
@@ -339,7 +349,11 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 						<div>
 							<h1>
 								Gawao Suite
-								<span class="gawao-hub-pill">Core v<?php echo esc_html( self::VERSION ); ?></span>
+								<?php if ( $core_has_update ) : ?>
+									<span class="gawao-badge is-update" id="gawao-core-ver-pill"><?php echo esc_html( 'Core v' . self::VERSION . ' → v' . $remote_core_ver ); ?></span>
+								<?php else : ?>
+									<span class="gawao-hub-pill" id="gawao-core-ver-pill">Core v<?php echo esc_html( self::VERSION ); ?></span>
+								<?php endif; ?>
 							</h1>
 							<p class="gawao-hub-sub">
 								<?php echo esc_html( self::t( 'Fast, zero-bloat WordPress theme & plugins — manage, install, and update your entire suite in one place.', 'ศูนย์รวมธีมและปลั๊กอินคุณภาพสูงจาก Gawao — ติดตั้ง เปิดใช้งาน และอัปเดตทุกตัวได้ในคลิกเดียว' ) ); ?>
@@ -347,6 +361,12 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 						</div>
 					</div>
 					<div class="gawao-hub-actions">
+						<?php if ( $core_has_update ) : ?>
+							<button type="button" class="button button-primary gawao-hub-btn gawao-hub-act" id="gawao-hub-update-core" data-action="update_core" data-slug="gawao-suite-core" data-had-update="1">
+								<span class="dashicons dashicons-superhero-alt"></span>
+								<?php echo esc_html( self::t( 'Update Suite Core to v', 'อัปเดต Suite Core เป็น v' ) . $remote_core_ver ); ?>
+							</button>
+						<?php endif; ?>
 						<?php if ( $update_count > 1 ) : ?>
 							<button type="button" class="button button-primary gawao-hub-btn" id="gawao-hub-update-all">
 								<span class="dashicons dashicons-Saved" style="display:none"></span>
@@ -477,6 +497,10 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 				wp_send_json_success( array( 'message' => 'Refreshed.' ) );
 			}
 
+			if ( 'update_core' === $do ) {
+				self::handle_update_core();
+			}
+
 			$catalog = self::get_catalog_data();
 			if ( empty( $slug ) || empty( $catalog['products'][ $slug ] ) ) {
 				wp_send_json_error( array( 'message' => 'Unknown product slug.' ) );
@@ -585,6 +609,108 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 			}
 
 			wp_send_json_error( array( 'message' => 'Invalid action.' ) );
+		}
+
+		/**
+		 * Standalone 1-click updater for Gawao Suite Core across all installed Gawao plugins.
+		 */
+		private static function handle_update_core() {
+			if ( ! current_user_can( 'install_plugins' ) ) {
+				wp_send_json_error( array( 'message' => 'Insufficient permissions to update Suite Core.' ) );
+			}
+
+			$catalog  = self::get_catalog_data( true );
+			$core_inf = ! empty( $catalog['core'] ) && is_array( $catalog['core'] ) ? $catalog['core'] : array();
+			$pkg      = ! empty( $core_inf['download_url'] ) ? esc_url_raw( $core_inf['download_url'] ) : '';
+			$new_ver  = ! empty( $core_inf['version'] ) ? sanitize_text_field( $core_inf['version'] ) : '';
+
+			if ( empty( $pkg ) || empty( $new_ver ) ) {
+				wp_send_json_error( array( 'message' => 'Missing Suite Core package metadata in catalog.json.' ) );
+			}
+
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+			WP_Filesystem();
+			global $wp_filesystem;
+
+			if ( ! $wp_filesystem ) {
+				wp_send_json_error( array( 'message' => 'Could not initialize WP_Filesystem.' ) );
+			}
+
+			$tmp_zip = download_url( $pkg, 30 );
+			if ( is_wp_error( $tmp_zip ) ) {
+				wp_send_json_error( array( 'message' => $tmp_zip->get_error_message() ) );
+			}
+
+			$extract_dir = trailingslashit( $wp_filesystem->wp_content_dir() ) . 'upgrade/gawao-core-' . wp_generate_password( 8, false );
+			$wp_filesystem->mkdir( $extract_dir );
+
+			$unzipped = unzip_file( $tmp_zip, $extract_dir );
+			@unlink( $tmp_zip ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+
+			if ( is_wp_error( $unzipped ) ) {
+				$wp_filesystem->delete( $extract_dir, true );
+				wp_send_json_error( array( 'message' => $unzipped->get_error_message() ) );
+			}
+
+			$src_dir = trailingslashit( $extract_dir ) . 'gawao-suite-core/';
+			if ( ! $wp_filesystem->is_dir( $src_dir ) ) {
+				$src_dir = trailingslashit( $extract_dir );
+			}
+
+			$required_files = array(
+				'gawao-suite-loader.php',
+				'class-gawao-suite-core.php',
+				'class-gawao-github-updater.php',
+			);
+			foreach ( $required_files as $rf ) {
+				if ( ! $wp_filesystem->exists( $src_dir . $rf ) ) {
+					$wp_filesystem->delete( $extract_dir, true );
+					wp_send_json_error( array( 'message' => 'Invalid Suite Core archive: missing ' . $rf ) );
+				}
+			}
+
+			// Propagate updated Suite Core into EVERY installed Gawao plugin that bundles gawao-suite
+			$updated_targets = 0;
+			$plugins_dir     = trailingslashit( WP_PLUGIN_DIR );
+			$entries         = $wp_filesystem->dirlist( $plugins_dir );
+			if ( is_array( $entries ) ) {
+				foreach ( $entries as $folder => $info ) {
+					if ( 'd' !== $info['type'] ) {
+						continue;
+					}
+					$target_suite_dir = $plugins_dir . trailingslashit( $folder ) . 'includes/gawao-suite/';
+					if ( $wp_filesystem->is_dir( $target_suite_dir ) ) {
+						foreach ( $required_files as $rf ) {
+							$dest_file = $target_suite_dir . $rf;
+							$wp_filesystem->copy( $src_dir . $rf, $dest_file, true, FS_CHMOD_FILE );
+							if ( function_exists( 'opcache_invalidate' ) ) {
+								@opcache_invalidate( $dest_file, true ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+							}
+						}
+						$updated_targets++;
+					}
+				}
+			}
+
+			// Also keep Gawao Theme standalone updater in sync if theme is installed
+			$theme_updater = trailingslashit( get_theme_root() ) . 'gawao/inc/class-gawao-github-updater.php';
+			if ( $wp_filesystem->exists( $theme_updater ) ) {
+				$wp_filesystem->copy( $src_dir . 'class-gawao-github-updater.php', $theme_updater, true, FS_CHMOD_FILE );
+				if ( function_exists( 'opcache_invalidate' ) ) {
+					@opcache_invalidate( $theme_updater, true ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+				}
+			}
+
+			$wp_filesystem->delete( $extract_dir, true );
+
+			wp_send_json_success( array(
+				'message'         => sprintf( 'Gawao Suite Core updated to v%s across %d plugin(s).', $new_ver, $updated_targets ),
+				'slug'            => 'gawao-suite-core',
+				'type'            => 'core',
+				'name'            => 'Gawao Suite Core v' . $new_ver,
+				'core_version'    => $new_ver,
+				'updated_targets' => $updated_targets,
+			) );
 		}
 
 		/**
@@ -741,8 +867,22 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 						slug: job.slug
 					}).done(function(res){
 						if (res && res.success && res.data) {
-							updateCountersAndSidebar(res.data);
-							updateCardInPlace($card, res.data);
+							if (res.data.type === "core") {
+								$("#gawao-core-ver-pill").attr("class", "gawao-badge is-new").html("&#10003; Core v" + escHtml(res.data.core_version));
+								$b.fadeOut(150, function(){ $(this).remove(); });
+								var curUpd = Math.max(0, (parseInt($("#gawao-stat-updates").text(), 10) || 0) - 1);
+								$("#gawao-stat-updates").text(curUpd);
+								if (curUpd === 0) {
+									$("#gawao-stat-updates").removeClass("is-amber");
+									$("#gawao-hub-update-all").fadeOut(150);
+									$("#toplevel_page_gawao-suite .update-plugins").remove();
+								} else {
+									$("#toplevel_page_gawao-suite .plugin-count").text(curUpd);
+								}
+							} else {
+								updateCountersAndSidebar(res.data);
+								updateCardInPlace($card, res.data);
+							}
 							if (queue.length === 0) {
 								showToast(GawaoSuiteHub.i18n.allDone, true);
 							} else {
@@ -780,6 +920,9 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 
 				$("#gawao-hub-update-all").on("click", function(){
 					$(this).prop("disabled", true);
+					if ($("#gawao-hub-update-core").length) {
+						enqueueButton($("#gawao-hub-update-core"));
+					}
 					$(".gawao-hub-act[data-action=\"update\"]").each(function(){
 						enqueueButton($(this));
 					});
