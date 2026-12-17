@@ -3,13 +3,13 @@
 [![License: GPL v2+](https://img.shields.io/badge/License-GPLv2%2B-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
 [![WordPress 6.0+](https://img.shields.io/badge/WordPress-6.0%2B-21759b.svg)](https://wordpress.org/)
 [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/)
-[![Live Demo: gawao.com](https://img.shields.io/badge/Live_Demo-gawao.com-0f766e.svg)](https://gawao.com/)
+[![Live Demo: gawao.com](https://img.shields.io/badge/Live_Demo-gawao.com-0f766e.svg)](https://gawao.com/vi/)
 
 **Ngôn ngữ:** [English](../README.md) · [ไทย](README.th.md) · **Tiếng Việt** · [Deutsch](README.de.md) · [Français](README.fr.md) · [中文](README.zh.md)
 
-Kho mã nguồn mở chính thức của **Gawao WordPress Suite** từ **[gawao.com](https://gawao.com/)** — tập hợp các theme và plugin WordPress nhẹ, nhanh, không phụ thuộc CDN bên ngoài và hỗ trợ cập nhật 1 chạm trực tiếp ngay trong trang quản trị WordPress.
+Kho mã nguồn mở chính thức của **Gawao WordPress Suite** từ **[gawao.com](https://gawao.com/vi/)** — tập hợp các theme và plugin WordPress nhẹ, nhanh, không phụ thuộc CDN bên ngoài và hỗ trợ cập nhật 1 chạm trực tiếp ngay trong trang quản trị WordPress.
 
-> 🚀 **Live Theme Demo thực tế:** Trang chủ **[https://gawao.com/vi/](https://gawao.com/vi/)** (cùng bản gốc **[https://gawao.com/](https://gawao.com/)**) đang vận hành trực tiếp bằng chính **Gawao Theme (`v1.2.11`)** trong kho này trên 6 ngôn ngữ. Bạn có thể truy cập ngay để kiểm chứng tốc độ tải trang, Cloudflare Edge Cache và chế độ Sáng/Tối (Light/Dark Mode).
+> 🚀 **Live Theme Demo thực tế:** Trang chủ **[https://gawao.com/vi/](https://gawao.com/vi/)** (cùng bản gốc **[https://gawao.com/](https://gawao.com/vi/)**) đang vận hành trực tiếp bằng chính **Gawao Theme (`v1.2.11`)** trong kho này trên 6 ngôn ngữ. Bạn có thể truy cập ngay để kiểm chứng tốc độ tải trang, Cloudflare Edge Cache và chế độ Sáng/Tối (Light/Dark Mode).
 
 ---
 
@@ -105,4 +105,4 @@ Mọi theme và plugin trong bộ này đều tích hợp sẵn trình cập nh�
 
 Toàn bộ theme và plugin trong kho này được phát hành theo giấy phép **GNU General Public License v2.0 or later (GPLv2+)** — miễn phí cho cả website cá nhân và thương mại.
 
-Phát triển bởi **[Gawao.com](https://gawao.com/)** · Khám phá thêm công cụ WordPress miễn phí tại **[gawao.com/vi/mien-phi/](https://gawao.com/vi/mien-phi/)**.
+Phát triển bởi **[Gawao.com](https://gawao.com/vi/)** · Khám phá thêm công cụ WordPress miễn phí tại **[gawao.com/vi/mien-phi/](https://gawao.com/vi/mien-phi/)**.

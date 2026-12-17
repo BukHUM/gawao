@@ -3,13 +3,13 @@
 [![License: GPL v2+](https://img.shields.io/badge/License-GPLv2%2B-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
 [![WordPress 6.0+](https://img.shields.io/badge/WordPress-6.0%2B-21759b.svg)](https://wordpress.org/)
 [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/)
-[![Live Demo: gawao.com](https://img.shields.io/badge/Live_Demo-gawao.com-0f766e.svg)](https://gawao.com/)
+[![Live Demo: gawao.com](https://img.shields.io/badge/Live_Demo-gawao.com-0f766e.svg)](https://gawao.com/zh/)
 
 **語言：** [English](../README.md) · [ไทย](README.th.md) · [Tiếng Việt](README.vi.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **中文**
 
-由 **[gawao.com](https://gawao.com/)** 打造的 **Gawao WordPress Suite** 官方開源專案 — 專為內容出版者與部落格設計的輕量、高速、零外部 CDN 依賴 WordPress 佈景主題與外掛，並支援於 WordPress 後台直接一鍵自動更新。
+由 **[gawao.com](https://gawao.com/zh/)** 打造的 **Gawao WordPress Suite** 官方開源專案 — 專為內容出版者與部落格設計的輕量、高速、零外部 CDN 依賴 WordPress 佈景主題與外掛，並支援於 WordPress 後台直接一鍵自動更新。
 
-> 🚀 **線上實機展示（Live Theme Demo）：** 主站 **[https://gawao.com/zh/](https://gawao.com/zh/)**（以及 **[https://gawao.com/](https://gawao.com/)**) 正是直接採用本專案的 **Gawao 佈景主題（`v1.2.11`）** 正式運作，支援 6 種語系。歡迎直接點擊測試實際載入速度、Cloudflare 邊緣快取與深淺色模式體驗。
+> 🚀 **線上實機展示（Live Theme Demo）：** 主站 **[https://gawao.com/zh/](https://gawao.com/zh/)** 正是直接採用本專案的 **Gawao 佈景主題（`v1.2.11`）** 正式運作，支援 6 種語系。歡迎直接點擊測試實際載入速度、Cloudflare 邊緣快取與深淺色模式體驗。
 
 ---
 
@@ -100,4 +100,4 @@
 
 本專案的所有佈景主題與外掛均採用 **GNU General Public License v2.0 或更新版本（GPLv2+）** 授權，個人與商業網站皆可免費使用。
 
-由 **[Gawao.com](https://gawao.com/)** 開發維護 · 更多免費 WordPress 佈景主題與外掛請見 **[gawao.com/zh/zh-free-tools/](https://gawao.com/zh/zh-free-tools/)**。
+由 **[Gawao.com](https://gawao.com/zh/)** 開發維護 · 更多免費 WordPress 佈景主題與外掛請見 **[gawao.com/zh/zh-free-tools/](https://gawao.com/zh/zh-free-tools/)**。

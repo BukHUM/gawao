@@ -3,13 +3,13 @@
 [![License: GPL v2+](https://img.shields.io/badge/License-GPLv2%2B-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
 [![WordPress 6.0+](https://img.shields.io/badge/WordPress-6.0%2B-21759b.svg)](https://wordpress.org/)
 [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/)
-[![Live Demo: gawao.com](https://img.shields.io/badge/Live_Demo-gawao.com-0f766e.svg)](https://gawao.com/)
+[![Live Demo: gawao.com](https://img.shields.io/badge/Live_Demo-gawao.com-0f766e.svg)](https://gawao.com/fr/)
 
 **Langues :** [English](../README.md) · [ไทย](README.th.md) · [Tiếng Việt](README.vi.md) · [Deutsch](README.de.md) · **Français** · [中文](README.zh.md)
 
-Dépôt open-source officiel de la **Gawao WordPress Suite** par **[gawao.com](https://gawao.com/)** — des thèmes et extensions WordPress rapides, légers, sans dépendance CDN externe et dotés de mises à jour natives en 1 clic directement depuis `wp-admin`.
+Dépôt open-source officiel de la **Gawao WordPress Suite** par **[gawao.com](https://gawao.com/fr/)** — des thèmes et extensions WordPress rapides, légers, sans dépendance CDN externe et dotés de mises à jour natives en 1 clic directement depuis `wp-admin`.
 
-> 🚀 **Démo Live en Production :** **[https://gawao.com/fr/](https://gawao.com/fr/)** (ainsi que **[https://gawao.com/](https://gawao.com/)**) tourne en production avec le **Thème Gawao (`v1.2.11`)** de ce dépôt en 6 langues. Visitez le site pour tester en conditions réelles la vitesse, le cache Edge Cloudflare et le Mode Clair/Sombre.
+> 🚀 **Démo Live en Production :** **[https://gawao.com/fr/](https://gawao.com/fr/)** (ainsi que **[https://gawao.com/](https://gawao.com/fr/)**) tourne en production avec le **Thème Gawao (`v1.2.11`)** de ce dépôt en 6 langues. Visitez le site pour tester en conditions réelles la vitesse, le cache Edge Cloudflare et le Mode Clair/Sombre.
 
 ---
 
@@ -100,4 +100,4 @@ Chaque thème et extension intègre un module de mise à jour léger ([`core/gaw
 
 Distribué sous licence **GNU General Public License v2.0 ou ultérieure (GPLv2+)** — gratuit pour les sites personnels et commerciaux.
 
-Conçu par **[Gawao.com](https://gawao.com/)** · Retrouvez tous nos outils gratuits sur **[gawao.com/fr/gratuit/](https://gawao.com/fr/gratuit/)**.
+Conçu par **[Gawao.com](https://gawao.com/fr/)** · Retrouvez tous nos outils gratuits sur **[gawao.com/fr/gratuit/](https://gawao.com/fr/gratuit/)**.

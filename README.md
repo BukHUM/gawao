@@ -3,13 +3,13 @@
 [![License: GPL v2+](https://img.shields.io/badge/License-GPLv2%2B-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
 [![WordPress 6.0+](https://img.shields.io/badge/WordPress-6.0%2B-21759b.svg)](https://wordpress.org/)
 [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/)
-[![Live Demo: gawao.com](https://img.shields.io/badge/Live_Demo-gawao.com-0f766e.svg)](https://gawao.com/)
+[![Live Demo: gawao.com](https://img.shields.io/badge/Live_Demo-gawao.com-0f766e.svg)](https://gawao.com/en/)
 
 **Languages:** **English** · [ไทย](docs/README.th.md) · [Tiếng Việt](docs/README.vi.md) · [Deutsch](docs/README.de.md) · [Français](docs/README.fr.md) · [中文](docs/README.zh.md)
 
-Official open-source repository for the **Gawao WordPress Suite** by **[gawao.com](https://gawao.com/)** — fast, lightweight, zero-bloat WordPress themes and plugins built for publishers, bloggers, and site owners, with native 1-click updates right inside `wp-admin`.
+Official open-source repository for the **Gawao WordPress Suite** by **[gawao.com](https://gawao.com/en/)** — fast, lightweight, zero-bloat WordPress themes and plugins built for publishers, bloggers, and site owners, with native 1-click updates right inside `wp-admin`.
 
-> 🚀 **Live Production Demo:** **[https://gawao.com/](https://gawao.com/)** runs on the exact **Gawao Theme (`v1.2.11`)** from this repository across 6 languages (`TH`, `EN`, `VI`, `DE`, `FR`, `ZH`). Visit the live site to test real-world page speed, Cloudflare Edge caching, and Light/Dark Mode UX firsthand.
+> 🚀 **Live Production Demo:** **[https://gawao.com/en/](https://gawao.com/en/)** runs on the exact **Gawao Theme (`v1.2.11`)** from this repository across 6 languages (`TH`, `EN`, `VI`, `DE`, `FR`, `ZH`). Visit the live site to test real-world page speed, Cloudflare Edge caching, and Light/Dark Mode UX firsthand.
 
 ---
 
@@ -128,4 +128,4 @@ gawao/
 
 All themes and plugins in this repository are licensed under the **GNU General Public License v2.0 or later (GPLv2+)** — free for personal and commercial WordPress sites.
 
-Made with care by **[Gawao.com](https://gawao.com/)** · Browse more tutorials and free WordPress tools at **[gawao.com/en/free-tools/](https://gawao.com/en/free-tools/)**.
+Made with care by **[Gawao.com](https://gawao.com/en/)** · Browse more tutorials and free WordPress tools at **[gawao.com/en/free-tools/](https://gawao.com/en/free-tools/)**.

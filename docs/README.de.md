@@ -3,13 +3,13 @@
 [![License: GPL v2+](https://img.shields.io/badge/License-GPLv2%2B-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
 [![WordPress 6.0+](https://img.shields.io/badge/WordPress-6.0%2B-21759b.svg)](https://wordpress.org/)
 [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/)
-[![Live Demo: gawao.com](https://img.shields.io/badge/Live_Demo-gawao.com-0f766e.svg)](https://gawao.com/)
+[![Live Demo: gawao.com](https://img.shields.io/badge/Live_Demo-gawao.com-0f766e.svg)](https://gawao.com/de/)
 
 **Sprachen:** [English](../README.md) · [ไทย](README.th.md) · [Tiếng Việt](README.vi.md) · **Deutsch** · [Français](README.fr.md) · [中文](README.zh.md)
 
-Offizielles Open-Source-Repository der **Gawao WordPress Suite** von **[gawao.com](https://gawao.com/)** — schnelle, schlanke WordPress-Themes und -Plugins ohne unnötigen Ballast, ohne externe CDN-Abhängigkeiten und mit nativen 1-Klick-Updates direkt im WordPress-Dashboard.
+Offizielles Open-Source-Repository der **Gawao WordPress Suite** von **[gawao.com](https://gawao.com/de/)** — schnelle, schlanke WordPress-Themes und -Plugins ohne unnötigen Ballast, ohne externe CDN-Abhängigkeiten und mit nativen 1-Klick-Updates direkt im WordPress-Dashboard.
 
-> 🚀 **Live-Theme-Demo im Produktivbetrieb:** **[https://gawao.com/de/](https://gawao.com/de/)** (sowie die Hauptseite **[https://gawao.com/](https://gawao.com/)**) läuft produktiv mit dem **Gawao Theme (`v1.2.11`)** aus diesem Repository in 6 Sprachen. Testen Sie Ladezeit, Cloudflare-Edge-Caching und den Light/Dark-Modus direkt live.
+> 🚀 **Live-Theme-Demo im Produktivbetrieb:** **[https://gawao.com/de/](https://gawao.com/de/)** (sowie die Hauptseite **[https://gawao.com/](https://gawao.com/de/)**) läuft produktiv mit dem **Gawao Theme (`v1.2.11`)** aus diesem Repository in 6 Sprachen. Testen Sie Ladezeit, Cloudflare-Edge-Caching und den Light/Dark-Modus direkt live.
 
 ---
 
@@ -105,4 +105,4 @@ Jedes Theme und Plugin nutzt einen schlanken Updater ([`core/gawao-updater/class
 
 Alle Themes und Plugins in diesem Repository stehen unter der **GNU General Public License v2.0 oder neuer (GPLv2+)** — kostenlos für private und kommerzielle WordPress-Websites.
 
-Entwickelt von **[Gawao.com](https://gawao.com/)** · Weitere kostenlose WordPress-Tools unter **[gawao.com/de/kostenlos/](https://gawao.com/de/kostenlos/)**.
+Entwickelt von **[Gawao.com](https://gawao.com/de/)** · Weitere kostenlose WordPress-Tools unter **[gawao.com/de/kostenlos/](https://gawao.com/de/kostenlos/)**.
