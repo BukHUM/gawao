@@ -59,6 +59,9 @@ class Gawao_Audit_Admin_UI {
 	 * Register top-level admin menu (Administrators only).
 	 */
 	public static function register_menu() {
+		if ( class_exists( 'Gawao_Suite_Core' ) ) {
+			return;
+		}
 		add_menu_page(
 			self::t( 'SEO Content Audit' ),
 			self::t( 'Content Audit' ),
@@ -76,7 +79,10 @@ class Gawao_Audit_Admin_UI {
 	 * @param string $hook Current admin screen hook.
 	 */
 	public static function enqueue_assets( $hook ) {
-		if ( 'toplevel_page_gawao-content-audit' === $hook ) {
+		$is_audit_page = ( 'toplevel_page_gawao-content-audit' === $hook )
+			|| ( 'gawao_page_gawao-content-audit' === $hook )
+			|| ( isset( $_GET['page'] ) && 'gawao-content-audit' === $_GET['page'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( $is_audit_page ) {
 			wp_enqueue_style(
 				'gawao-audit-fonts',
 				'https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap',

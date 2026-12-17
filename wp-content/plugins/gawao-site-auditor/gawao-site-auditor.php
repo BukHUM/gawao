@@ -3,7 +3,7 @@
  * Plugin Name: Gawao Site Auditor
  * Plugin URI: https://gawao.com
  * Description: Comprehensive WordPress Site Auditor (Inside-Out & Outside-In): Performance, Cloudflare Cache & TTFB, PageSpeed Insights, DB Autoload & Cleanup, Security Hardening, Core Checksums, Theme/Plugin Source Code Static Analysis, PHP Error Log Watcher, Technical SEO, and Scheduled Telegram/Email Alerts.
- * Version: 1.0.1
+ * Version: 1.1.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: กาเหว่า
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GAWAO_AUDITOR_VERSION', '1.0.1' );
+define( 'GAWAO_AUDITOR_VERSION', '1.1.0' );
 define( 'GAWAO_AUDITOR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GAWAO_AUDITOR_URL', plugin_dir_url( __FILE__ ) );
 define( 'GAWAO_AUDITOR_BASENAME', plugin_basename( __FILE__ ) );
@@ -126,22 +126,29 @@ add_filter( 'plugin_action_links_' . GAWAO_AUDITOR_BASENAME, function( $links ) 
 } );
 
 /**
- * Initialize Admin UI on backend only.
+ * Load Gawao Suite Core (Unified Gawao menu, Suite Dashboard & GitHub Auto-Updater)
+ * and initialize Admin UI on backend only.
  */
+if ( is_admin() || wp_doing_cron() ) {
+	$gawao_suite_loader = __DIR__ . '/includes/gawao-suite/gawao-suite-loader.php';
+	if ( file_exists( $gawao_suite_loader ) ) {
+		require_once $gawao_suite_loader;
+		gawao_suite_register_product( array(
+			'slug'            => 'gawao-site-auditor',
+			'plugin_file'     => GAWAO_AUDITOR_BASENAME,
+			'version'         => GAWAO_AUDITOR_VERSION,
+			'name'            => 'Gawao Site Auditor',
+			'menu_title'      => 'Site Auditor',
+			'menu_slug'       => 'gawao-site-auditor',
+			'capability'      => 'manage_options',
+			'render_callback' => array( 'Gawao_Auditor_Admin_UI', 'render_page' ),
+			'position'        => 20,
+		) );
+	}
+}
+
 add_action( 'plugins_loaded', function() {
 	if ( is_admin() && class_exists( 'Gawao_Auditor_Admin_UI' ) ) {
 		Gawao_Auditor_Admin_UI::init();
-	}
-
-	if ( is_admin() || wp_doing_cron() ) {
-		$updater = __DIR__ . '/includes/class-gawao-github-updater.php';
-		if ( file_exists( $updater ) ) {
-			require_once $updater;
-			Gawao_GitHub_Updater::register_plugin( array(
-				'slug'        => 'gawao-site-auditor',
-				'plugin_file' => GAWAO_AUDITOR_BASENAME,
-				'version'     => GAWAO_AUDITOR_VERSION,
-			) );
-		}
 	}
 } );

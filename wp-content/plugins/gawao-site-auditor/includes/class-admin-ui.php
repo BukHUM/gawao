@@ -26,6 +26,9 @@ class Gawao_Auditor_Admin_UI {
 	}
 
 	public static function register_menu() {
+		if ( class_exists( 'Gawao_Suite_Core' ) ) {
+			return;
+		}
 		add_menu_page(
 			self::t( 'Gawao Site Auditor', 'Gawao Site Auditor' ),
 			self::t( 'Site Auditor', 'Site Auditor' ),
@@ -38,7 +41,10 @@ class Gawao_Auditor_Admin_UI {
 	}
 
 	public static function enqueue_assets( $hook ) {
-		if ( 'toplevel_page_gawao-site-auditor' !== $hook ) {
+		$is_auditor_page = ( 'toplevel_page_gawao-site-auditor' === $hook )
+			|| ( 'gawao_page_gawao-site-auditor' === $hook )
+			|| ( isset( $_GET['page'] ) && 'gawao-site-auditor' === $_GET['page'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( ! $is_auditor_page ) {
 			return;
 		}
 		wp_enqueue_style(

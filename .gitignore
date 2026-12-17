@@ -30,6 +30,9 @@
 /wp-content/plugins/*
 !/wp-content/plugins/gawao-content-audit/
 !/wp-content/plugins/gawao-site-auditor/
+!/wp-content/plugins/gawao-user-avatar/
+!/wp-content/plugins/gawao-link-page/
+!/wp-content/plugins/gawao-timeline/
 
 # --- Always Ignore Everywhere (Safety Net) ---
 .env

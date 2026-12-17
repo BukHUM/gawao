@@ -1,0 +1,804 @@
+/**
+ * Gawao User Avatar — Gawao Suite Modern Admin Styles
+ *
+ * Matches Gawao Suite Core card design (`Google Sans`, `Noto Sans Thai`, #fff cards, #e2e8f0 borders, #1a73e8 primary).
+ */
+
+.wrap.gawao-ua-wrap {
+	max-width: 1080px !important;
+	margin: 18px 20px 42px 0 !important;
+	font-family: "Google Sans", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	color: #0f172a;
+}
+
+.gawao-ua-wrap *,
+.gawao-ua-wrap *::before,
+.gawao-ua-wrap *::after {
+	box-sizing: border-box;
+}
+
+/* Header Card */
+.gawao-ua-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 16px;
+	padding: 20px 24px;
+	margin-bottom: 16px;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.gawao-ua-brand {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	flex: 1;
+	min-width: 280px;
+}
+
+.gawao-ua-logo {
+	width: 48px;
+	height: 48px;
+	border-radius: 13px;
+	background: linear-gradient(135deg, #1a73e8, #1d4ed8);
+	color: #ffffff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 4px 14px rgba(26, 115, 232, 0.26);
+	flex-shrink: 0;
+}
+
+.gawao-ua-logo .dashicons {
+	font-size: 24px;
+	width: 24px;
+	height: 24px;
+	line-height: 1;
+}
+
+.gawao-ua-header h1 {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-size: 22px;
+	font-weight: 700;
+	color: #0f172a;
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.gawao-ua-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #1d4ed8;
+	background: #eff6ff;
+	border: 1px solid #bfdbfe;
+	line-height: 1.5;
+}
+
+.gawao-ua-pill.is-green {
+	color: #15803d;
+	background: #dcfce7;
+	border-color: #bbf7d0;
+}
+
+.gawao-ua-pill.is-amber {
+	color: #b45309;
+	background: #fef3c7;
+	border-color: #fde68a;
+}
+
+.gawao-ua-sub {
+	margin: 5px 0 0;
+	font-size: 13.5px;
+	line-height: 1.5;
+	color: #64748b;
+}
+
+.gawao-ua-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+/* Buttons with centered Dashicons */
+.wp-core-ui .gawao-ua-wrap .button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 36px;
+	padding: 0 14px;
+	border-radius: 9px;
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.2;
+	transition: all 0.15s ease;
+}
+
+.wp-core-ui .gawao-ua-wrap .gawao-ua-btn {
+	background: #ffffff;
+	border-color: #cbd5e1;
+	color: #1e293b;
+}
+
+.wp-core-ui .gawao-ua-wrap .gawao-ua-btn:hover {
+	background: #f8fafc;
+	border-color: #94a3b8;
+	color: #0f172a;
+}
+
+.wp-core-ui .gawao-ua-wrap .gawao-ua-btn-primary {
+	min-height: 40px;
+	padding: 0 20px;
+	background: #1a73e8;
+	border-color: #1a73e8;
+	color: #ffffff;
+	box-shadow: 0 2px 8px rgba(26, 115, 232, 0.24);
+}
+
+.wp-core-ui .gawao-ua-wrap .gawao-ua-btn-primary:hover,
+.wp-core-ui .gawao-ua-wrap .gawao-ua-btn-primary:focus {
+	background: #1557b0;
+	border-color: #1557b0;
+	color: #ffffff;
+}
+
+.gawao-ua-wrap .button .dashicons {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	line-height: 1;
+	margin: 0;
+}
+
+/* KPI Stats */
+.gawao-ua-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 14px;
+	margin-bottom: 16px;
+}
+
+.gawao-ua-stat {
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 14px;
+	padding: 15px 20px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.gawao-ua-stat-label {
+	font-size: 13px;
+	font-weight: 600;
+	color: #64748b;
+}
+
+.gawao-ua-stat-val {
+	font-size: 22px;
+	font-weight: 800;
+	color: #0f172a;
+}
+
+.gawao-ua-stat-val.is-text {
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.gawao-ua-stat-val.is-blue {
+	color: #1a73e8;
+}
+
+.gawao-ua-stat-val.is-green {
+	color: #16a34a;
+}
+
+.gawao-ua-stat-val.is-amber {
+	color: #d97706;
+}
+
+/* Toast Banner */
+.gawao-ua-toast {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 16px;
+	border-radius: 11px;
+	margin-bottom: 16px;
+	font-size: 13.5px;
+	font-weight: 600;
+}
+
+.gawao-ua-toast.is-ok {
+	background: #f0fdf4;
+	border: 1px solid #bbf7d0;
+	color: #166534;
+}
+
+.gawao-ua-toast.is-err {
+	background: #fef2f2;
+	border: 1px solid #fecaca;
+	color: #991b1b;
+}
+
+/* Tabs */
+.gawao-ua-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 16px;
+}
+
+.gawao-ua-tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 10px 16px;
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 11px;
+	font-family: inherit;
+	font-size: 13.5px;
+	font-weight: 600;
+	color: #475569;
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.gawao-ua-tab:hover {
+	border-color: #cbd5e1;
+	color: #0f172a;
+}
+
+.gawao-ua-tab.is-active {
+	background: #eff6ff;
+	border-color: #93c5fd;
+	color: #1a73e8;
+	box-shadow: 0 1px 3px rgba(26, 115, 232, 0.08);
+}
+
+.gawao-ua-tab .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.gawao-ua-tab-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 20px;
+	height: 20px;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: #f59e0b;
+	color: #ffffff;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.gawao-ua-panel {
+	display: none;
+}
+
+.gawao-ua-panel.is-active {
+	display: block;
+}
+
+/* Content Cards */
+.gawao-ua-card {
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 16px;
+	padding: 22px 24px;
+	margin-bottom: 18px;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+
+.gawao-ua-card-title {
+	margin: 0 0 16px !important;
+	padding: 0 0 14px !important;
+	border-bottom: 1px solid #f1f5f9;
+	font-size: 16.5px;
+	font-weight: 700;
+	color: #0f172a;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.gawao-ua-card-title .dashicons {
+	color: #1a73e8;
+	font-size: 19px;
+	width: 19px;
+	height: 19px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.gawao-ua-lead {
+	margin: 0 0 18px;
+	font-size: 13.5px;
+	line-height: 1.6;
+	color: #475569;
+}
+
+.gawao-ua-field {
+	margin-bottom: 6px;
+}
+
+.gawao-ua-sep {
+	border: 0;
+	border-top: 1px solid #f1f5f9;
+	margin: 18px 0;
+}
+
+.gawao-ua-label {
+	display: block;
+	font-size: 14px;
+	font-weight: 700;
+	color: #0f172a;
+	margin-bottom: 10px;
+}
+
+.gawao-ua-hint {
+	margin: 4px 0 0;
+	font-size: 13px;
+	line-height: 1.5;
+	color: #64748b;
+}
+
+/* Modern Switch Toggle */
+.gawao-ua-switch-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+	cursor: pointer;
+}
+
+.gawao-ua-switch-row input[type="checkbox"] {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.gawao-ua-switch-ui {
+	position: relative;
+	width: 44px;
+	height: 24px;
+	border-radius: 999px;
+	background: #cbd5e1;
+	transition: background 0.2s ease;
+	flex-shrink: 0;
+	margin-top: 2px;
+}
+
+.gawao-ua-switch-ui::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: #ffffff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+	transition: transform 0.2s ease;
+}
+
+.gawao-ua-switch-row input[type="checkbox"]:checked + .gawao-ua-switch-ui {
+	background: #1a73e8;
+}
+
+.gawao-ua-switch-row input[type="checkbox"]:checked + .gawao-ua-switch-ui::after {
+	transform: translateX(20px);
+}
+
+.gawao-ua-switch-text {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.gawao-ua-switch-text strong {
+	font-size: 14px;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+.gawao-ua-switch-text small {
+	font-size: 13px;
+	line-height: 1.5;
+	color: #64748b;
+}
+
+/* Radio Option Cards */
+.gawao-ua-radio-grid {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.gawao-ua-radio-card {
+	display: block;
+	border: 1px solid #e2e8f0;
+	border-radius: 13px;
+	padding: 15px 18px;
+	background: #fcfdff;
+	cursor: pointer;
+	transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.gawao-ua-radio-card:hover {
+	border-color: #cbd5e1;
+}
+
+.gawao-ua-radio-card.is-selected {
+	border-color: #60a5fa;
+	background: #f8fbff;
+	box-shadow: 0 0 0 1px rgba(26, 115, 232, 0.15);
+}
+
+.gawao-ua-radio-head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.gawao-ua-radio-head input[type="radio"] {
+	margin: 0;
+}
+
+.gawao-ua-radio-head strong {
+	font-size: 14px;
+	color: #0f172a;
+}
+
+.gawao-ua-radio-desc {
+	margin: 6px 0 0 26px;
+	font-size: 13px;
+	line-height: 1.55;
+	color: #64748b;
+}
+
+/* Live SVG Initials Preview Strip */
+.gawao-ua-preview-strip {
+	margin: 14px 0 2px 26px;
+	padding: 12px 14px;
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 11px;
+}
+
+.gawao-ua-preview-caption {
+	display: block;
+	font-size: 12px;
+	font-weight: 700;
+	color: #475569;
+	margin-bottom: 10px;
+}
+
+.gawao-ua-preview-avatars {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+}
+
+.gawao-ua-sample {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 5px 10px 5px 6px;
+	background: #f8fafc;
+	border: 1px solid #e2e8f0;
+	border-radius: 999px;
+}
+
+.gawao-ua-sample img {
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	display: block;
+}
+
+.gawao-ua-sample span {
+	font-size: 12px;
+	font-weight: 600;
+	color: #334155;
+}
+
+/* Custom URL row */
+.gawao-ua-custom-url-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin: 12px 0 0 26px;
+}
+
+.gawao-ua-custom-thumb {
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 1px solid #cbd5e1;
+}
+
+.gawao-ua-input {
+	min-height: 36px;
+	padding: 6px 12px !important;
+	border: 1px solid #cbd5e1 !important;
+	border-radius: 9px !important;
+	font-size: 13.5px !important;
+	flex: 1;
+	min-width: 240px;
+}
+
+.gawao-ua-input:focus {
+	border-color: #1a73e8 !important;
+	box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.16) !important;
+}
+
+/* Role Chips */
+.gawao-ua-roles-grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.gawao-ua-role-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 13px;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	background: #f8fafc;
+	font-size: 13px;
+	font-weight: 600;
+	color: #334155;
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.gawao-ua-role-chip.is-checked {
+	background: #eff6ff;
+	border-color: #93c5fd;
+	color: #1e40af;
+}
+
+.gawao-ua-role-chip input[type="checkbox"] {
+	margin: 0;
+}
+
+.gawao-ua-role-chip code {
+	font-size: 11px;
+	background: rgba(15, 23, 42, 0.06);
+	padding: 1px 6px;
+	border-radius: 5px;
+	color: #475569;
+}
+
+/* Max KB inline row */
+.gawao-ua-inline-field {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.gawao-ua-kb-box {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 700;
+	color: #475569;
+}
+
+.gawao-ua-num {
+	width: 110px !important;
+	min-width: 110px !important;
+	flex: none !important;
+	text-align: right;
+	font-weight: 700;
+}
+
+.gawao-ua-card-foot {
+	margin-top: 20px;
+	padding-top: 16px;
+	border-top: 1px solid #f1f5f9;
+	display: flex;
+	justify-content: flex-end;
+}
+
+/* Shortcode Cards */
+.gawao-ua-sc-list {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.gawao-ua-sc-item {
+	border: 1px solid #e2e8f0;
+	border-radius: 13px;
+	padding: 16px 18px;
+	background: #f8fafc;
+}
+
+.gawao-ua-sc-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 10px;
+}
+
+.gawao-ua-sc-head strong {
+	font-size: 14px;
+	color: #0f172a;
+}
+
+.gawao-ua-code {
+	margin: 0 0 8px;
+	padding: 11px 14px;
+	background: #0f172a;
+	color: #e2e8f0;
+	border-radius: 9px;
+	font-size: 13px;
+	overflow-x: auto;
+}
+
+.gawao-ua-code code {
+	background: transparent;
+	color: #93c5fd;
+	padding: 0;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.gawao-ua-sc-desc {
+	margin: 0;
+	font-size: 13px;
+	color: #64748b;
+}
+
+/* 1-Click Migration Tab */
+.gawao-ua-mig-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+	gap: 12px;
+	margin-bottom: 18px;
+}
+
+.gawao-ua-mig-box {
+	border: 1px solid #e2e8f0;
+	border-radius: 13px;
+	padding: 14px 18px;
+	background: #f8fafc;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.gawao-ua-mig-box span {
+	font-size: 12.5px;
+	font-weight: 600;
+	color: #64748b;
+}
+
+.gawao-ua-mig-box strong {
+	font-size: 24px;
+	font-weight: 800;
+	color: #0f172a;
+}
+
+.gawao-ua-mig-box.is-amber strong {
+	color: #d97706;
+}
+
+.gawao-ua-mig-box.is-green strong {
+	color: #16a34a;
+}
+
+.gawao-ua-mig-actions {
+	margin-bottom: 18px;
+}
+
+.gawao-ua-table-wrap {
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+.gawao-ua-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13.5px;
+}
+
+.gawao-ua-table th,
+.gawao-ua-table td {
+	padding: 11px 16px;
+	text-align: left;
+	border-bottom: 1px solid #f1f5f9;
+}
+
+.gawao-ua-table th {
+	background: #f8fafc;
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	color: #64748b;
+}
+
+.gawao-ua-table tr:last-child td {
+	border-bottom: 0;
+}
+
+.gawao-ua-user-cell {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.gawao-ua-user-cell img {
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.gawao-ua-empty-ok {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 18px 20px;
+	border-radius: 12px;
+	background: #f0fdf4;
+	border: 1px solid #bbf7d0;
+	color: #166534;
+}
+
+.gawao-ua-empty-ok .dashicons {
+	font-size: 22px;
+	width: 22px;
+	height: 22px;
+}
+
+.gawao-ua-empty-ok p {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+@keyframes gawaoUaSpin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.gawao-spin {
+	animation: gawaoUaSpin 0.9s linear infinite;
+}

@@ -1,21 +1,15 @@
 <#
 .SYNOPSIS
   Build clean WordPress-installable ZIP packages for Gawao Suite products
-  and update catalog.json for GitHub Releases auto-updates.
+  (auto-syncing core/gawao-suite/ into plugins) and update catalog.json.
 
 .EXAMPLE
-  # Build a single plugin ZIP (output: dist\gawao-content-audit.zip)
-  .\tools\build-release.ps1 -Product gawao-content-audit
-
-  # Build all products (theme + plugins) and update catalog.json
   .\tools\build-release.ps1 -Product all
-
-  # Build AND create/upload GitHub Release via gh CLI
-  .\tools\build-release.ps1 -Product gawao-content-audit -Publish -Notes "Bug fixes and performance improvements"
+  .\tools\build-release.ps1 -Product gawao-user-avatar -Publish -Notes "Initial release"
 #>
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet("gawao", "gawao-content-audit", "gawao-site-auditor", "all")]
+    [ValidateSet("gawao", "gawao-content-audit", "gawao-site-auditor", "gawao-user-avatar", "gawao-link-page", "gawao-timeline", "all")]
     [string]$Product,
 
     [switch]$Publish,
@@ -28,6 +22,7 @@ $ErrorActionPreference = "Stop"
 $RepoRoot    = Split-Path -Parent $PSScriptRoot
 $DistDir     = Join-Path $RepoRoot "dist"
 $CatalogPath = Join-Path $RepoRoot "catalog.json"
+$SuiteCore   = Join-Path $RepoRoot "core\gawao-suite"
 $RepoSlug    = "BukHUM/gawao"
 
 $ProductMap = @{
@@ -46,6 +41,21 @@ $ProductMap = @{
         SourceDir  = Join-Path $RepoRoot "wp-content\plugins\gawao-site-auditor"
         HeaderFile = "gawao-site-auditor.php"
     }
+    "gawao-user-avatar" = @{
+        Type       = "plugin"
+        SourceDir  = Join-Path $RepoRoot "wp-content\plugins\gawao-user-avatar"
+        HeaderFile = "gawao-user-avatar.php"
+    }
+    "gawao-link-page" = @{
+        Type       = "plugin"
+        SourceDir  = Join-Path $RepoRoot "wp-content\plugins\gawao-link-page"
+        HeaderFile = "gawao-link-page.php"
+    }
+    "gawao-timeline" = @{
+        Type       = "plugin"
+        SourceDir  = Join-Path $RepoRoot "wp-content\plugins\gawao-timeline"
+        HeaderFile = "gawao-timeline.php"
+    }
 }
 
 function Get-ProductVersion {
@@ -60,10 +70,20 @@ function Get-ProductVersion {
 function Build-ProductZip {
     param([string]$Slug)
 
-    $info = $ProductMap[$Slug]
+    $info   = $ProductMap[$Slug]
     $srcDir = $info.SourceDir
     if (-not (Test-Path $srcDir)) {
         throw "Source directory not found: $srcDir"
+    }
+
+    # Keep bundled gawao-suite core in sync across all plugins
+    if ($info.Type -eq "plugin" -and (Test-Path $SuiteCore)) {
+        $pluginCoreDest = Join-Path $srcDir "includes\gawao-suite"
+        New-Item -ItemType Directory -Path $pluginCoreDest -Force | Out-Null
+        Copy-Item -Path (Join-Path $SuiteCore "*") -Destination $pluginCoreDest -Force
+    }
+    elseif ($info.Type -eq "theme" -and (Test-Path (Join-Path $SuiteCore "class-gawao-github-updater.php"))) {
+        Copy-Item -Path (Join-Path $SuiteCore "class-gawao-github-updater.php") -Destination (Join-Path $srcDir "inc\class-gawao-github-updater.php") -Force
     }
 
     $version = Get-ProductVersion -HeaderPath (Join-Path $srcDir $info.HeaderFile)
@@ -78,7 +98,6 @@ function Build-ProductZip {
         Remove-Item -Force $zipPath
     }
 
-    # Stage clean copy in system %TEMP% so the ZIP always has exact root folder `<slug>/`
     $stageRoot = Join-Path $env:TEMP ("gawao-stage-" + [Guid]::NewGuid().ToString("N"))
     $stageDir  = Join-Path $stageRoot $Slug
     New-Item -ItemType Directory -Path $stageDir -Force | Out-Null
@@ -86,14 +105,12 @@ function Build-ProductZip {
     try {
         Copy-Item -Path (Join-Path $srcDir "*") -Destination $stageDir -Recurse -Force
 
-        # Remove dev/junk files if any
         $excludePatterns = @("node_modules", ".git", ".DS_Store", "Thumbs.db", "*.log", "*.zip", ".env", "secret.txt")
         foreach ($pat in $excludePatterns) {
             Get-ChildItem -Path $stageDir -Recurse -Force -Filter $pat -ErrorAction SilentlyContinue |
                 Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
         }
 
-        # Build ZIP with POSIX forward slashes ('/') for 100% compatibility on Linux WordPress servers
         $py = Get-Command python -ErrorAction SilentlyContinue
         if ($py) {
             $pyScript = "import os, sys, zipfile; root, out = sys.argv[1], sys.argv[2]`nwith zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as zf:`n  for dp, _, fns in os.walk(root):`n    for fn in sorted(fns):`n      fp = os.path.join(dp, fn)`n      zf.write(fp, os.path.relpath(fp, root).replace(os.sep, '/'))`n"
@@ -114,21 +131,15 @@ function Build-ProductZip {
     $sizeKB = [Math]::Round((Get-Item $zipPath).Length / 1KB, 1)
     Write-Host "[OK] Built $zipName (v$version, ${sizeKB} KB) -> $zipPath" -ForegroundColor Green
 
-    # Update catalog.json
-    $catalog = Get-Content -Path $CatalogPath -Raw -Encoding UTF8 | ConvertFrom-Json
-    $today   = (Get-Date).ToString("yyyy-MM-dd")
-    $dlUrl   = "https://github.com/$RepoSlug/releases/download/$tag/$zipName"
-
-    if ($catalog.products.PSObject.Properties.Name -contains $Slug) {
-        $catalog.products.$Slug.version      = $version
-        $catalog.products.$Slug.released_at  = $today
-        $catalog.products.$Slug.download_url = $dlUrl
-        $catalog.updated_at                  = $today
-        $catalog | ConvertTo-Json -Depth 10 | Set-Content -Path $CatalogPath -Encoding UTF8
-        Write-Host "[OK] Updated catalog.json -> $Slug v$version ($dlUrl)" -ForegroundColor Cyan
-    }
+    # Clean UTF-8 JSON update via Python so HTML tags & Unicode aren't escaped
+    $today = (Get-Date).ToString("yyyy-MM-dd")
+    $dlUrl = "https://github.com/$RepoSlug/releases/download/$tag/$zipName"
+    $pyJson = "import json, sys; p, slug, ver, dt, url = sys.argv[1:6]; d = json.load(open(p, encoding='utf-8-sig'));`nif slug in d.get('products', {}):`n  d['products'][slug]['version'] = ver; d['products'][slug]['released_at'] = dt; d['products'][slug]['download_url'] = url; d['updated_at'] = dt`n  json.dump(d, open(p, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)"
+    & python -c $pyJson $CatalogPath $Slug $version $today $dlUrl
+    Write-Host "[OK] Updated catalog.json -> $Slug v$version ($dlUrl)" -ForegroundColor Cyan
 
     if ($Publish) {
+        $catalog      = Get-Content -Path $CatalogPath -Raw -Encoding UTF8 | ConvertFrom-Json
         $releaseTitle = "$($catalog.products.$Slug.name) v$version"
         $releaseNotes = if ($Notes) { $Notes } else { "Release $releaseTitle ($today)." }
         Write-Host "[RUN] Publishing GitHub Release $tag ..." -ForegroundColor Yellow
@@ -143,7 +154,7 @@ function Build-ProductZip {
     }
 }
 
-$targets = if ($Product -eq "all") { @("gawao", "gawao-content-audit", "gawao-site-auditor") } else { @($Product) }
+$targets = if ($Product -eq "all") { @("gawao", "gawao-content-audit", "gawao-site-auditor", "gawao-user-avatar", "gawao-link-page", "gawao-timeline") } else { @($Product) }
 foreach ($t in $targets) {
     Build-ProductZip -Slug $t
 }
