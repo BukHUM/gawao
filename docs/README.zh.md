@@ -18,13 +18,13 @@
 | 產品名稱 | 類型 | 版本 | 核心特色 | 教學文件 & 線上展示 | 下載 |
 |---|---|---|---|---|---|
 | **[Gawao](../wp-content/themes/gawao/)** | 佈景主題 | `1.2.11` | 支援 6 語系的科技新聞與學習中心佈景主題：6 區雜誌首頁（`1440px`）、YouTube 教學影片系統 + `VideoObject` 結構化資料、智慧浮動目錄、Smart AdSense、Gawao Security Lite、深色模式與 Polylang 支援 | [線上展示](https://gawao.com/zh/) · [主題完整教學](https://gawao.com/zh/gawao-wordpress-theme-free-download-zh/) | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-v1.2.11/gawao-v1.2.11.zip) |
-| **[Gawao SEO Content Audit](../wp-content/plugins/gawao-content-audit/)** | 外掛 | `1.4.0` | 追蹤全站 **文章與頁面（`Posts & Pages`）** 的 Google Search Console 索引狀態與 28 天搜尋流量、自動提交 Google Indexing API、找出 Zombie 未索引內容並取得 Gemini AI 優化建議 | [完整設定指南 (EN)](https://gawao.com/en/free-gawao-seo-content-audit-wordpress-plugin-en/) · [免費資源專區](https://gawao.com/zh/zh-free-tools/) | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.4.0/gawao-content-audit-v1.4.0.zip) |
-| **[Gawao Site Auditor](../wp-content/plugins/gawao-site-auditor/)** | 外掛 | `1.1.0` | 網站內外全面健檢：Cloudflare 快取與冷／熱 TTFB 實測、PageSpeed Insights、資料庫 Autoload 清理、安全性強化（`6/6` 標頭）、核心檔案校驗與 Telegram／Email 自動通知 | [免費 WordPress 工具專區](https://gawao.com/zh/zh-free-tools/) | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.1.0/gawao-site-auditor-v1.1.0.zip) |
+| **[Gawao SEO Content Audit](../wp-content/plugins/gawao-content-audit/)** | 外掛 | `1.4.1` | 追蹤全站 **文章與頁面（`Posts & Pages`）** 的 Google Search Console 索引狀態與 28 天搜尋流量、自動提交 Google Indexing API、找出 Zombie 未索引內容並取得 Gemini AI 優化建議 | [完整設定指南 (EN)](https://gawao.com/en/free-gawao-seo-content-audit-wordpress-plugin-en/) · [免費資源專區](https://gawao.com/zh/zh-free-tools/) | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.4.1/gawao-content-audit-v1.4.1.zip) |
+| **[Gawao Site Auditor](../wp-content/plugins/gawao-site-auditor/)** | 外掛 | `1.1.1` | 網站內外全面健檢：Cloudflare 快取與冷／熱 TTFB 實測、PageSpeed Insights、資料庫 Autoload 清理、安全性強化（`6/6` 標頭）、核心檔案校驗與 Telegram／Email 自動通知 | [免費 WordPress 工具專區](https://gawao.com/zh/zh-free-tools/) | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.1.1/gawao-site-auditor-v1.1.1.zip) |
 | **[Gawao User Avatar](../wp-content/plugins/gawao-user-avatar/)** | 外掛 | `1.0.0` | 零 CDN 本機 WebP 使用者頭像、互動式 1:1 拖曳縮放裁切器、一鍵停用 Gravatar 符合 GDPR、智慧中英泰 SVG 縮寫頭像與 One User Avatar 匯入工具 | [免費 WordPress 工具專區](https://gawao.com/zh/zh-free-tools/) | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-user-avatar-v1.0.0/gawao-user-avatar-v1.0.0.zip) |
 | **[Gawao Link Page](../wp-content/plugins/gawao-link-page/)** | 外掛 | `1.0.0` | 三合一視覺化資源導覽目錄、Link-in-Bio 個人主頁（`[gawao_bio]`）與免 Cookie 短網址點擊追蹤（`/go/slug`），支援本機 WebP 截圖與 WP Links Page 匯入 | [免費 WordPress 工具專區](https://gawao.com/zh/zh-free-tools/) | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-link-page-v1.0.0/gawao-link-page-v1.0.0.zip) |
 | **[Gawao Timeline](../wp-content/plugins/gawao-timeline/)** | 外掛 | `1.0.0` | 極輕量垂直、精簡與水平路線圖時間軸，支援動態呼叫部落格文章（`source="posts"`）、Gutenberg 區塊、JSON-LD 結構化資料與 Cool Timeline 一鍵匯入 | [免費 WordPress 工具專區](https://gawao.com/zh/zh-free-tools/) | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-timeline-v1.0.0/gawao-timeline-v1.0.0.zip) |
 
-> **提示：** 請務必從 **[GitHub Releases](https://github.com/BukHUM/gawao/releases)** 或上表連結下載 `.zip` 安裝檔（請勿點選綠色 `Code → Download ZIP`）。安裝任一外掛後，即可開啟後台 **Gawao → Suite Dashboard** 一鍵安裝其餘工具。
+> **提示：** 請務必從 **[GitHub Releases](https://github.com/BukHUM/gawao/releases)** 或上表連結下載 `.zip` 安裝檔（請勿點選綠色 `Code → Download ZIP`）。安裝任一外掛後，即可開啟後台 **Gawao Suite → Suite Dashboard** 一鍵安裝其餘工具。
 
 ---
 
@@ -88,7 +88,7 @@
 ## 安裝與透過 Gawao Suite Dashboard 自動更新
 
 1. 前往 **[GitHub Releases](https://github.com/BukHUM/gawao/releases)** 下載任一 `.zip` 並於 WordPress 後台上傳啟用。
-2. 開啟後台 **Gawao → Suite Dashboard** 即可一鍵安裝或更新套件內所有其他外掛與佈景主題（自動連線至 [`catalog.json`](../catalog.json)）。
+2. 開啟後台 **Gawao Suite → Suite Dashboard** 即可一鍵安裝或更新套件內所有其他外掛與佈景主題（自動連線至 [`catalog.json`](../catalog.json)）。
 
 ---
 

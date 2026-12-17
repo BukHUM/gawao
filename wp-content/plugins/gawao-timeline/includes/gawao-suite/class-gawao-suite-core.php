@@ -4,7 +4,7 @@
  * 1-Click GitHub Product Installer/Activator/Updater & Shared UI Shell.
  *
  * @package Gawao_Suite
- * @version 1.0.0
+ * @version 1.0.1
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,7 +15,7 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 
 	class Gawao_Suite_Core {
 
-		const VERSION       = '1.0.0';
+		const VERSION       = '1.0.1';
 		const MENU_SLUG     = 'gawao-suite';
 		const CATALOG_URL   = 'https://raw.githubusercontent.com/BukHUM/gawao/main/catalog.json';
 		const TRANSIENT_KEY = 'gawao_suite_github_catalog';
@@ -99,7 +99,7 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 		 */
 		public static function register_menus() {
 			$badge_count = self::count_available_updates();
-			$menu_label  = 'Gawao';
+			$menu_label  = 'Gawao Suite';
 			if ( $badge_count > 0 ) {
 				$menu_label .= sprintf( ' <span class="update-plugins count-%1$d"><span class="plugin-count">%1$d</span></span>', $badge_count );
 			}

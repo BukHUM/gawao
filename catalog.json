@@ -31,7 +31,7 @@
       "type": "plugin",
       "name": "Gawao SEO Content Audit",
       "tagline": "Track Google Search Console index status & 28-day search traffic per post, spot zombie/unindexed posts, run 1-click SEO actions, and get Gemini AI recommendations.",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "released_at": "2026-12-17",
       "requires_wp": "6.0",
       "tested_up_to": "7.2",
@@ -39,10 +39,10 @@
       "author": "Gawao",
       "author_url": "https://gawao.com",
       "homepage": "https://gawao.com/free-gawao-seo-content-audit-wordpress-plugin/",
-      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.4.0/gawao-content-audit-v1.4.0.zip",
+      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.4.1/gawao-content-audit-v1.4.1.zip",
       "sections": {
         "description": "<p>Track Google Search Console index status and 28-day search traffic per post, identify zombie/unindexed posts, run 1-click SEO actions (Noindex, Draft, GSC Inspect), and get Gemini AI content improvement recommendations.</p><h4>Preview</h4><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-content-audit-modal.webp?v=3\" alt=\"Gawao SEO Content Audit UI Preview\" /></p><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-suite-dashboard-modal.webp?v=3\" alt=\"Gawao Suite Unified Dashboard\" /></p>",
-        "changelog": "<h4>1.4.0 (2026-12-17)</h4><ul><li>Added full WordPress Pages (post_type = page) support alongside Posts: syncs 28-day GSC traffic, runs URL Inspection, and auto-submits unindexed Pages (e.g. /tools/, /videos/, hub pages) to Google Web Search Indexing API.</li><li>Added Content Type filter (All Content / Posts Only / Pages Only), PAGE badge in the dashboard table, and live Google Index &amp; 28d Search columns on Pages &rarr; All Pages.</li></ul><h4>1.3.0 (2026-12-17)</h4><ul><li>Integrated into the unified Gawao Suite Dashboard &amp; 1-click installer menu.</li></ul><h4>1.2.1 (2026-12-16)</h4><ul><li>Add crisp version pill badge next to the SEO Content Audit header.</li><li>Fix vertical alignment of Dashicons inside action buttons.</li></ul><h4>1.2.0 (2026-12-16)</h4><ul><li>Initial public release on GitHub with GSC 28-day sync, 1-click SEO actions, and Gemini AI recommendations.</li></ul>"
+        "changelog": "<h4>1.4.1 (2026-12-17)</h4><ul><li>Renamed unified sidebar menu to <strong>Gawao Suite</strong> (Suite Core v1.0.1).</li></ul><h4>1.4.0 (2026-12-17)</h4><ul><li>Added full WordPress Pages (post_type = page) support alongside Posts: syncs 28-day GSC traffic, runs URL Inspection, and auto-submits unindexed Pages (e.g. /tools/, /videos/, hub pages) to Google Web Search Indexing API.</li><li>Added Content Type filter (All Content / Posts Only / Pages Only), PAGE badge in the dashboard table, and live Google Index &amp; 28d Search columns on Pages &rarr; All Pages.</li></ul><h4>1.3.0 (2026-12-17)</h4><ul><li>Integrated into the unified Gawao Suite Dashboard &amp; 1-click installer menu.</li></ul><h4>1.2.1 (2026-12-16)</h4><ul><li>Add crisp version pill badge next to the SEO Content Audit header.</li><li>Fix vertical alignment of Dashicons inside action buttons.</li></ul><h4>1.2.0 (2026-12-16)</h4><ul><li>Initial public release on GitHub with GSC 28-day sync, 1-click SEO actions, and Gemini AI recommendations.</li></ul>"
       },
       "dashicon": "dashicons-chart-area"
     },
@@ -52,7 +52,7 @@
       "type": "plugin",
       "name": "Gawao Site Auditor",
       "tagline": "Comprehensive Inside-Out & Outside-In WordPress Site Auditor: Performance, Cloudflare Cache/TTFB, PageSpeed Insights, DB Autoload, Security Hardening, and Telegram/Email Alerts.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "released_at": "2026-12-17",
       "requires_wp": "6.0",
       "tested_up_to": "7.2",
@@ -60,10 +60,10 @@
       "author": "Gawao",
       "author_url": "https://gawao.com",
       "homepage": "https://github.com/BukHUM/gawao",
-      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.1.0/gawao-site-auditor-v1.1.0.zip",
+      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.1.1/gawao-site-auditor-v1.1.1.zip",
       "sections": {
         "description": "<p>Comprehensive WordPress Site Auditor (Inside-Out &amp; Outside-In): Performance, Cloudflare Cache &amp; TTFB, PageSpeed Insights, DB Autoload &amp; Cleanup, Security Hardening, Core Checksums, Theme/Plugin Source Code Static Analysis, PHP Error Log Watcher, Technical SEO, and Scheduled Telegram/Email Alerts.</p><h4>Preview</h4><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-site-auditor-overview-modal.webp?v=3\" alt=\"Gawao Site Auditor UI Preview\" /></p><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-suite-dashboard-modal.webp?v=3\" alt=\"Gawao Suite Unified Dashboard\" /></p>",
-        "changelog": "<h4>1.1.0 (2026-12-17)</h4><ul><li>Integrated into the unified Gawao Suite Dashboard &amp; 1-click installer menu.</li></ul><h4>1.0.1 (2026-12-16)</h4><ul><li>Fix vertical alignment of the search Dashicon inside the Run Full Audit Now button.</li></ul><h4>1.0.0 (2026-12-16)</h4><ul><li>Initial public release on GitHub.</li></ul>"
+        "changelog": "<h4>1.1.1 (2026-12-17)</h4><ul><li>Renamed unified sidebar menu to <strong>Gawao Suite</strong> (Suite Core v1.0.1).</li></ul><h4>1.1.0 (2026-12-17)</h4><ul><li>Integrated into the unified Gawao Suite Dashboard &amp; 1-click installer menu.</li></ul><h4>1.0.1 (2026-12-16)</h4><ul><li>Fix vertical alignment of the search Dashicon inside the Run Full Audit Now button.</li></ul><h4>1.0.0 (2026-12-16)</h4><ul><li>Initial public release on GitHub.</li></ul>"
       },
       "dashicon": "dashicons-shield-alt"
     },

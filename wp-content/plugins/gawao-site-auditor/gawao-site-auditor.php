@@ -3,7 +3,7 @@
  * Plugin Name: Gawao Site Auditor
  * Plugin URI: https://gawao.com
  * Description: Comprehensive WordPress Site Auditor (Inside-Out & Outside-In): Performance, Cloudflare Cache & TTFB, PageSpeed Insights, DB Autoload & Cleanup, Security Hardening, Core Checksums, Theme/Plugin Source Code Static Analysis, PHP Error Log Watcher, Technical SEO, and Scheduled Telegram/Email Alerts.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: กาเหว่า
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GAWAO_AUDITOR_VERSION', '1.1.0' );
+define( 'GAWAO_AUDITOR_VERSION', '1.1.1' );
 define( 'GAWAO_AUDITOR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GAWAO_AUDITOR_URL', plugin_dir_url( __FILE__ ) );
 define( 'GAWAO_AUDITOR_BASENAME', plugin_basename( __FILE__ ) );
