@@ -3,7 +3,7 @@
  * Plugin Name: Gawao Link Page
  * Plugin URI: https://gawao.com
  * Description: Modern Resource Directory, Link-in-Bio Hub, Async Local WebP Screenshot & Metadata Auto-Fetcher, Broken Link Health Checker, and Privacy-First Click Analytics for Gawao Suite.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Requires at least: 6.0
  * Tested up to: 7.2
  * Requires PHP: 7.4
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GAWAO_LINK_PAGE_VERSION', '1.0.1' );
+define( 'GAWAO_LINK_PAGE_VERSION', '1.0.2' );
 define( 'GAWAO_LINK_PAGE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GAWAO_LINK_PAGE_URL', plugin_dir_url( __FILE__ ) );
 define( 'GAWAO_LINK_PAGE_BASENAME', plugin_basename( __FILE__ ) );

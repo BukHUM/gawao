@@ -234,7 +234,7 @@ class Gawao_Auditor_Admin_UI {
 			<div class="gawao-sa-footer">
 				<span>Gawao Site Auditor v<?php echo esc_html( GAWAO_AUDITOR_VERSION ); ?></span>
 				<span>·</span>
-				<span><?php echo esc_html( self::t( 'Plugin by', 'พัฒนาโดย' ) ); ?> <a href="https://gawao.com" target="_blank" rel="noopener"><strong><?php echo esc_html( self::t( 'Gawao', 'กาเหว่า' ) ); ?></strong></a></span>
+				<span><?php echo esc_html( self::t( 'Plugin by', 'Plugin by' ) ); ?> <a href="https://gawao.com" target="_blank" rel="noopener"><strong>Gawao</strong></a></span>
 			</div>
 		</div>
 		<?php

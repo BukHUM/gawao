@@ -3,7 +3,7 @@
  * Plugin Name: Gawao Timeline
  * Plugin URI: https://gawao.com
  * Description: Fast, zero-bloat vertical, compact & horizontal timelines, product roadmaps, changelogs, dynamic blog post timelines, Gutenberg block, JSON-LD Schema, and 1-click Cool Timeline migration — 100% free with zero FontAwesome or jQuery bloat.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Requires at least: 6.0
  * Tested up to: 7.2
  * Requires PHP: 7.4
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GAWAO_TIMELINE_VERSION', '1.0.1' );
+define( 'GAWAO_TIMELINE_VERSION', '1.0.2' );
 define( 'GAWAO_TIMELINE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GAWAO_TIMELINE_URL', plugin_dir_url( __FILE__ ) );
 define( 'GAWAO_TIMELINE_BASENAME', plugin_basename( __FILE__ ) );

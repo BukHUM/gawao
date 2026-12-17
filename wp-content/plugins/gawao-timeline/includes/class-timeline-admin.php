@@ -261,6 +261,12 @@ class Gawao_Timeline_Admin {
 			<?php else : ?>
 				<?php self::render_migration_tab( $ctl_summary ); ?>
 			<?php endif; ?>
+
+			<div class="gawao-plugin-credit-footer" style="display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:16px;font-size:12.5px;color:#64748b;">
+				<span>Gawao Timeline v<?php echo esc_html( GAWAO_TIMELINE_VERSION ); ?></span>
+				<span>&middot;</span>
+				<span>Plugin by <a href="https://gawao.com" target="_blank" rel="noopener" style="color:#1a73e8;text-decoration:none;"><strong>Gawao</strong></a></span>
+			</div>
 		</div>
 		<?php
 	}

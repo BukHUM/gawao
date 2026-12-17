@@ -96,6 +96,7 @@ class Gawao_Timeline_CPT {
 		add_filter( 'parent_file', array( __CLASS__, 'keep_suite_parent_menu' ) );
 		add_filter( 'submenu_file', array( __CLASS__, 'keep_suite_submenu_highlight' ) );
 		add_action( 'all_admin_notices', array( __CLASS__, 'render_cpt_subnav_bar' ) );
+		add_action( 'in_admin_footer', array( __CLASS__, 'render_cpt_credit_footer' ) );
 	}
 
 	/**
@@ -143,6 +144,24 @@ class Gawao_Timeline_CPT {
 		echo '<a href="' . esc_url( $list_url ) . '" class="button">All Stories</a>';
 		echo '<a href="' . esc_url( $new_url ) . '" class="button button-primary">+ Add New Story</a>';
 		echo '<a href="' . esc_url( $grp_url ) . '" class="button">Timeline Groups</a>';
+		echo '</div>';
+	}
+
+	/**
+	 * Render bottom-right Gawao credit footer on timeline CPT & taxonomy admin screens.
+	 */
+	public static function render_cpt_credit_footer() {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || ( self::POST_TYPE !== $screen->post_type && self::TAXONOMY !== $screen->taxonomy ) ) {
+			return;
+		}
+		if ( method_exists( $screen, 'is_block_editor' ) && $screen->is_block_editor() ) {
+			return;
+		}
+		echo '<div class="gawao-plugin-credit-footer" style="display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0 0 8px;font-size:12.5px;color:#64748b;">';
+		echo '<span>Gawao Timeline v' . esc_html( GAWAO_TIMELINE_VERSION ) . '</span>';
+		echo '<span>&middot;</span>';
+		echo '<span>Plugin by <a href="https://gawao.com" target="_blank" rel="noopener" style="color:#1a73e8;text-decoration:none;"><strong>Gawao</strong></a></span>';
 		echo '</div>';
 	}
 

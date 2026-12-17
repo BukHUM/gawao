@@ -3,7 +3,7 @@
  * Plugin Name: Gawao User Avatar
  * Plugin URI: https://gawao.com
  * Description: Zero-CDN local user avatars with interactive drag & zoom square cropper, automatic 512px & 128px WebP optimizer, 100% Gravatar privacy shield (GDPR/PDPA), Thai/CJK/Latin-aware Smart SVG Initials fallback, and 1-Click One User Avatar migration.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.0
  * Tested up to: 7.2
  * Requires PHP: 7.4
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GAWAO_AVATAR_VERSION', '1.0.0' );
+define( 'GAWAO_AVATAR_VERSION', '1.0.1' );
 define( 'GAWAO_AVATAR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GAWAO_AVATAR_URL', plugin_dir_url( __FILE__ ) );
 define( 'GAWAO_AVATAR_BASENAME', plugin_basename( __FILE__ ) );

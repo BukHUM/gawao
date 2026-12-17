@@ -4,7 +4,7 @@
  * 1-Click GitHub Product Installer/Activator/Updater & Shared UI Shell.
  *
  * @package Gawao_Suite
- * @version 1.0.4
+ * @version 1.0.5
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,7 +15,7 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 
 	class Gawao_Suite_Core {
 
-		const VERSION       = '1.0.4';
+		const VERSION       = '1.0.5';
 		const MENU_SLUG     = 'gawao-suite';
 		const CATALOG_URL   = 'https://raw.githubusercontent.com/BukHUM/gawao/main/catalog.json';
 		const TRANSIENT_KEY = 'gawao_suite_github_catalog';
@@ -473,6 +473,12 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 						<?php endforeach; ?>
 					</div>
 				<?php endif; ?>
+
+				<div class="gawao-hub-footer">
+					<span>Gawao Suite Core v<?php echo esc_html( self::VERSION ); ?></span>
+					<span>&middot;</span>
+					<span>Suite by <a href="https://gawao.com" target="_blank" rel="noopener"><strong>Gawao</strong></a></span>
+				</div>
 			</div>
 			<?php
 		}
@@ -760,6 +766,9 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 			.gawao-hub-card-title { margin: 0 0 6px !important; font-size: 17px; font-weight: 700; color: #0f172a; }
 			.gawao-hub-card-desc { margin: 0 0 18px; font-size: 13.5px; line-height: 1.55; color: #475569; flex: 1; }
 			.gawao-hub-card-foot { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px; border-top: 1px solid #f1f5f9; }
+			.gawao-hub-footer { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 16px; font-size: 12.5px; color: #64748b; }
+			.gawao-hub-footer a { color: #1a73e8; text-decoration: none; }
+			.gawao-hub-footer a:hover { text-decoration: underline; }
 			@keyframes gawaoSpin { to { transform: rotate(360deg); } }
 			.gawao-spin { animation: gawaoSpin .9s linear infinite; }
 			';
