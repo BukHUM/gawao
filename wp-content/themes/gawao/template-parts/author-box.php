@@ -65,6 +65,27 @@ $eeat_i18n = array(
         'posts_lbl'  => '所有文章',
         'about_slug' => 'zh/about-zh',
     ),
+    'es' => array(
+        'badge'      => 'Equipo Editorial y de Ingeniería · Fundado en 2016',
+        'bio'        => 'Equipo editorial y de desarrollo de Gawao.com (fundado en 2016 por Paitoon Pairor). Publicamos alertas verificables de ciberseguridad (CVE), guías prácticas de Windows y servidores Linux, cursos de ofimática, análisis de IA y seguridad cripto, además de temas y plugins gratuitos para WordPress.',
+        'about_lbl'  => 'Sobre nosotros y estándares editoriales',
+        'posts_lbl'  => 'Todos los artículos',
+        'about_slug' => 'es/sobre-nosotros',
+    ),
+    'ja' => array(
+        'badge'      => '編集・エンジニアリングチーム · 2016年創設',
+        'bio'        => 'Gawao.com 編集・開発チーム（2016年 Paitoon Pairor 創設）。検証可能な脆弱性（CVE）対策、Windows／Linuxサーバー実践ガイド、実務Office学習シリーズ、AI・ハードウェアウォレット徹底レビュー、および無料オープンソースのWordPressテーマ＆プラグインを公開しています。',
+        'about_lbl'  => '運営者情報・編集方針',
+        'posts_lbl'  => 'すべての記事',
+        'about_slug' => 'ja/about-ja',
+    ),
+    'ko' => array(
+        'badge'      => '편집 & 엔지니어링 팀 · 2016년 설립',
+        'bio'        => 'Gawao.com 편집 및 개발 팀(2016년 Paitoon Pairor 설립). 재현 가능한 사이버 보안(CVE) 대응 가이드, Windows/Linux 서버 트러블슈팅, 실무 오피스 시리즈, AI 및 하드웨어 지갑 심층 리뷰와 무료 오픈소스 WordPress 테마·플러그인을 제작합니다.',
+        'about_lbl'  => '소개 및 편집·검증 원칙',
+        'posts_lbl'  => '전체 글 보기',
+        'about_slug' => 'ko/about-ko',
+    ),
 );
 
 $lang_pack   = isset( $eeat_i18n[ $cur_lang ] ) ? $eeat_i18n[ $cur_lang ] : $eeat_i18n['en'];

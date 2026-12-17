@@ -23,6 +23,66 @@ function chrysoberyl_polylang_active() {
 }
 
 /**
+ * Return list of temporarily disabled Polylang language slugs (managed via Languages -> ปิดภาษาชั่วคราว).
+ *
+ * @return string[]
+ */
+function gawao_get_inactive_language_slugs() {
+    $raw = get_option( 'gawao_pll_inactive_languages', array() );
+    if ( ! is_array( $raw ) ) {
+        return array();
+    }
+    $default_lang = function_exists( 'pll_default_language' ) ? (string) pll_default_language( 'slug' ) : 'th';
+    $out          = array();
+    foreach ( $raw as $s ) {
+        if ( is_string( $s ) && '' !== $s && $s !== $default_lang ) {
+            $out[] = sanitize_key( $s );
+        }
+    }
+    return array_values( array_unique( $out ) );
+}
+
+/**
+ * Expose gawao_pll_inactive_languages in WP REST Settings (/wp/v2/settings) and
+ * run a one-time seed marking newly staged ES/JA/KO languages as temporarily disabled.
+ */
+add_action( 'init', function() {
+    register_setting(
+        'general',
+        'gawao_pll_inactive_languages',
+        array(
+            'type'              => 'array',
+            'description'       => 'Polylang language slugs temporarily hidden from public frontend and sitemaps.',
+            'default'           => array(),
+            'sanitize_callback' => function( $val ) {
+                if ( ! is_array( $val ) ) {
+                    return array();
+                }
+                $default_lang = function_exists( 'pll_default_language' ) ? (string) pll_default_language( 'slug' ) : 'th';
+                return array_values( array_unique( array_diff( array_filter( array_map( 'sanitize_key', $val ) ), array( $default_lang ) ) ) );
+            },
+            'show_in_rest'      => array(
+                'schema' => array(
+                    'type'  => 'array',
+                    'items' => array( 'type' => 'string' ),
+                ),
+            ),
+        )
+    );
+
+    if ( ! get_option( 'gawao_pll_seeded_es_ja_ko_v131' ) && function_exists( 'pll_languages_list' ) ) {
+        $all_slugs  = pll_languages_list( array( 'fields' => 'slug' ) );
+        $to_disable = array_values( array_intersect( array( 'es', 'ja', 'ko' ), is_array( $all_slugs ) ? $all_slugs : array() ) );
+        if ( ! empty( $to_disable ) ) {
+            $cur    = gawao_get_inactive_language_slugs();
+            $merged = array_values( array_unique( array_merge( $cur, $to_disable ) ) );
+            update_option( 'gawao_pll_inactive_languages', $merged, true );
+            update_option( 'gawao_pll_seeded_es_ja_ko_v131', '1', false );
+        }
+    }
+}, 5 );
+
+/**
  * Get configured language switcher behavior on untranslated singular posts.
  * 'smart'             => Keep navbar button; separate "This article in" vs "Other site editions (Home)".
  * 'hide_untranslated' => Hide navbar button on untranslated singular posts; show only real translations in modal.
@@ -76,6 +136,7 @@ function chrysoberyl_get_polylang_context() {
         return $cache;
     }
 
+    $inactive_slugs     = gawao_get_inactive_language_slugs();
     $current_slug       = (string) pll_current_language();
     $all                = array();
     $current            = null;
@@ -85,6 +146,9 @@ function chrysoberyl_get_polylang_context() {
 
     foreach ( $languages as $lang ) {
         if ( ! is_array( $lang ) || empty( $lang['slug'] ) ) {
+            continue;
+        }
+        if ( in_array( $lang['slug'], $inactive_slugs, true ) ) {
             continue;
         }
         $is_current = ( $lang['slug'] === $current_slug ) || ! empty( $lang['current_lang'] );
@@ -424,7 +488,13 @@ add_filter( 'chrysoberyl_show_language_switcher', function() {
  * @return array<string, string>
  */
 add_filter( 'pll_rel_hreflang_attributes', function( $hreflangs ) {
-    if ( ! is_array( $hreflangs ) || count( $hreflangs ) < 2 || isset( $hreflangs['x-default'] ) ) {
+    if ( ! is_array( $hreflangs ) ) {
+        return $hreflangs;
+    }
+    foreach ( gawao_get_inactive_language_slugs() as $inactive_slug ) {
+        unset( $hreflangs[ $inactive_slug ] );
+    }
+    if ( count( $hreflangs ) < 2 || isset( $hreflangs['x-default'] ) ) {
         return $hreflangs;
     }
 
@@ -500,10 +570,14 @@ function chrysoberyl_geo_lang_config() {
     $country_to_lang = array();
 
     if ( $enabled && function_exists( 'pll_the_languages' ) ) {
-        $current_slug = pll_current_language();
-        $raw = pll_the_languages( array( 'raw' => 1 ) );
+        $inactive_slugs = gawao_get_inactive_language_slugs();
+        $current_slug   = pll_current_language();
+        $raw            = pll_the_languages( array( 'raw' => 1 ) );
         if ( is_array( $raw ) ) {
             foreach ( $raw as $lang ) {
+                if ( ! empty( $lang['slug'] ) && in_array( $lang['slug'], $inactive_slugs, true ) ) {
+                    continue;
+                }
                 $languages[ $lang['slug'] ] = array(
                     'slug' => $lang['slug'],
                     'name' => $lang['name'],
@@ -717,3 +791,37 @@ function gawao_filter_rank_math_html_sitemap_by_lang( $output, $tag ) {
     return is_string( $filtered ) ? $filtered : $output;
 }
 add_filter( 'do_shortcode_tag', 'gawao_filter_rank_math_html_sitemap_by_lang', 20, 2 );
+
+/**
+ * Exclude temporarily disabled Polylang languages (gawao_pll_inactive_languages)
+ * from Rank Math XML Sitemaps (post-sitemap, page-sitemap, category-sitemap) so
+ * Googlebot never discovers 404 URLs while a new language is being staged.
+ *
+ * @param array|false $url  Sitemap entry array with 'loc'.
+ * @param string      $type Entry type ('post', 'term', 'user').
+ * @param object      $obj  WP_Post or WP_Term object.
+ * @return array|false
+ */
+function gawao_exclude_inactive_languages_from_rank_math_sitemap( $url, $type, $obj ) {
+    if ( empty( $url ) || ! is_array( $url ) || empty( $url['loc'] ) ) {
+        return $url;
+    }
+    $inactive = gawao_get_inactive_language_slugs();
+    if ( empty( $inactive ) ) {
+        return $url;
+    }
+    $obj_lang = '';
+    if ( 'post' === $type && isset( $obj->ID ) && function_exists( 'pll_get_post_language' ) ) {
+        $obj_lang = (string) pll_get_post_language( (int) $obj->ID, 'slug' );
+    } elseif ( 'term' === $type && isset( $obj->term_id ) && function_exists( 'pll_get_term_language' ) ) {
+        $obj_lang = (string) pll_get_term_language( (int) $obj->term_id, 'slug' );
+    }
+    if ( '' === $obj_lang ) {
+        $obj_lang = gawao_detect_url_language_slug( (string) $url['loc'] );
+    }
+    if ( '' !== $obj_lang && in_array( $obj_lang, $inactive, true ) ) {
+        return false;
+    }
+    return $url;
+}
+add_filter( 'rank_math/sitemap/entry', 'gawao_exclude_inactive_languages_from_rank_math_sitemap', 20, 3 );

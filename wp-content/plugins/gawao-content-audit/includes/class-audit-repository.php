@@ -369,8 +369,17 @@ class Gawao_Audit_Repository {
 		}
 
 		$eligible = array();
+		$inactive_langs = get_option( 'gawao_pll_inactive_languages', array() );
+		$inactive_langs = is_array( $inactive_langs ) ? $inactive_langs : array();
 		foreach ( $rows as $row ) {
 			$pid = (int) $row->ID;
+			// Skip posts/pages belonging to temporarily disabled Polylang languages (404 on frontend until launch)
+			if ( ! empty( $inactive_langs ) && function_exists( 'pll_get_post_language' ) ) {
+				$plang = (string) pll_get_post_language( $pid, 'slug' );
+				if ( '' !== $plang && in_array( $plang, $inactive_langs, true ) ) {
+					continue;
+				}
+			}
 			// Do not burn fast 24h re-inspect quota on posts intentionally marked noindex in Rank Math
 			if ( ! empty( $row->inspected_at ) && $row->inspected_at >= $indexed_cutoff ) {
 				$robots = get_post_meta( $pid, 'rank_math_robots', true );
@@ -421,9 +430,17 @@ class Gawao_Audit_Repository {
 			return array();
 		}
 
-		$eligible = array();
+		$eligible       = array();
+		$inactive_langs = get_option( 'gawao_pll_inactive_languages', array() );
+		$inactive_langs = is_array( $inactive_langs ) ? $inactive_langs : array();
 		foreach ( $raw_ids as $raw_id ) {
-			$pid    = (int) $raw_id;
+			$pid = (int) $raw_id;
+			if ( ! empty( $inactive_langs ) && function_exists( 'pll_get_post_language' ) ) {
+				$plang = (string) pll_get_post_language( $pid, 'slug' );
+				if ( '' !== $plang && in_array( $plang, $inactive_langs, true ) ) {
+					continue;
+				}
+			}
 			$robots = get_post_meta( $pid, 'rank_math_robots', true );
 			if ( is_array( $robots ) && in_array( 'noindex', $robots, true ) ) {
 				continue;

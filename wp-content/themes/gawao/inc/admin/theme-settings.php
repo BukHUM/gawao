@@ -666,6 +666,10 @@ function chrysoberyl_settings_page()
             $dark_mode_enabled = (isset($_POST['chrysoberyl_dark_mode_enabled']) && $_POST['chrysoberyl_dark_mode_enabled'] === '1') ? '1' : '0';
             update_option('chrysoberyl_dark_mode_enabled', $dark_mode_enabled);
 
+            // Save Lightweight PWA (Web App Manifest + Network-First Service Worker) toggle
+            $gawao_pwa_enabled = (isset($_POST['gawao_pwa_enabled']) && $_POST['gawao_pwa_enabled'] === '1') ? '1' : '0';
+            update_option('gawao_pwa_enabled', $gawao_pwa_enabled);
+
             // Save Gawao Editorial Dashboard options
             $dashboard_stats_enabled = (isset($_POST['chrysoberyl_dashboard_stats_enabled']) && $_POST['chrysoberyl_dashboard_stats_enabled'] === '1') ? '1' : '0';
             update_option('chrysoberyl_dashboard_stats_enabled', $dashboard_stats_enabled);
@@ -1365,7 +1369,7 @@ function chrysoberyl_settings_page()
                 <p class="gawao-admin-subtitle"><?php _e('ปรับแต่งโลโก้ หน้าแรก ฟุตเตอร์ การค้นหา สารบัญ และวิดเจ็ตของธีม Gawao', 'gawao'); ?></p>
             </div>
             <div class="gawao-admin-header-actions">
-                <a href="#changelog" class="gawao-version-pill" style="text-decoration:none;cursor:pointer;" title="<?php echo esc_attr(gawao_admin_t('Click to view Theme Changelog', 'คลิกเพื่อดูประวัติการอัปเดตธีม')); ?>">Gawao v<?php echo esc_html(wp_get_theme()->get('Version')); ?> &middot; <?php echo esc_html(gawao_admin_t('2026-12-16', '16 ธ.ค. 2026')); ?></a>
+                <a href="#changelog" class="gawao-version-pill" style="text-decoration:none;cursor:pointer;" title="<?php echo esc_attr(gawao_admin_t('Click to view Theme Changelog', 'คลิกเพื่อดูประวัติการอัปเดตธีม')); ?>">Gawao v<?php echo esc_html(wp_get_theme()->get('Version')); ?> &middot; <?php echo esc_html(gawao_admin_t('2026-12-17', '17 ธ.ค. 2026')); ?></a>
                 <button type="submit" form="chrysoberyl-settings-form" name="chrysoberyl_save_settings" value="1" class="button button-primary gawao-save-btn">
                     <span class="dashicons dashicons-saved" aria-hidden="true"></span>
                     <?php esc_html_e('Save Settings', 'gawao'); ?>
@@ -1631,6 +1635,21 @@ function chrysoberyl_settings_page()
                                 </label>
                                 <p class="description" style="margin-top: 8px;">
                                     <?php _e('ปิด = ซ่อนปุ่มสลับโหมดมืดบนแถบเมนูและแสดงโหมดสว่างตลอดเวลา', 'gawao'); ?>
+                                </p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><?php echo esc_html(gawao_admin_t('Installable App (PWA)', 'ติดตั้งเว็บเป็นแอป (PWA)')); ?></th>
+                            <td>
+                                <?php $gawao_pwa_enabled = get_option('gawao_pwa_enabled', '1'); ?>
+                                <label class="chrysoberyl-toggle">
+                                    <input type="hidden" name="gawao_pwa_enabled" value="0" />
+                                    <input type="checkbox" name="gawao_pwa_enabled" value="1" <?php checked($gawao_pwa_enabled, '1'); ?> />
+                                    <span class="toggle-slider"></span>
+                                    <span class="toggle-label"><?php echo esc_html(gawao_admin_t('Enable Web App Manifest & Offline Fallback Service Worker', 'เปิดให้ผู้ใช้มือถือและคอมกดติดตั้งเว็บเป็นแอปลงหน้าจอโฮม (Cache-Safe PWA)')); ?></span>
+                                </label>
+                                <p class="description" style="margin-top: 8px;">
+                                    <?php echo esc_html(gawao_admin_t('Uses strict Network-First HTML delivery so Cloudflare / Super Page Cache stays 100% intact.', 'ใช้โหมด Network-First ไม่กวนแคชหน้าเว็บของ Cloudflare / Super Page Cache 100%')); ?>
                                 </p>
                             </td>
                         </tr>
@@ -3418,10 +3437,33 @@ function chrysoberyl_settings_page()
                     <div style="display:flex;flex-direction:column;gap:14px;">
                         <div style="border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;padding:14px 18px;">
                             <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
-                                <span style="background:#1a73e8;color:#fff;font-weight:700;font-size:12px;padding:2px 10px;border-radius:999px;">v1.2.11 (<?php echo esc_html(gawao_admin_t('Latest', 'ล่าสุด')); ?>)</span>
-                                <strong style="color:#1e3a8a;font-size:13.5px;"><?php echo esc_html(gawao_admin_t('December 16, 2026 (2026-12-16)', '16 ธันวาคม 2026 (2026-12-16)')); ?></strong>
+                                <span style="background:#1a73e8;color:#fff;font-weight:700;font-size:12px;padding:2px 10px;border-radius:999px;">v1.3.1 (<?php echo esc_html(gawao_admin_t('Latest', 'ล่าสุด')); ?>)</span>
+                                <strong style="color:#1e3a8a;font-size:13.5px;"><?php echo esc_html(gawao_admin_t('December 17, 2026 (2026-12-17)', '17 ธันวาคม 2026 (2026-12-17)')); ?></strong>
                             </div>
                             <ul style="margin:0;padding-left:18px;line-height:1.7;color:#1e293b;">
+                                <li><?php echo wp_kses_post(gawao_admin_t('<strong>9-Language Frontend Expansion (Added Spanish <code>ES</code>, Japanese <code>JA</code> &amp; Korean <code>KO</code>):</strong> Full native UI translations, SEO tagline/meta packs, Magazine Homepage category mappings, E-E-A-T Author Box bios, Video Tutorial labels, Learning Path, Interactive Checklists, and PWA start paths for <code>/es/</code>, <code>/ja/</code>, and <code>/ko/</code>.', '<strong>ขยายการรองรับหน้าบ้านครบ 9 ภาษา (เพิ่มสเปน <code>ES</code>, ญี่ปุ่น <code>JA</code> และเกาหลี <code>KO</code>):</strong> เพิ่มชุดคำแปล UI หน้าบ้าน, ชุด Meta Description/Tagline SEO, หมวดหมู่หน้าแรก 6 โซน Magazine, กล่องประวัติผู้เขียน E-E-A-T, ตัวเล่นวิดีโอ, Learning Path, เช็กลิสต์ และ PWA สำหรับ <code>/es/</code>, <code>/ja/</code>, <code>/ko/</code> ครบทุกส่วน')); ?></li>
+                                <li><?php echo wp_kses_post(gawao_admin_t('<strong>SEO-Safe Temporarily Disabled Languages Guard (<code>inc/polylang.php</code>):</strong> Automatically excludes languages disabled in <em>Languages → Temporarily Disable Languages</em> (<code>gawao_pll_inactive_languages</code>) from Rank Math XML Sitemaps, <code>hreflang</code> tags, Language Switchers, and Geo popups, exposes the option to WP REST Settings, and pre-marks <code>es, ja, ko</code> as disabled until launch.', '<strong>เพิ่มเกราะป้องกัน SEO รั่วสำหรับภาษาที่ปิดชั่วคราว (<code>inc/polylang.php</code>):</strong> ตัดลิงก์ของภาษาที่ปิดไว้ในเมนู <em>ภาษา → ปิดภาษาชั่วคราว</em> ออกจาก Rank Math XML Sitemaps, แท็ก <code>hreflang</code> และปุ่มสลับภาษา 100% ไม่ให้ Googlebot เจอลิงก์ 404 ระหว่างเตรียมเนื้อหา พร้อมตั้งค่าปิด <code>es, ja, ko</code> ให้อัตโนมัติจนกว่าจะเปิดจริง')); ?></li>
+                            </ul>
+                        </div>
+
+                        <div style="border:1px solid #e2e8f0;background:#fff;border-radius:10px;padding:14px 18px;">
+                            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                                <span style="background:#e2e8f0;color:#0f172a;font-weight:700;font-size:12px;padding:2px 10px;border-radius:999px;">v1.3.0</span>
+                                <strong style="color:#334155;font-size:13.5px;"><?php echo esc_html(gawao_admin_t('December 17, 2026 (2026-12-17)', '17 ธันวาคม 2026 (2026-12-17)')); ?></strong>
+                            </div>
+                            <ul style="margin:0;padding-left:18px;line-height:1.7;color:#1e293b;">
+                                <li><?php echo wp_kses_post(gawao_admin_t('<strong>Series Learning Path Tracker (<code>inc/learning-path.php</code>):</strong> Automatically upgrades series navigation boxes (<code>&lt;!-- series-nav:start --&gt;</code> &amp; <code>[gawao_learning_path]</code>) across all 6 languages into interactive client-side course progress trackers (<code>localStorage</code>, 0 DB queries, auto-marks lesson read at 85% scroll, Dark Mode ready).', '<strong>เพิ่มระบบจำความคืบหน้าซีรีส์บทความ (Learning Path Tracker — <code>inc/learning-path.php</code>):</strong> ยกระดับกล่องสารบัญซีรีส์ (<code>&lt;!-- series-nav:start --&gt;</code> และ <code>[gawao_learning_path]</code>) ทั้ง 6 ภาษาให้แสดงหลอดความคืบหน้า ติ๊กตอนที่เรียนจบอัตโนมัติเมื่ออ่านถึง 85% ของบทความ และปุ่มเรียนต่อตอนถัดไป (เก็บใน <code>localStorage</code> 0 DB Query ไม่กวนแคช Cloudflare + รองรับ Dark Mode)')); ?></li>
+                                <li><?php echo wp_kses_post(gawao_admin_t('<strong>Interactive Checklist Shortcode (<code>[gawao_checklist]</code>):</strong> Zero-bloat persistent client-side checklists with live completion progress bar and full 6-language UI.', '<strong>เพิ่ม Shortcode เช็กลิสต์โต้ตอบได้ (<code>[gawao_checklist]</code>):</strong> กล่องเช็กลิสต์กดติ๊กทีละข้อพร้อมหลอดคะแนนความครบถ้วน จำค่าในเบราว์เซอร์อัตโนมัติครบ 6 ภาษา (โหลดไฟล์ 0 KB บนหน้าที่ไม่ได้ใช้)')); ?></li>
+                                <li><?php echo wp_kses_post(gawao_admin_t('<strong>Cache-Safe Installable PWA (<code>inc/pwa.php</code>) &amp; Homepage Web Tools CTA:</strong> Added Polylang-aware Web App Manifest + Network-First offline fallback Service Worker (toggleable in Theme Settings → General) and direct Online Web Tools Hub shortcut button in Homepage Zone 6B.', '<strong>เพิ่มระบบติดตั้งเว็บเป็นแอป (Cache-Safe PWA — <code>inc/pwa.php</code>) &amp; ปุ่มลัดเครื่องมือออนไลน์หน้าแรก:</strong> รองรับการกดติดตั้งเว็บลงหน้าจอมือถือและคอมด้วย Web App Manifest แยกตามภาษา + Network-First Service Worker (เปิด/ปิดได้ใน Theme Settings) พร้อมปุ่มเข้าหน้ารวมเครื่องมือออนไลน์ในโซน Free Tools หน้าแรก')); ?></li>
+                            </ul>
+                        </div>
+
+                        <div style="border:1px solid #e2e8f0;background:#fff;border-radius:10px;padding:14px 18px;">
+                            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                                <span style="background:#e2e8f0;color:#0f172a;font-weight:700;font-size:12px;padding:2px 10px;border-radius:999px;">v1.2.11</span>
+                                <strong style="color:#334155;font-size:13.5px;"><?php echo esc_html(gawao_admin_t('December 16, 2026 (2026-12-16)', '16 ธันวาคม 2026 (2026-12-16)')); ?></strong>
+                            </div>
+                            <ul style="margin:0;padding-left:18px;line-height:1.7;color:#334155;">
                                 <li><?php echo wp_kses_post(gawao_admin_t('<strong>1:1 Rounded-Square Author Avatar:</strong> Updated Author Avatar in the Author Box (<code>104×104px</code>), Article Header (<code>40×40px</code>), Author Archive, and User Profile preview from a circle to a clean <code>1:1</code> rounded square so square artwork is displayed in full, plus auto-detected GitHub icon for <code>*.github.io</code> custom links.', '<strong>ปรับรูปโปรไฟล์ผู้เขียนเป็นสี่เหลี่ยมจัตุรัส <code>1:1</code>:</strong> เปลี่ยนกรอบ Avatar ในกล่องผู้เขียน (<code>104×104px</code>), หัวบทความ (<code>40×40px</code>), หน้าผู้เขียน และพรีวิวหลังบ้านจากวงกลมเป็นสี่เหลี่ยมจัตุรัส <code>1:1</code> ขอบมน เห็นรายละเอียดรูปครบเต็มเฟรม พร้อมตรวจจับไอคอน GitHub อัตโนมัติสำหรับลิงก์ <code>*.github.io</code>')); ?></li>
                             </ul>
                         </div>

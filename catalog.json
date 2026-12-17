@@ -10,15 +10,15 @@
       "type": "theme",
       "name": "Gawao",
       "tagline": "Modern 6-language tech news & learning hub WordPress theme with 6-zone Magazine homepage, YouTube tutorial system, Smart AdSense, Gawao Security Lite, Dark Mode, and Polylang support.",
-      "version": "1.2.11",
-      "released_at": "2026-12-16",
+      "version": "1.3.1",
+      "released_at": "2026-12-17",
       "requires_wp": "6.0",
       "tested_up_to": "7.2",
       "requires_php": "7.4",
       "author": "Gawao",
       "author_url": "https://gawao.com",
       "homepage": "https://github.com/BukHUM/gawao",
-      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-v1.2.11/gawao-v1.2.11.zip",
+      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-v1.3.1/gawao-v1.3.1.zip",
       "sections": {
         "description": "Gawao is a modern 6-language tech news & learning hub WordPress theme featuring a 6-zone Magazine + Learning Hub homepage, YouTube tutorial video system, Smart AdSense slots, Gawao Security Lite, built-in Dark Mode, automatic Table of Contents, and full Polylang 6-language support.",
         "changelog": "<h4>1.2.11 (2026-12-16)</h4><ul><li>Updated Author Avatar from circular crop to a sleek 1:1 rounded square (104x104px in Author Box &amp; Author Archive, 40x40px in article header, and 92x92px in User Profile) plus GitHub icon auto-detection for *.github.io links.</li></ul><h4>1.2.10 (2026-12-16)</h4><ul><li>Fixed User Profile Avatar Uploader button (deferred wp.media check to click time after admin footer scripts load) and added direct Upload File from Computer option with instant circular preview.</li><li>Updated User Profile &amp; Theme Settings UI strings to strictly follow the logged-in user's configured WordPress Profile Language (English / Thai).</li></ul><h4>1.2.9 (2026-12-16)</h4><ul><li>Added Custom User Avatar Uploader in Users &rarr; Profile / Edit User (Media Library + direct URL) overriding get_avatar() site-wide.</li><li>Added Multi-Link Author Social &amp; Developer Profiles (GitHub, YouTube, X, Facebook, LinkedIn, Instagram, TikTok, Threads, LINE, Telegram, Discord, Website + unlimited Custom Links repeater) with Rank Math Person sameAs SEO integration.</li></ul><h4>1.2.8 (2026-12-16)</h4><ul><li>Upgraded Author Box UX/UI: added explicit 28px avatar-to-bio spacing, 84x84 ringed avatar, and separated pill action buttons for About &amp; Editorial Standards and All Articles with full Dark Mode support.</li></ul><h4>1.2.7 (2026-12-16)</h4><ul><li>Upgraded Floating TOC UX/UI: smart compact floating pill + upward popover drawer on 768px-2039px desktop viewports (zero overlap with the 1440px container or right sidebar; docks open on >=2040px ultra-wide screens).</li><li>Fixed multilingual TOC heading filter bug where substring matching stripped valid headings in French (Comment...), German (Tag/Alltag), and English (storage/outage/stage).</li></ul><h4>1.2.6 (2026-12-16)</h4><ul><li>Latest Gawao Theme v1.2.6 with 6-zone Magazine + Learning Hub, YouTube tutorial video support, Smart AdSense, Gawao Security Lite, and native GitHub Auto-Updater.</li></ul>"
@@ -31,7 +31,7 @@
       "type": "plugin",
       "name": "Gawao SEO Content Audit",
       "tagline": "Track Google Search Console index status & 28-day search traffic per post, spot zombie/unindexed posts, run 1-click SEO actions, and get Gemini AI recommendations.",
-      "version": "1.4.2",
+      "version": "1.4.3",
       "released_at": "2026-12-17",
       "requires_wp": "6.0",
       "tested_up_to": "7.2",
@@ -39,7 +39,7 @@
       "author": "Gawao",
       "author_url": "https://gawao.com",
       "homepage": "https://gawao.com/free-gawao-seo-content-audit-wordpress-plugin/",
-      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.4.2/gawao-content-audit-v1.4.2.zip",
+      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.4.3/gawao-content-audit-v1.4.3.zip",
       "sections": {
         "description": "<p>Track Google Search Console index status and 28-day search traffic per post, identify zombie/unindexed posts, run 1-click SEO actions (Noindex, Draft, GSC Inspect), and get Gemini AI content improvement recommendations.</p><h4>Preview</h4><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-content-audit-modal.webp?v=3\" alt=\"Gawao SEO Content Audit UI Preview\" /></p><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-suite-dashboard-modal.webp?v=3\" alt=\"Gawao Suite Unified Dashboard\" /></p>",
         "changelog": "<h4>1.4.1 (2026-12-17)</h4><ul><li>Renamed unified sidebar menu to <strong>Gawao Suite</strong> (Suite Core v1.0.1).</li></ul><h4>1.4.0 (2026-12-17)</h4><ul><li>Added full WordPress Pages (post_type = page) support alongside Posts: syncs 28-day GSC traffic, runs URL Inspection, and auto-submits unindexed Pages (e.g. /tools/, /videos/, hub pages) to Google Web Search Indexing API.</li><li>Added Content Type filter (All Content / Posts Only / Pages Only), PAGE badge in the dashboard table, and live Google Index &amp; 28d Search columns on Pages &rarr; All Pages.</li></ul><h4>1.3.0 (2026-12-17)</h4><ul><li>Integrated into the unified Gawao Suite Dashboard &amp; 1-click installer menu.</li></ul><h4>1.2.1 (2026-12-16)</h4><ul><li>Add crisp version pill badge next to the SEO Content Audit header.</li><li>Fix vertical alignment of Dashicons inside action buttons.</li></ul><h4>1.2.0 (2026-12-16)</h4><ul><li>Initial public release on GitHub with GSC 28-day sync, 1-click SEO actions, and Gemini AI recommendations.</li></ul>"

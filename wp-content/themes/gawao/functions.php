@@ -88,6 +88,18 @@ $gawao_user_profile_file = get_template_directory() . '/inc/user-profile.php';
 if ( file_exists( $gawao_user_profile_file ) ) {
     require_once $gawao_user_profile_file;
 }
+$gawao_learning_path_file = get_template_directory() . '/inc/learning-path.php';
+if ( file_exists( $gawao_learning_path_file ) ) {
+    require_once $gawao_learning_path_file;
+}
+$gawao_checklist_file = get_template_directory() . '/inc/interactive-checklist.php';
+if ( file_exists( $gawao_checklist_file ) ) {
+    require_once $gawao_checklist_file;
+}
+$gawao_pwa_file = get_template_directory() . '/inc/pwa.php';
+if ( file_exists( $gawao_pwa_file ) ) {
+    require_once $gawao_pwa_file;
+}
 
 // Admin-only files (not parsed on frontend requests)
 if ( is_admin() ) {

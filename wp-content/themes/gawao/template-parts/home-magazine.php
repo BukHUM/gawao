@@ -28,16 +28,16 @@ if ( empty( $cur_lang ) ) {
 
 // Explicit verified 6-language Category & Hub Page maps (with Polylang dynamic lookup first)
 $cat_map = array(
-	'news'    => array( 'th' => 172,   'en' => 10962, 'vi' => 10974, 'de' => 10966, 'fr' => 10978, 'zh' => 10970 ),
-	'gadgets' => array( 'th' => 10935, 'en' => 12515, 'vi' => 13952, 'de' => 13954, 'fr' => 13958, 'zh' => 13956 ),
-	'crypto'  => array( 'th' => 10937, 'en' => 12513, 'vi' => 15545, 'de' => 15547, 'fr' => 15551, 'zh' => 15549 ),
-	'guides'  => array( 'th' => 10934, 'en' => 12519, 'vi' => 12889, 'de' => 12885, 'fr' => 12891, 'zh' => 12887 ),
-	'tips'    => array( 'th' => 308,   'en' => 12521, 'vi' => 12915, 'de' => 12911, 'fr' => 12917, 'zh' => 12913 ),
-	'office'  => array( 'th' => 12795, 'en' => 12883, 'vi' => 12907, 'de' => 12901, 'fr' => 12909, 'zh' => 12905 ),
-	'linux'   => array( 'th' => 10867, 'en' => 12523, 'vi' => 12897, 'de' => 12893, 'fr' => 12899, 'zh' => 12895 ),
-	'reviews' => array( 'th' => 15566, 'en' => 15568, 'vi' => 15570, 'de' => 15572, 'fr' => 15574, 'zh' => 15576 ),
-	'ai'      => array( 'th' => 10936, 'en' => 12517, 'vi' => 15555, 'de' => 15557, 'fr' => 15553, 'zh' => 15561 ),
-	'free'    => array( 'th' => 17017, 'en' => 17019, 'vi' => 17021, 'de' => 17023, 'fr' => 17025, 'zh' => 17027 ),
+	'news'    => array( 'th' => 172,   'en' => 10962, 'vi' => 10974, 'de' => 10966, 'fr' => 10978, 'zh' => 10970, 'es' => 19327, 'ja' => 19332, 'ko' => 19337 ),
+	'gadgets' => array( 'th' => 10935, 'en' => 12515, 'vi' => 13952, 'de' => 13954, 'fr' => 13958, 'zh' => 13956, 'es' => 19340, 'ja' => 19342, 'ko' => 19344 ),
+	'crypto'  => array( 'th' => 10937, 'en' => 12513, 'vi' => 15545, 'de' => 15547, 'fr' => 15551, 'zh' => 15549, 'es' => 19348, 'ja' => 19350, 'ko' => 19353 ),
+	'guides'  => array( 'th' => 10934, 'en' => 12519, 'vi' => 12889, 'de' => 12885, 'fr' => 12891, 'zh' => 12887, 'es' => 19368, 'ja' => 19370, 'ko' => 19372 ),
+	'tips'    => array( 'th' => 308,   'en' => 12521, 'vi' => 12915, 'de' => 12911, 'fr' => 12917, 'zh' => 12913, 'es' => 19386, 'ja' => 19388, 'ko' => 19390 ),
+	'office'  => array( 'th' => 12795, 'en' => 12883, 'vi' => 12907, 'de' => 12901, 'fr' => 12909, 'zh' => 12905, 'es' => 19392, 'ja' => 19394, 'ko' => 19396 ),
+	'linux'   => array( 'th' => 10867, 'en' => 12523, 'vi' => 12897, 'de' => 12893, 'fr' => 12899, 'zh' => 12895, 'es' => 19398, 'ja' => 19400, 'ko' => 19402 ),
+	'reviews' => array( 'th' => 15566, 'en' => 15568, 'vi' => 15570, 'de' => 15572, 'fr' => 15574, 'zh' => 15576, 'es' => 19380, 'ja' => 19382, 'ko' => 19384 ),
+	'ai'      => array( 'th' => 10936, 'en' => 12517, 'vi' => 15555, 'de' => 15557, 'fr' => 15553, 'zh' => 15561, 'es' => 19358, 'ja' => 19360, 'ko' => 19364 ),
+	'free'    => array( 'th' => 17017, 'en' => 17019, 'vi' => 17021, 'de' => 17023, 'fr' => 17025, 'zh' => 17027, 'es' => 19374, 'ja' => 19376, 'ko' => 19378 ),
 );
 
 $resolve_cat = function( $slug_key ) use ( $cat_map, $cur_lang ) {
@@ -124,6 +124,7 @@ $ui_strings = array(
 		'ft_title'      => 'ธีม & ปลั๊กอิน WordPress แจกฟรี',
 		'ft_desc'       => 'เครื่องมือจริงที่เราพัฒนาใช้บนเซิร์ฟเวอร์โปรดักชัน Gawao.com โค้ดคลีน น้ำหนักเบา โหลดไปติดตั้งใช้งานได้ฟรี 100%',
 		'ft_btn'        => 'ดูของแจกฟรีทั้งหมด',
+		'ft_webtools'   => 'เปิดเครื่องมือออนไลน์ฟรี',
 	),
 	'en' => array(
 		'top_picks'     => "Today's Top Picks",
@@ -157,6 +158,7 @@ $ui_strings = array(
 		'ft_title'      => 'Free Open WordPress Themes & Plugins',
 		'ft_desc'       => 'Production-tested themes and SEO/server audit plugins engineered for Gawao.com — lightweight, clean, and 100% free.',
 		'ft_btn'        => 'Explore Free Tools',
+		'ft_webtools'   => 'Launch Online Web Tools',
 	),
 	'vi' => array(
 		'top_picks'     => 'Tiêu điểm đáng chú ý',
@@ -190,6 +192,7 @@ $ui_strings = array(
 		'ft_title'      => 'Theme & Plugin WordPress Miễn phí',
 		'ft_desc'       => 'Các công cụ tối ưu SEO và kiểm toán hệ thống được phát triển và vận hành thực tế trên Gawao.com — hoàn toàn miễn phí.',
 		'ft_btn'        => 'Xem kho miễn phí',
+		'ft_webtools'   => 'Mở Công cụ Web trực tuyến',
 	),
 	'de' => array(
 		'top_picks'     => 'Top-Themen des Tages',
@@ -223,6 +226,7 @@ $ui_strings = array(
 		'ft_title'      => 'Kostenlose WordPress-Themes & Plugins',
 		'ft_desc'       => 'Schlanke, produktionserprobte WordPress-Themes und SEO-/Server-Audit-Plugins aus der Gawao-Entwicklung – 100 % kostenlos.',
 		'ft_btn'        => 'Alle Gratis-Tools',
+		'ft_webtools'   => 'Online-Tools starten',
 	),
 	'fr' => array(
 		'top_picks'     => 'À la une aujourd’hui',
@@ -256,6 +260,7 @@ $ui_strings = array(
 		'ft_title'      => 'Thèmes & Extensions WordPress Gratuits',
 		'ft_desc'       => 'Outils légers développés et éprouvés en production sur Gawao.com, téléchargeables gratuitement.',
 		'ft_btn'        => 'Voir les outils gratuits',
+		'ft_webtools'   => 'Ouvrir les Outils Web',
 	),
 	'zh' => array(
 		'top_picks'     => '今日精選焦點',
@@ -289,6 +294,109 @@ $ui_strings = array(
 		'ft_title'      => '免費開源 WordPress 主題與外掛',
 		'ft_desc'       => '由 Gawao.com 團隊親自開發並於正式環境驗證的輕量化佈景主題與 SEO／系統檢測外掛，100% 免費下載。',
 		'ft_btn'        => '瀏覽免費資源',
+		'ft_webtools'   => '開啟免費線上工具箱',
+	),
+	'es' => array(
+		'top_picks'     => 'Destacados de hoy',
+		'read_min'      => '%d min de lectura',
+		'has_video'     => 'Vídeo',
+		'hub_video_t'   => 'Videotutoriales',
+		'hub_video_s'   => 'Guías prácticas de 2 min',
+		'hub_ai_t'      => 'IA y Automatización',
+		'hub_ai_s'      => 'Flujos prácticos y análisis de IA',
+		'hub_excel_t'   => 'Excel para el trabajo (16)',
+		'hub_excel_s'   => 'Fórmulas y hojas reales',
+		'hub_word_t'    => 'Word para el trabajo (16)',
+		'hub_word_s'    => 'Diseño profesional de documentos',
+		'hub_free_t'    => 'Herramientas WP Gratis',
+		'hub_free_s'    => 'Temas y plugins de Gawao',
+		'sec_news'      => 'Noticias Tech, Ciberseguridad y Tendencias',
+		'view_all_news' => 'Ver todas las noticias',
+		'popular_week'  => 'Tendencias de la semana',
+		'sec_videos'    => 'Últimos videotutoriales',
+		'sec_videos_s'  => 'Demostraciones breves paso a paso junto con guías completas',
+		'view_all_vid'  => 'Todos los vídeos',
+		'read_guide'    => 'Leer guía',
+		'sec_guides'    => 'Guías y Solución de Problemas',
+		'tab_all'       => 'Todo',
+		'tab_tips'      => 'Trucos Tech',
+		'tab_office'    => 'Ofimática',
+		'tab_linux'     => 'Linux y Servidor',
+		'view_all'      => 'Ver todo',
+		'sec_ai_rev'    => 'IA y Análisis en Profundidad (Especificaciones · Seguridad · TCO)',
+		'ft_badge'      => 'GAWAO FREE TOOLS',
+		'ft_title'      => 'Temas y Plugins Gratuitos para WordPress',
+		'ft_desc'       => 'Temas ligeros y plugins de auditoría SEO y servidor probados en producción en Gawao.com — 100 % gratuitos.',
+		'ft_btn'        => 'Explorar recursos gratis',
+		'ft_webtools'   => 'Abrir Herramientas Web',
+	),
+	'ja' => array(
+		'top_picks'     => '今日の注目記事',
+		'read_min'      => '読了 %d 分',
+		'has_video'     => '動画あり',
+		'hub_video_t'   => '動画チュートリアル',
+		'hub_video_s'   => '2分でわかる実践解説クリップ',
+		'hub_ai_t'      => 'AI・自動化ハブ',
+		'hub_ai_s'      => '実践AIワークフロー＆徹底比較',
+		'hub_excel_t'   => '実務Excel講座（全16回）',
+		'hub_excel_s'   => '現場で使える関数＆集計シート',
+		'hub_word_t'    => '実務Word講座（全16回）',
+		'hub_word_s'    => '美しいビジネス文書作成術',
+		'hub_free_t'    => '無料WordPressツール',
+		'hub_free_s'    => 'Gawao公式テーマ＆プラグイン',
+		'sec_news'      => 'テックニュース・サイバーセキュリティ速報',
+		'view_all_news' => 'ニュース一覧',
+		'popular_week'  => '今週の人気記事',
+		'sec_videos'    => '最新の解説動画',
+		'sec_videos_s'  => '短時間で手順がわかる動画と詳細なテキストガイド',
+		'view_all_vid'  => '動画一覧',
+		'read_guide'    => '記事を読む',
+		'sec_guides'    => '使い方ガイド＆トラブル解決',
+		'tab_all'       => 'すべて',
+		'tab_tips'      => 'IT活用術',
+		'tab_office'    => 'オフィス',
+		'tab_linux'     => 'Linux・サーバー',
+		'view_all'      => 'すべて見る',
+		'sec_ai_rev'    => 'AI＆徹底レビュー（仕様・セキュリティ設計・12か月TCO）',
+		'ft_badge'      => 'GAWAO FREE TOOLS',
+		'ft_title'      => '無料オープンソース WordPress テーマ＆プラグイン',
+		'ft_desc'       => 'Gawao.com 本番環境で開発・実証された軽量テーマとSEO・サーバー監査プラグインを100%無料配布。',
+		'ft_btn'        => '無料配布ツールを見る',
+		'ft_webtools'   => '無料オンラインWebツール',
+	),
+	'ko' => array(
+		'top_picks'     => '오늘의 주요 추천 글',
+		'read_min'      => '%d분 분량',
+		'has_video'     => '동영상',
+		'hub_video_t'   => '동영상 튜토리얼',
+		'hub_video_s'   => '2분 핵심 따라하기 클립',
+		'hub_ai_t'      => 'AI & 자동화 허브',
+		'hub_ai_s'      => '실전 AI 활용법 및 도구 리뷰',
+		'hub_excel_t'   => '실무 Excel 시리즈 (16편)',
+		'hub_excel_s'   => '직장인 필수 수식 & 실전 예제',
+		'hub_word_t'    => '실무 Word 시리즈 (16편)',
+		'hub_word_s'    => '깔끔한 비즈니스 문서 서식',
+		'hub_free_t'    => '무료 WordPress 도구',
+		'hub_free_s'    => 'Gawao 자체 제작 테마 & 플러그인',
+		'sec_news'      => '테크 뉴스 · 사이버 보안 & 글로벌 트렌드',
+		'view_all_news' => '뉴스 전체보기',
+		'popular_week'  => '이번 주 인기 글',
+		'sec_videos'    => '최신 동영상 튜토리얼',
+		'sec_videos_s'  => '짧고 명확한 단계별 실습 영상과 전체 텍스트 가이드',
+		'view_all_vid'  => '동영상 전체보기',
+		'read_guide'    => '전체 가이드 보기',
+		'sec_guides'    => '가이드 & IT 문제 해결',
+		'tab_all'       => '전체',
+		'tab_tips'      => 'IT 활용팁',
+		'tab_office'    => '오피스',
+		'tab_linux'     => '리눅스 & 서버',
+		'view_all'      => '전체보기',
+		'sec_ai_rev'    => 'AI & 심층 리뷰 (스펙 · 보안 설계 · 12개월 TCO)',
+		'ft_badge'      => 'GAWAO FREE TOOLS',
+		'ft_title'      => '무료 오픈소스 WordPress 테마 & 플러그인',
+		'ft_desc'       => 'Gawao.com 실서비스 환경에서 검증된 초경량 테마 및 SEO·서버 진단 플러그인을 100% 무료로 배포합니다.',
+		'ft_btn'        => '무료 자료실 보기',
+		'ft_webtools'   => '무료 온라인 웹 도구 열기',
 	),
 );
 $t = isset( $ui_strings[ $cur_lang ] ) ? $ui_strings[ $cur_lang ] : $ui_strings['en'];
@@ -954,9 +1062,16 @@ $render_hm_card = function( $post_obj, $prefer_cids = array(), $extra_attrs = ''
 			<span class="gawao-hm-ft-badge">✦ <?php echo esc_html( $t['ft_badge'] ); ?></span>
 			<h2><?php echo esc_html( $t['ft_title'] ); ?></h2>
 			<p><?php echo esc_html( $t['ft_desc'] ); ?></p>
-			<a href="<?php echo esc_url( $free_cat_url ); ?>" class="gawao-hm-ft-btn">
-				<?php echo esc_html( $t['ft_btn'] ); ?> &rarr;
-			</a>
+			<div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;">
+				<?php if ( class_exists( 'Gawao_WT_I18n' ) ) : ?>
+					<a href="<?php echo esc_url( Gawao_WT_I18n::get_hub_url( $cur_lang ) ); ?>" class="gawao-hm-ft-btn">
+						⚡ <?php echo esc_html( $t['ft_webtools'] ); ?> &rarr;
+					</a>
+				<?php endif; ?>
+				<a href="<?php echo esc_url( $free_cat_url ); ?>" class="gawao-hm-ft-btn">
+					<?php echo esc_html( $t['ft_btn'] ); ?> &rarr;
+				</a>
+			</div>
 		</div>
 		<div class="gawao-hm-ft-grid">
 			<?php foreach ( $free_posts as $fp_item ) :

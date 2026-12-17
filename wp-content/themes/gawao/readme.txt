@@ -3,7 +3,7 @@ Contributors: tonklait
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.11
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,15 @@ The theme uses icon classes that work with Font Awesome. To display icons, you c
 For code syntax highlighting in posts, you can install a plugin like "Prism Syntax Highlighter" or "Enlighter" from the WordPress plugin repository.
 
 == Changelog ==
+
+= 1.3.1 - 2026-12-17 (17 ธันวาคม 2569) =
+* Added full native Spanish (`es`), Japanese (`ja`), and Korean (`ko`) frontend localization (9 languages total) across Magazine Homepage (`template-parts/home-magazine.php`), UI strings & SEO metadata packs (`inc/i18n-translations.php`), E-E-A-T Author Box (`template-parts/author-box.php`), Video Tutorial player (`inc/video-tutorial.php`), Series Learning Path (`inc/learning-path.php`), Interactive Checklists (`inc/interactive-checklist.php`), and PWA manifest (`inc/pwa.php`).
+* Hardened temporarily disabled Polylang languages (`gawao_pll_inactive_languages` in `inc/polylang.php`): automatically excludes staged/inactive languages from Rank Math XML Sitemaps (`rank_math/sitemap/entry`), `hreflang` head tags, Navbar/Geo language switchers, and HTML Sitemaps, exposes `gawao_pll_inactive_languages` in WP REST Settings, and auto-seeds `es`, `ja`, `ko` as inactive until public launch.
+
+= 1.3.0 - 2026-12-17 (17 ธันวาคม 2569) =
+* Added Zero-DB Series Learning Path Progress Tracker (`inc/learning-path.php`) automatically upgrading `<!-- series-nav:start -->` blocks & `[gawao_learning_path]` across all 6 languages with `localStorage` completion bars, 85%-scroll auto-complete, next-lesson CTA, and full `html.dark` styling.
+* Added Interactive Checklist shortcode (`[gawao_checklist]` in `inc/interactive-checklist.php`) with persistent `localStorage` tick state, live completion bar, and 6-language UI (0 KB on posts without shortcode).
+* Added Cache-Safe Installable PWA module (`inc/pwa.php`: Polylang-aware Web App Manifest + strict Network-First offline fallback Service Worker, toggleable in Theme Settings -> General) and direct Online Web Tools Hub shortcut button in Homepage Zone 6B.
 
 = 1.2.11 - 2026-12-16 =
 * Changed Author Avatar display from circular crop to a sleek 1:1 rounded square (104x104px in Author Box / Author Archive, 40x40px in article header, and 92x92px in Users -> Profile) so full square artwork is clearly visible without corner clipping, plus GitHub Pages (*.github.io) icon auto-detection.

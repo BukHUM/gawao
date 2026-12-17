@@ -41,6 +41,12 @@ function gawao_get_active_lang_slug() {
 		$lang = 'de';
 	} elseif ( strpos( $slug, 'fr' ) === 0 ) {
 		$lang = 'fr';
+	} elseif ( strpos( $slug, 'es' ) === 0 ) {
+		$lang = 'es';
+	} elseif ( strpos( $slug, 'ja' ) === 0 ) {
+		$lang = 'ja';
+	} elseif ( strpos( $slug, 'ko' ) === 0 ) {
+		$lang = 'ko';
 	} elseif ( strpos( $slug, 'vi' ) === 0 ) {
 		$lang = 'vi';
 	} elseif ( strpos( $slug, 'th' ) === 0 ) {
@@ -223,6 +229,9 @@ function gawao_get_ui_translations() {
 			'de' => 'Suchbegriff eingeben...',
 			'fr' => 'Rechercher...',
 			'zh' => '輸入搜尋關鍵字...',
+			'es' => 'Escribe para buscar...',
+			'ja' => 'キーワードで検索...',
+			'ko' => '검색어를 입력하세요...',
 		),
 		'กำลังค้นหา...' => array(
 			'th' => 'กำลังค้นหา...',
@@ -231,6 +240,9 @@ function gawao_get_ui_translations() {
 			'de' => 'Suche läuft...',
 			'fr' => 'Recherche en cours...',
 			'zh' => '搜尋中...',
+			'es' => 'Buscando...',
+			'ja' => '検索中...',
+			'ko' => '검색 중...',
 		),
 		'Search articles...' => array(
 			'th' => 'ค้นหาบทความ...',
@@ -249,6 +261,9 @@ function gawao_get_ui_translations() {
 			'de' => 'Beliebte Suchanfragen',
 			'fr' => 'Recherches populaires',
 			'zh' => '熱門搜尋',
+			'es' => 'Búsquedas populares',
+			'ja' => 'よく検索されるキーワード',
+			'ko' => '인기 검색어',
 		),
 		'ผลการค้นหา' => array(
 			'th' => 'ผลการค้นหา',
@@ -1030,24 +1045,27 @@ function gawao_filter_gettext( $translation, $text, $domain ) {
 
 	$lang  = gawao_get_active_lang_slug();
 	$extra = array(
-		'หน้าแรก' => array( 'de' => 'Startseite', 'fr' => 'Accueil', 'zh' => '首頁' ),
-		'ข่าวล่าสุด' => array( 'de' => 'Neueste Beiträge', 'fr' => 'Derniers articles', 'zh' => '最新文章' ),
-		'Latest News' => array( 'de' => 'Neueste Beiträge', 'fr' => 'Derniers articles', 'zh' => '最新文章' ),
-		'ข่าวน่าสนใจ' => array( 'de' => 'Empfohlene Beiträge', 'fr' => 'À découvrir', 'zh' => '精選文章' ),
-		'ยอดนิยม' => array( 'de' => 'Beliebt', 'fr' => 'Populaires', 'zh' => '熱門排行' ),
-		'หมวดหมู่' => array( 'de' => 'Kategorien', 'fr' => 'Catégories', 'zh' => '文章分類' ),
-		'สารบัญ' => array( 'de' => 'Inhaltsverzeichnis', 'fr' => 'Sommaire', 'zh' => '文章目錄' ),
-		'บทความที่เกี่ยวข้อง' => array( 'de' => 'Ähnliche Beiträge', 'fr' => 'Articles similaires', 'zh' => '相關文章' ),
-		'ดูทั้งหมด' => array( 'de' => 'Alle ansehen', 'fr' => 'Voir tout', 'zh' => '查看全部' ),
-		'โหลดข่าวเพิ่มเติม' => array( 'de' => 'Mehr laden', 'fr' => 'Charger plus', 'zh' => '載入更多' ),
-		'Author' => array( 'de' => 'Autor', 'fr' => 'Auteur', 'zh' => '作者' ),
-		'ago' => array( 'de' => 'zuvor', 'fr' => 'plus tôt', 'zh' => '前' ),
-		'บทความ' => array( 'de' => 'Beiträge', 'fr' => 'articles', 'zh' => '篇文章' ),
-		'อัปเดต %s' => array( 'de' => 'Aktualisiert am %s', 'fr' => 'Mis à jour le %s', 'zh' => '更新於 %s' ),
-		'About' => array( 'de' => 'Über', 'fr' => 'À propos de', 'zh' => '關於' ),
-		'More from us' => array( 'de' => 'Rubriken', 'fr' => 'Rubriques', 'zh' => '熱門分類' ),
-		'Support' => array( 'de' => 'Infos', 'fr' => 'Informations', 'zh' => '網站資訊' ),
-		'Subscribe' => array( 'de' => 'Newsletter', 'fr' => 'Newsletter', 'zh' => '訂閱電子報' ),
+		'หน้าแรก' => array( 'de' => 'Startseite', 'fr' => 'Accueil', 'zh' => '首頁', 'es' => 'Inicio', 'ja' => 'ホーム', 'ko' => '홈' ),
+		'ข่าวล่าสุด' => array( 'de' => 'Neueste Beiträge', 'fr' => 'Derniers articles', 'zh' => '最新文章', 'es' => 'Últimos artículos', 'ja' => '最新記事', 'ko' => '최신 글' ),
+		'Latest News' => array( 'de' => 'Neueste Beiträge', 'fr' => 'Derniers articles', 'zh' => '最新文章', 'es' => 'Últimas noticias', 'ja' => '最新ニュース', 'ko' => '최신 뉴스' ),
+		'ข่าวน่าสนใจ' => array( 'de' => 'Empfohlene Beiträge', 'fr' => 'À découvrir', 'zh' => '精選文章', 'es' => 'Destacados', 'ja' => '注目記事', 'ko' => '추천 글' ),
+		'ยอดนิยม' => array( 'de' => 'Beliebt', 'fr' => 'Populaires', 'zh' => '熱門排行', 'es' => 'Populares', 'ja' => '人気記事', 'ko' => '인기 글' ),
+		'หมวดหมู่' => array( 'de' => 'Kategorien', 'fr' => 'Catégories', 'zh' => '文章分類', 'es' => 'Categorías', 'ja' => 'カテゴリー', 'ko' => '카테고리' ),
+		'สารบัญ' => array( 'de' => 'Inhaltsverzeichnis', 'fr' => 'Sommaire', 'zh' => '文章目錄', 'es' => 'Índice de contenidos', 'ja' => '目次', 'ko' => '목차' ),
+		'บทความที่เกี่ยวข้อง' => array( 'de' => 'Ähnliche Beiträge', 'fr' => 'Articles similaires', 'zh' => '相關文章', 'es' => 'Artículos relacionados', 'ja' => '関連記事', 'ko' => '관련 글' ),
+		'ดูทั้งหมด' => array( 'de' => 'Alle ansehen', 'fr' => 'Voir tout', 'zh' => '查看全部', 'es' => 'Ver todo', 'ja' => 'すべて見る', 'ko' => '전체보기' ),
+		'โหลดข่าวเพิ่มเติม' => array( 'de' => 'Mehr laden', 'fr' => 'Charger plus', 'zh' => '載入更多', 'es' => 'Cargar más', 'ja' => 'さらに読み込む', 'ko' => '더 불러오기' ),
+		'Author' => array( 'de' => 'Autor', 'fr' => 'Auteur', 'zh' => '作者', 'es' => 'Autor', 'ja' => '著者', 'ko' => '작성자' ),
+		'ago' => array( 'de' => 'zuvor', 'fr' => 'plus tôt', 'zh' => '前', 'es' => 'atrás', 'ja' => '前', 'ko' => '전' ),
+		'บทความ' => array( 'de' => 'Beiträge', 'fr' => 'articles', 'zh' => '篇文章', 'es' => 'artículos', 'ja' => '件の記事', 'ko' => '개의 글' ),
+		'อัปเดต %s' => array( 'de' => 'Aktualisiert am %s', 'fr' => 'Mis à jour le %s', 'zh' => '更新於 %s', 'es' => 'Actualizado el %s', 'ja' => '%s 更新', 'ko' => '%s 업데이트' ),
+		'About' => array( 'de' => 'Über', 'fr' => 'À propos de', 'zh' => '關於', 'es' => 'Acerca de', 'ja' => '当サイトについて', 'ko' => '소개' ),
+		'More from us' => array( 'de' => 'Rubriken', 'fr' => 'Rubriques', 'zh' => '熱門分類', 'es' => 'Secciones', 'ja' => '主なカテゴリー', 'ko' => '주요 카테고리' ),
+		'Support' => array( 'de' => 'Infos', 'fr' => 'Informations', 'zh' => '網站資訊', 'es' => 'Información', 'ja' => 'サイト情報', 'ko' => '사이트 정보' ),
+		'Subscribe' => array( 'de' => 'Newsletter', 'fr' => 'Newsletter', 'zh' => '訂閱電子報', 'es' => 'Suscribirse', 'ja' => 'ニュースレター', 'ko' => '뉴스레터 구독' ),
+		'Sitemap' => array( 'de' => 'Sitemap', 'fr' => 'Plan du site', 'zh' => '網站地圖', 'es' => 'Mapa del sitio', 'ja' => 'サイトマップ', 'ko' => '사이트맵' ),
+		'Privacy Policy' => array( 'de' => 'Datenschutz', 'fr' => 'Confidentialité', 'zh' => '隱私權政策', 'es' => 'Política de privacidad', 'ja' => 'プライバシーポリシー', 'ko' => '개인정보 처리방침' ),
+		'About Us' => array( 'de' => 'Über uns', 'fr' => 'À propos', 'zh' => '關於我們', 'es' => 'Sobre nosotros', 'ja' => '運営者情報', 'ko' => '소개' ),
 	);
 	if ( isset( $extra[ $text ][ $lang ] ) ) {
 		return $extra[ $text ][ $lang ];
@@ -1075,9 +1093,9 @@ function gawao_filter_ngettext( $translation, $single, $plural, $number, $domain
 	}
 	$lang  = gawao_get_active_lang_slug();
 	$n_ext = array(
-		'%d minute to read'  => array( 'de' => '%d Min. Lesezeit', 'fr' => '%d min de lecture', 'zh' => '閱讀 %d 分鐘' ),
-		'%d minutes to read' => array( 'de' => '%d Min. Lesezeit', 'fr' => '%d min de lecture', 'zh' => '閱讀 %d 分鐘' ),
-		'%d min read'        => array( 'de' => '%d Min. Lesezeit', 'fr' => '%d min de lecture', 'zh' => '閱讀 %d 分鐘' ),
+		'%d minute to read'  => array( 'de' => '%d Min. Lesezeit', 'fr' => '%d min de lecture', 'zh' => '閱讀 %d 分鐘', 'es' => '%d min de lectura', 'ja' => '読了 %d 分', 'ko' => '%d분 분량' ),
+		'%d minutes to read' => array( 'de' => '%d Min. Lesezeit', 'fr' => '%d min de lecture', 'zh' => '閱讀 %d 分鐘', 'es' => '%d min de lectura', 'ja' => '読了 %d 分', 'ko' => '%d분 분량' ),
+		'%d min read'        => array( 'de' => '%d Min. Lesezeit', 'fr' => '%d min de lecture', 'zh' => '閱讀 %d 分鐘', 'es' => '%d min de lectura', 'ja' => '読了 %d 分', 'ko' => '%d분 분량' ),
 	);
 	$key = ( 1 === (int) $number ) ? $single : $plural;
 	if ( isset( $n_ext[ $key ][ $lang ] ) ) {
@@ -1169,6 +1187,27 @@ function gawao_get_multilang_seo_pack( $lang = '' ) {
 			'home_desc'      => '掌握最新科技與資安新聞、Windows／Linux 系統排錯指南、Excel 與 Word 辦公室實戰教學、AI 與硬體錢包深度評測，以及免費 WordPress 主題與外掛資源。',
 			'latest_desc'    => '最新全球科技新聞、CVE 資安漏洞修補通報、電腦與伺服器排錯教學及 AI／3C 深度評測總整理 — Gawao.com。',
 			'cat_tpl'        => '整理 Gawao.com「%s」分類下的最新文章、實戰教學與深度評測解析。',
+		),
+		'es' => array(
+			'tagline'        => 'Noticias Tech, Ciberseguridad, Guías IT, IA y Análisis',
+			'footer_tagline' => 'Tecnología, Ciberseguridad, IA y Guías Prácticas de TI',
+			'home_desc'      => 'Noticias de tecnología y ciberseguridad, solución de errores en Windows y Linux, cursos de Excel y Word, análisis de IA y billeteras cripto, y plugins gratuitos para WordPress.',
+			'latest_desc'    => 'Últimas noticias tecnológicas, alertas de vulnerabilidades CVE, tutoriales paso a paso de informática y análisis en profundidad en Gawao.com.',
+			'cat_tpl'        => 'Guías prácticas, análisis detallados y últimos artículos en la categoría %s de Gawao.com.',
+		),
+		'ja' => array(
+			'tagline'        => 'テックニュース・サイバーセキュリティ・実践ITガイド・AI＆徹底レビュー',
+			'footer_tagline' => 'テクノロジー・セキュリティ・AI＆実践ITナレッジ',
+			'home_desc'      => '最新テック＆セキュリティ情報、Windows／Linuxトラブル解決ガイド、実務Excel・Word講座、AI・ガジェット・ハードウェアウォレット徹底レビュー、無料WordPressツール配布。',
+			'latest_desc'    => '最新のテクノロジーニュース、CVE脆弱性対策、PC・サーバー実践ガイド、AI・ハードウェア徹底レビュー一覧 — Gawao.com。',
+			'cat_tpl'        => 'Gawao.com「%s」カテゴリーの実践ガイド・最新解説・徹底レビュー記事一覧。',
+		),
+		'ko' => array(
+			'tagline'        => '테크 뉴스, 사이버 보안, 실전 IT 가이드, AI & 심층 리뷰',
+			'footer_tagline' => '테크 · 사이버 보안 · AI & 실전 IT 가이드',
+			'home_desc'      => '최신 테크 및 사이버 보안 뉴스, Windows/Linux 트러블슈팅 가이드, 실무 Excel·Word 시리즈, AI·가젯·하드웨어 지갑 심층 리뷰와 무료 WordPress 테마·플러그인.',
+			'latest_desc'    => '최신 IT 뉴스, CVE 보안 취약점 대응 가이드, 시스템 문제 해결 튜토리얼 및 AI·하드웨어 심층 리뷰 — Gawao.com.',
+			'cat_tpl'        => 'Gawao.com %s 카테고리의 실전 가이드, 기술 분석 및 최신 글 모음입니다.',
 		),
 	);
 	return isset( $packs[ $lang ] ) ? $packs[ $lang ] : $packs['en'];
@@ -1276,7 +1315,7 @@ function gawao_filter_document_title_multilang( $title ) {
 				$title = preg_replace( '/\s*[-–|]\s*' . preg_quote( $sl, '/' ) . '\s*/u', ' - ', $title );
 				$title = trim( preg_replace( '/\s*[-–|]\s*[-–|]\s*/u', ' - ', $title ), " 	
 
- -–|" );
+-–|" );
 			}
 		}
 	} elseif ( 'th' !== $lang ) {
