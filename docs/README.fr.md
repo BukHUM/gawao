@@ -47,6 +47,26 @@ Dépôt open-source officiel de la **Gawao WordPress Suite** par **[gawao.com](h
 
 ![Sondes TTFB Cloudflare et nettoyage DB Gawao Site Auditor](screenshots/gawao-site-auditor-ttfb-fr.webp)
 
+### 4. Gawao Suite Dashboard — Tableau de bord unifié & installation en 1 clic
+*Installez n'importe quelle extension Gawao pour débloquer le menu `Gawao` unifié et installer ou mettre à jour toute la suite en 1 clic.*
+
+![4. Gawao Suite Dashboard — Tableau de bord unifié & installation en 1 clic](screenshots/gawao-suite-dashboard-fr.webp)
+
+### 5. Gawao User Avatar — Recadrage WebP local, blocage RGPD Gravatar & initiales SVG
+*Remplacez les requêtes Gravatar externes par des avatars WebP 512×512 locaux, un recadrage carré interactif et des initiales SVG automatiques.*
+
+![5. Gawao User Avatar — Recadrage WebP local, blocage RGPD Gravatar & initiales SVG](screenshots/gawao-user-avatar-fr.webp)
+
+### 6. Gawao Link Page — Annuaire visuel WebP, page `[gawao_bio]` & statistiques `/go/`
+*Présentez vos ressources avec captures WebP locales et filtre instantané, ou hébergez votre page Link-in-Bio sans cookie tiers.*
+
+![6. Gawao Link Page — Annuaire visuel WebP, page `[gawao_bio]` & statistiques `/go/`](screenshots/gawao-link-page-fr.webp)
+
+### 7. Gawao Timeline — Frises chronologiques & feuilles de route ultra-légères
+*Frises verticales, compactes ou horizontales en moins de 15 Ko (zéro jQuery, zéro CDN FontAwesome) avec schéma JSON-LD `ItemList`.*
+
+![7. Gawao Timeline — Frises chronologiques & feuilles de route ultra-légères](screenshots/gawao-timeline-fr.webp)
+
 ---
 
 ## Clés API & Confidentialité des Données (100 % Auto-Hébergé & Zéro Télémétrie)

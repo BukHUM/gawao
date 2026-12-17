@@ -47,6 +47,26 @@ Kho mã nguồn mở chính thức của **Gawao WordPress Suite** từ **[gawao
 
 ![Đo TTFB Cloudflare & dọn dẹp cơ sở dữ liệu trong Gawao Site Auditor](screenshots/gawao-site-auditor-ttfb-vi.webp)
 
+### 4. Gawao Suite Dashboard — Trung tâm quản lý & cài đặt plugin 1 chạm
+*Chỉ cần cài 1 plugin Gawao bất kỳ để mở menu `Gawao` thống nhất trong `wp-admin`, cài đặt và cập nhật toàn bộ bộ công cụ chỉ với 1 cú nhấp.*
+
+![4. Gawao Suite Dashboard — Trung tâm quản lý & cài đặt plugin 1 chạm](screenshots/gawao-suite-dashboard-vi.webp)
+
+### 5. Gawao User Avatar — Cắt ảnh đại diện WebP nội bộ, chặn Gravatar & chữ cái SVG
+*Thay thế Gravatar bên ngoài bằng ảnh đại diện WebP 512×512 nội bộ, khung cắt vuông kéo-thu phóng mượt mà và avatar chữ cái SVG thông minh.*
+
+![5. Gawao User Avatar — Cắt ảnh đại diện WebP nội bộ, chặn Gravatar & chữ cái SVG](screenshots/gawao-user-avatar-vi.webp)
+
+### 6. Gawao Link Page — Thư mục liên kết WebP, trang `[gawao_bio]` & thống kê click `/go/`
+*Trưng bày danh sách công cụ với ảnh chụp WebP tự động kèm bộ lọc tức thì, hoặc tạo trang Link-in-Bio ngay trên tên miền riêng không dùng cookie.*
+
+![6. Gawao Link Page — Thư mục liên kết WebP, trang `[gawao_bio]` & thống kê click `/go/`](screenshots/gawao-link-page-vi.webp)
+
+### 7. Gawao Timeline — Dòng thời gian & Lộ trình sản phẩm siêu nhẹ không cần jQuery
+*Hiển thị timeline dọc, thu gọn hoặc ngang mượt mà dưới 15 KB kèm thanh chuyển nhanh theo mốc năm và dữ liệu có cấu trúc `ItemList` Schema.*
+
+![7. Gawao Timeline — Dòng thời gian & Lộ trình sản phẩm siêu nhẹ không cần jQuery](screenshots/gawao-timeline-vi.webp)
+
 ---
 
 ## Yêu cầu API & Quyền riêng tư dữ liệu (100% Self-Hosted & Zero Telemetry)

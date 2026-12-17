@@ -47,6 +47,26 @@
 
 ![Gawao Site Auditor Cloudflare TTFB 探測與資料庫清理](screenshots/gawao-site-auditor-ttfb-zh.webp)
 
+### 4. Gawao Suite Dashboard — 統一管理中心與一鍵安裝系統
+*只需安裝任一款 Gawao 外掛，即可於 WordPress 後台開啟統一的 `Gawao` 管理中心，一鍵安裝、啟用並自動更新整套工具。*
+
+![4. Gawao Suite Dashboard — 統一管理中心與一鍵安裝系統](screenshots/gawao-suite-dashboard-zh.webp)
+
+### 5. Gawao User Avatar — 本地 WebP 正方形頭像裁切、停用 Gravatar 與 SVG 文字頭像
+*以本地 512×512 WebP 頭像取代外部 Gravatar 請求，內建純原生 JS 拖曳縮放裁切器與支援多語系的智慧 SVG 文字頭像。*
+
+![5. Gawao User Avatar — 本地 WebP 正方形頭像裁切、停用 Gravatar 與 SVG 文字頭像](screenshots/gawao-user-avatar-zh.webp)
+
+### 6. Gawao Link Page — 視覺化資源目錄、`[gawao_bio]` 個人連結頁與 `/go/` 點擊統計
+*自動擷取本地 WebP 網站預覽圖並支援即時搜尋篩選，亦可在自有網域架設零 Cookie 追蹤的 Link-in-Bio 社群導流頁。*
+
+![6. Gawao Link Page — 視覺化資源目錄、`[gawao_bio]` 個人連結頁與 `/go/` 點擊統計](screenshots/gawao-link-page-zh.webp)
+
+### 7. Gawao Timeline — 零臃腫互動式時間軸與產品開發路線圖
+*小於 15 KB（零 jQuery、零外部圖示 CDN）即可呈現垂直、精簡與水平時間軸，支援里程碑快速跳轉與 `ItemList` JSON-LD 結構化資料。*
+
+![7. Gawao Timeline — 零臃腫互動式時間軸與產品開發路線圖](screenshots/gawao-timeline-zh.webp)
+
 ---
 
 ## API 需求與資料隱私承諾（100% 自架儲存 & 零遙測追蹤）

@@ -47,6 +47,26 @@
 
 ![หน้าทดสอบ Cloudflare TTFB และล้างฐานข้อมูลของ Gawao Site Auditor](screenshots/gawao-site-auditor-ttfb-th.webp)
 
+### 4. Gawao Suite Dashboard — ศูนย์รวมปลั๊กอินและระบบติดตั้งในคลิกเดียว
+*ลงปลั๊กอินตัวใดก็ได้เพียง 1 ตัวเพื่อเปิดเมนูกลาง `Gawao` ใน `wp-admin` กดติดตั้ง เปิดใช้งาน และอัปเดตตัวอื่น ๆ ในชุดได้ในคลิกเดียว*
+
+![4. Gawao Suite Dashboard — ศูนย์รวมปลั๊กอินและระบบติดตั้งในคลิกเดียว](screenshots/gawao-suite-dashboard-th.webp)
+
+### 5. Gawao User Avatar — ครอปรูปโปรไฟล์ WebP ในเครื่อง, ปิด Gravatar & อวาตาร์ตัวอักษร SVG
+*แทนที่การเรียก Gravatar ภายนอกด้วยรูปโปรไฟล์ WebP 512×512 ในเครื่อง กรอบลากซูมครอปสี่เหลี่ยม และอวาตาร์ตัวอักษรย่อ SVG ที่ตัดสระหน้าภาษาไทยถูกต้อง*
+
+![5. Gawao User Avatar — ครอปรูปโปรไฟล์ WebP ในเครื่อง, ปิด Gravatar & อวาตาร์ตัวอักษร SVG](screenshots/gawao-user-avatar-th.webp)
+
+### 6. Gawao Link Page — ไดเรกทอรีรวมเว็บพร้อมภาพ WebP, หน้า `[gawao_bio]` & สถิติคลิก `/go/`
+*สร้างหน้ารวมเครื่องมือพร้อมแคปภาพหน้าจอ WebP อัตโนมัติและช่องค้นหากรองหมวดทันที หรือสร้างหน้า Link-in-Bio บนโดเมนตัวเองพร้อมระบบนับยอดคลิกไม่ใช้คุกกี้*
+
+![6. Gawao Link Page — ไดเรกทอรีรวมเว็บพร้อมภาพ WebP, หน้า `[gawao_bio]` & สถิติคลิก `/go/`](screenshots/gawao-link-page-th.webp)
+
+### 7. Gawao Timeline — ไทม์ไลน์และ Product Roadmap ความเร็วสูงแบบไม่พึ่ง jQuery/FontAwesome
+*แสดงผลไทม์ไลน์ Vertical, Compact หรือ Horizontal Scroll-Snap ขนาดรวมไม่ถึง 15 KB พร้อมแถบข้ามปีด่วน ปุ่มกรองสถานะ และ `ItemList` JSON-LD Schema*
+
+![7. Gawao Timeline — ไทม์ไลน์และ Product Roadmap ความเร็วสูงแบบไม่พึ่ง jQuery/FontAwesome](screenshots/gawao-timeline-th.webp)
+
 ---
 
 ## ความเป็นส่วนตัวของข้อมูล & การใช้ API (100% Self-Hosted & Zero Telemetry)

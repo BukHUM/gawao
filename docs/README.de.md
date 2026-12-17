@@ -47,6 +47,26 @@ Offizielles Open-Source-Repository der **Gawao WordPress Suite** von **[gawao.co
 
 ![Gawao Site Auditor Cloudflare TTFB & Datenbank-Bereinigung](screenshots/gawao-site-auditor-ttfb-de.webp)
 
+### 4. Gawao Suite Dashboard — Zentrale Verwaltung & 1-Klick-Installation
+*Installieren Sie ein beliebiges Gawao-Plugin, um alle weiteren Themes und Plugins der Suite direkt im WordPress-Backend mit 1 Klick zu installieren und zu aktualisieren.*
+
+![4. Gawao Suite Dashboard — Zentrale Verwaltung & 1-Klick-Installation](screenshots/gawao-suite-dashboard-de.webp)
+
+### 5. Gawao User Avatar — Lokaler WebP-Quadrat-Cropper, DSGVO-Modus & SVG-Initialen
+*Ersetzt externe Gravatar-Abrufe durch lokale 512×512-WebP-Avatare, interaktiven Canvas-Cropper und automatische SVG-Initialen.*
+
+![5. Gawao User Avatar — Lokaler WebP-Quadrat-Cropper, DSGVO-Modus & SVG-Initialen](screenshots/gawao-user-avatar-de.webp)
+
+### 6. Gawao Link Page — Visuelles Ressourcen-Verzeichnis, `[gawao_bio]` & `/go/`-Klick-Tracking
+*Kuratierte Tool-Verzeichnisse mit lokalen WebP-Screenshots und Sofortfilter sowie eigene Link-in-Bio-Seite mit Cookie-freier Klickstatistik.*
+
+![6. Gawao Link Page — Visuelles Ressourcen-Verzeichnis, `[gawao_bio]` & `/go/`-Klick-Tracking](screenshots/gawao-link-page-de.webp)
+
+### 7. Gawao Timeline — Ultraschnelle Produkt-Roadmaps & Beitrags-Timelines
+*Vertikale, kompakte und horizontale Roadmaps unter 15 KB ohne jQuery oder FontAwesome-CDN inklusive `ItemList`-JSON-LD-Schema.*
+
+![7. Gawao Timeline — Ultraschnelle Produkt-Roadmaps & Beitrags-Timelines](screenshots/gawao-timeline-de.webp)
+
 ---
 
 ## API-Anforderungen & Datenschutz (100 % Self-Hosted & Zero Telemetry)

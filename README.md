@@ -47,6 +47,26 @@ Official open-source repository for the **Gawao WordPress Suite** by **[gawao.co
 
 ![Gawao Site Auditor Live Cloudflare TTFB Probes & DB Cleanup](docs/screenshots/gawao-site-auditor-ttfb-en.webp)
 
+### 4. Gawao Suite Dashboard — Unified Hub & 1-Click Product Installer
+*Install any single Gawao plugin to unlock the unified `Gawao` menu in `wp-admin` — discover, 1-click install, activate, and update every theme and plugin in the suite.*
+
+![4. Gawao Suite Dashboard — Unified Hub & 1-Click Product Installer](docs/screenshots/gawao-suite-dashboard-en.webp)
+
+### 5. Gawao User Avatar — Zero-CDN Local WebP Cropper & Smart SVG Initials
+*Replace external Gravatar requests with local 512×512 WebP profile avatars, a pure Vanilla JS drag-and-zoom square cropper, and grapheme-aware Thai/Latin/CJK SVG initial avatars.*
+
+![5. Gawao User Avatar — Zero-CDN Local WebP Cropper & Smart SVG Initials](docs/screenshots/gawao-user-avatar-en.webp)
+
+### 6. Gawao Link Page — Visual Resource Directory, `[gawao_bio]` & `/go/` Click Analytics
+*Showcase curated tools with auto-fetched local WebP screenshots and instant filter pills, or host your own Linktree-style social bio page with cookie-free click tracking.*
+
+![6. Gawao Link Page — Visual Resource Directory, `[gawao_bio]` & `/go/` Click Analytics](docs/screenshots/gawao-link-page-en.webp)
+
+### 7. Gawao Timeline — Zero-Bloat Roadmaps, Milestones & Dynamic Post Timelines
+*Render vertical, compact changelog, or horizontal scroll-snap roadmaps in `< 15 KB` (zero jQuery, zero FontAwesome CDN) with live filter pills, sticky milestone jump bars, and `ItemList` JSON-LD Schema.*
+
+![7. Gawao Timeline — Zero-Bloat Roadmaps, Milestones & Dynamic Post Timelines](docs/screenshots/gawao-timeline-en.webp)
+
 ---
 
 ## API Requirements & Data Privacy (100% Self-Hosted & Zero Telemetry)
