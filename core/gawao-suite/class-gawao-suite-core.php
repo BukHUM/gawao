@@ -4,7 +4,7 @@
  * 1-Click GitHub Product Installer/Activator/Updater & Shared UI Shell.
  *
  * @package Gawao_Suite
- * @version 1.0.1
+ * @version 1.0.2
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,7 +15,7 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 
 	class Gawao_Suite_Core {
 
-		const VERSION       = '1.0.1';
+		const VERSION       = '1.0.2';
 		const MENU_SLUG     = 'gawao-suite';
 		const CATALOG_URL   = 'https://raw.githubusercontent.com/BukHUM/gawao/main/catalog.json';
 		const TRANSIENT_KEY = 'gawao_suite_github_catalog';
@@ -482,30 +482,27 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 					wp_send_json_error( array( 'message' => 'Insufficient permissions to manage themes.' ) );
 				}
 
-				if ( 'install' === $do ) {
+				if ( 'install' === $do || 'update' === $do ) {
+					if ( empty( $pkg ) ) {
+						wp_send_json_error( array( 'message' => 'Missing theme package URL.' ) );
+					}
 					$skin     = new WP_Ajax_Upgrader_Skin();
 					$upgrader = new Theme_Upgrader( $skin );
-					$res      = $upgrader->install( $pkg );
+					$res      = $upgrader->install( $pkg, array( 'overwrite_package' => true ) );
 					if ( is_wp_error( $res ) || ! $res ) {
-						$msg = is_wp_error( $res ) ? $res->get_error_message() : $skin->get_upgrade_messages();
+						$err = is_wp_error( $res ) ? $res->get_error_message() : $skin->get_error_messages();
+						$msg = ! empty( $err ) ? $err : $skin->get_upgrade_messages();
 						wp_send_json_error( array( 'message' => is_array( $msg ) ? implode( ' ', $msg ) : (string) $msg ) );
 					}
-					wp_send_json_success( array( 'message' => 'Theme installed.' ) );
+					wp_clean_themes_cache( true );
+					delete_site_transient( 'update_themes' );
+					wp_send_json_success( array( 'message' => 'Theme installed/updated.' ) );
 				} elseif ( 'activate' === $do ) {
 					if ( ! current_user_can( 'switch_themes' ) ) {
 						wp_send_json_error( array( 'message' => 'Cannot switch themes.' ) );
 					}
 					switch_theme( $slug );
 					wp_send_json_success( array( 'message' => 'Theme activated.' ) );
-				} elseif ( 'update' === $do ) {
-					$skin     = new WP_Ajax_Upgrader_Skin();
-					$upgrader = new Theme_Upgrader( $skin );
-					$res      = $upgrader->upgrade( $slug );
-					if ( is_wp_error( $res ) || false === $res ) {
-						$msg = is_wp_error( $res ) ? $res->get_error_message() : 'Theme update failed.';
-						wp_send_json_error( array( 'message' => (string) $msg ) );
-					}
-					wp_send_json_success( array( 'message' => 'Theme updated.' ) );
 				}
 			} else {
 				if ( ! current_user_can( 'install_plugins' ) ) {
@@ -514,22 +511,28 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 
 				$pfile = ! empty( $item['plugin_file'] ) ? $item['plugin_file'] : ( $slug . '/' . $slug . '.php' );
 
-				if ( 'install' === $do ) {
-					$skin     = new WP_Ajax_Upgrader_Skin();
-					$upgrader = new Plugin_Upgrader( $skin );
-					$res      = $upgrader->install( $pkg );
+				if ( 'install' === $do || 'update' === $do ) {
+					if ( empty( $pkg ) ) {
+						wp_send_json_error( array( 'message' => 'Missing plugin package URL.' ) );
+					}
+					$was_active = is_plugin_active( $pfile );
+					$skin       = new WP_Ajax_Upgrader_Skin();
+					$upgrader   = new Plugin_Upgrader( $skin );
+					$res        = $upgrader->install( $pkg, array( 'overwrite_package' => true ) );
 					if ( is_wp_error( $res ) || ! $res ) {
-						$msg = is_wp_error( $res ) ? $res->get_error_message() : $skin->get_upgrade_messages();
+						$err = is_wp_error( $res ) ? $res->get_error_message() : $skin->get_error_messages();
+						$msg = ! empty( $err ) ? $err : $skin->get_upgrade_messages();
 						wp_send_json_error( array( 'message' => is_array( $msg ) ? implode( ' ', $msg ) : (string) $msg ) );
 					}
 					wp_clean_plugins_cache( true );
-					if ( current_user_can( 'activate_plugins' ) ) {
+					delete_site_transient( 'update_plugins' );
+					if ( ( 'install' === $do || $was_active ) && current_user_can( 'activate_plugins' ) && ! is_plugin_active( $pfile ) ) {
 						$act = activate_plugin( $pfile );
-						if ( is_wp_error( $act ) ) {
+						if ( is_wp_error( $act ) && 'install' === $do ) {
 							wp_send_json_error( array( 'message' => $act->get_error_message() ) );
 						}
 					}
-					wp_send_json_success( array( 'message' => 'Plugin installed & activated.' ) );
+					wp_send_json_success( array( 'message' => 'Plugin installed/updated.' ) );
 				} elseif ( 'activate' === $do ) {
 					if ( ! current_user_can( 'activate_plugins' ) ) {
 						wp_send_json_error( array( 'message' => 'Cannot activate plugins.' ) );
@@ -539,19 +542,6 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 						wp_send_json_error( array( 'message' => $act->get_error_message() ) );
 					}
 					wp_send_json_success( array( 'message' => 'Plugin activated.' ) );
-				} elseif ( 'update' === $do ) {
-					$was_active = is_plugin_active( $pfile );
-					$skin       = new WP_Ajax_Upgrader_Skin();
-					$upgrader   = new Plugin_Upgrader( $skin );
-					$res        = $upgrader->upgrade( $pfile );
-					if ( is_wp_error( $res ) || false === $res ) {
-						$msg = is_wp_error( $res ) ? $res->get_error_message() : 'Plugin update failed.';
-						wp_send_json_error( array( 'message' => (string) $msg ) );
-					}
-					if ( $was_active && ! is_plugin_active( $pfile ) ) {
-						activate_plugin( $pfile );
-					}
-					wp_send_json_success( array( 'message' => 'Plugin updated.' ) );
 				}
 			}
 
