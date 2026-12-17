@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll) Configuration
+# Suppresses Primer's auto-injected repository H1 (`<h1>gawao</h1>`) so README H1 headings never duplicate.
+title: false
+description: "Gawao — Fast, lightweight, zero-bloat WordPress Theme & Plugin Suite by gawao.com"

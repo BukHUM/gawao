@@ -10,6 +10,7 @@
 
 # --- Root Suite Files ---
 !/.gitignore
+!/_config.yml
 !/README.md
 !/LICENSE
 !/catalog.json
