@@ -157,11 +157,18 @@ class Gawao_Audit_Repository {
 	 * @param string $lang Optional Polylang slug filter.
 	 * @return array<string, int>
 	 */
-	public static function get_summary_counts( $lang = '' ) {
+	public static function get_summary_counts( $lang = '', $post_type = '' ) {
 		global $wpdb;
 		$table       = self::table_name();
 		$zombie_days = max( 7, absint( get_option( 'gawao_audit_zombie_days', 30 ) ) );
 		$cutoff      = gmdate( 'Y-m-d H:i:s', time() - ( $zombie_days * DAY_IN_SECONDS ) );
+
+		$type_where = "p.post_type IN ('post', 'page')";
+		if ( 'post' === $post_type ) {
+			$type_where = "p.post_type = 'post'";
+		} elseif ( 'page' === $post_type ) {
+			$type_where = "p.post_type = 'page'";
+		}
 
 		$lang_join  = '';
 		$lang_where = '';
@@ -185,7 +192,7 @@ class Gawao_Audit_Repository {
 		FROM {$wpdb->posts} p
 		LEFT JOIN {$table} a ON (p.ID = a.post_id)
 		{$lang_join}
-		WHERE p.post_type = 'post' AND p.post_status = 'publish' {$lang_where}";
+		WHERE {$type_where} AND p.post_status = 'publish' {$lang_where}";
 
 		array_unshift( $params, $cutoff );
 		$row = $wpdb->get_row( $wpdb->prepare( $base_sql, $params ), ARRAY_A );
@@ -210,6 +217,7 @@ class Gawao_Audit_Repository {
 		global $wpdb;
 		$table       = self::table_name();
 		$bucket      = isset( $args['bucket'] ) ? sanitize_key( $args['bucket'] ) : 'all';
+		$post_type   = isset( $args['post_type'] ) ? sanitize_key( $args['post_type'] ) : '';
 		$lang        = isset( $args['lang'] ) ? sanitize_key( $args['lang'] ) : '';
 		$search      = isset( $args['search'] ) ? sanitize_text_field( $args['search'] ) : '';
 		$orderby     = isset( $args['orderby'] ) ? sanitize_key( $args['orderby'] ) : 'date';
@@ -219,8 +227,15 @@ class Gawao_Audit_Repository {
 		$zombie_days = max( 7, absint( get_option( 'gawao_audit_zombie_days', 30 ) ) );
 		$cutoff      = gmdate( 'Y-m-d H:i:s', time() - ( $zombie_days * DAY_IN_SECONDS ) );
 
+		$type_clause = "p.post_type IN ('post', 'page')";
+		if ( 'post' === $post_type ) {
+			$type_clause = "p.post_type = 'post'";
+		} elseif ( 'page' === $post_type ) {
+			$type_clause = "p.post_type = 'page'";
+		}
+
 		$joins  = "LEFT JOIN {$table} a ON (p.ID = a.post_id)";
-		$where  = array( "p.post_type = 'post'", "p.post_status = 'publish'" );
+		$where  = array( $type_clause, "p.post_status = 'publish'" );
 		$params = array();
 
 		if ( '' !== $lang && taxonomy_exists( 'language' ) ) {
@@ -274,7 +289,7 @@ class Gawao_Audit_Repository {
 
 		$offset   = ( $page - 1 ) * $per_page;
 		$list_sql = "SELECT
-			p.ID, p.post_title, p.post_date, p.post_modified, p.post_status,
+			p.ID, p.post_type, p.post_title, p.post_date, p.post_modified, p.post_status,
 			COALESCE(a.index_verdict, 'UNCHECKED') AS index_verdict,
 			COALESCE(a.coverage_state, '') AS coverage_state,
 			a.last_crawl_time,
@@ -321,7 +336,7 @@ class Gawao_Audit_Repository {
 			"SELECT p.ID
 			FROM {$wpdb->posts} p
 			LEFT JOIN {$table} a ON (p.ID = a.post_id)
-			WHERE p.post_type = 'post'
+			WHERE p.post_type IN ('post', 'page')
 			  AND p.post_status = 'publish'
 			  AND (a.inspected_at IS NULL OR a.inspected_at < %s)
 			ORDER BY (a.inspected_at IS NULL) DESC, a.inspected_at ASC, p.post_date DESC
@@ -353,7 +368,7 @@ class Gawao_Audit_Repository {
 			"SELECT p.ID
 			FROM {$wpdb->posts} p
 			INNER JOIN {$table} a ON (p.ID = a.post_id)
-			WHERE p.post_type = 'post'
+			WHERE p.post_type IN ('post', 'page')
 			  AND p.post_status = 'publish'
 			  AND a.index_verdict IN ('NEUTRAL', 'FAIL')
 			  AND (a.index_submitted_at IS NULL OR a.index_submitted_at < %s)

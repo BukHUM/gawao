@@ -376,8 +376,8 @@ class Gawao_Audit_AI_Advisor {
 	public function analyze_post( $post_id ) {
 		$post_id = absint( $post_id );
 		$post    = get_post( $post_id );
-		if ( ! $post || 'post' !== $post->post_type ) {
-			return new WP_Error( 'invalid_post', 'Post not found.' );
+		if ( ! $post || ! in_array( $post->post_type, array( 'post', 'page' ), true ) ) {
+			return new WP_Error( 'invalid_post', 'Post or Page not found.' );
 		}
 
 		$api_key = trim( (string) get_option( 'gawao_audit_gemini_api_key', '' ) );
@@ -542,7 +542,7 @@ class Gawao_Audit_AI_Advisor {
 		$cat_ids = wp_get_post_categories( $post_id );
 
 		$args = array(
-			'post_type'      => 'post',
+			'post_type'      => array( 'post', 'page' ),
 			'post_status'    => 'publish',
 			'posts_per_page' => 5,
 			'post__not_in'   => array( $post_id ),

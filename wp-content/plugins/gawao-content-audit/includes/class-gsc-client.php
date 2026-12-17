@@ -529,9 +529,9 @@ class Gawao_Audit_GSC_Client {
 			}
 		}
 
-		// Sync against all published posts
+		// Sync against all published posts & pages
 		global $wpdb;
-		$post_ids = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'post' AND post_status = 'publish'" );
+		$post_ids = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post', 'page') AND post_status = 'publish'" );
 		$now      = current_time( 'mysql' );
 		$matched  = 0;
 

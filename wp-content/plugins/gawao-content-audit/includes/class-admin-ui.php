@@ -35,9 +35,11 @@ class Gawao_Audit_Admin_UI {
 		add_action( 'admin_menu', array( __CLASS__, 'register_menu' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 
-		// Posts list columns
+		// Posts & Pages list columns
 		add_filter( 'manage_post_posts_columns', array( __CLASS__, 'add_posts_columns' ) );
 		add_action( 'manage_post_posts_custom_column', array( __CLASS__, 'render_posts_column' ), 10, 2 );
+		add_filter( 'manage_page_posts_columns', array( __CLASS__, 'add_posts_columns' ) );
+		add_action( 'manage_page_posts_custom_column', array( __CLASS__, 'render_posts_column' ), 10, 2 );
 		add_filter( 'the_posts', array( __CLASS__, 'prime_posts_table_cache' ), 10, 2 );
 
 		// Authenticated admin-only AJAX endpoints
@@ -130,9 +132,12 @@ class Gawao_Audit_Admin_UI {
 	 */
 	public static function prime_posts_table_cache( $posts, $query ) {
 		global $pagenow;
-		if ( 'edit.php' === $pagenow && $query->is_main_query() && ! empty( $posts ) && 'post' === $query->get( 'post_type' ) ) {
-			$ids                     = wp_list_pluck( $posts, 'ID' );
-			self::$posts_table_cache = Gawao_Audit_Repository::get_rows_by_ids( $ids );
+		if ( 'edit.php' === $pagenow && $query->is_main_query() && ! empty( $posts ) ) {
+			$q_type = $query->get( 'post_type' );
+			if ( '' === $q_type || in_array( $q_type, array( 'post', 'page' ), true ) ) {
+				$ids                     = wp_list_pluck( $posts, 'ID' );
+				self::$posts_table_cache = Gawao_Audit_Repository::get_rows_by_ids( $ids );
+			}
 		}
 		return $posts;
 	}
@@ -405,23 +410,28 @@ class Gawao_Audit_Admin_UI {
 	 * @param Gawao_Audit_AI_Advisor $ai  AI advisor.
 	 */
 	private static function render_dashboard_tab( $gsc, $ai ) {
-		$bucket  = isset( $_GET['bucket'] ) ? sanitize_key( $_GET['bucket'] ) : 'all';
+		$bucket      = isset( $_GET['bucket'] ) ? sanitize_key( $_GET['bucket'] ) : 'all';
+		$type_filter = isset( $_GET['type_filter'] ) ? sanitize_key( $_GET['type_filter'] ) : '';
+		if ( ! in_array( $type_filter, array( 'post', 'page' ), true ) ) {
+			$type_filter = '';
+		}
 		$lang    = isset( $_GET['lang_filter'] ) ? sanitize_key( $_GET['lang_filter'] ) : '';
 		$search  = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
 		$orderby = isset( $_GET['orderby'] ) ? sanitize_key( $_GET['orderby'] ) : 'date';
 		$order   = ( isset( $_GET['order'] ) && strtoupper( $_GET['order'] ) === 'ASC' ) ? 'ASC' : 'DESC';
 		$paged   = max( 1, isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1 );
 
-		$counts  = Gawao_Audit_Repository::get_summary_counts( $lang );
+		$counts  = Gawao_Audit_Repository::get_summary_counts( $lang, $type_filter );
 		$results = Gawao_Audit_Repository::query_posts(
 			array(
-				'bucket'   => $bucket,
-				'lang'     => $lang,
-				'search'   => $search,
-				'orderby'  => $orderby,
-				'order'    => $order,
-				'paged'    => $paged,
-				'per_page' => 25,
+				'bucket'    => $bucket,
+				'post_type' => $type_filter,
+				'lang'      => $lang,
+				'search'    => $search,
+				'orderby'   => $orderby,
+				'order'     => $order,
+				'paged'     => $paged,
+				'per_page'  => 25,
 			)
 		);
 
@@ -459,28 +469,33 @@ class Gawao_Audit_Admin_UI {
 		<?php endif; ?>
 
 		<!-- KPI Summary Cards -->
+		<?php
+		$total_kpi_label = 'page' === $type_filter
+			? self::t( 'Published Pages' )
+			: ( 'post' === $type_filter ? self::t( 'Published Posts' ) : self::t( 'Published Content' ) );
+		?>
 		<div class="gawao-kpi-grid">
-			<a href="<?php echo esc_url( add_query_arg( array( 'bucket' => 'all', 'lang_filter' => $lang ), $base_url ) ); ?>" class="gawao-kpi-card <?php echo 'all' === $bucket ? 'is-selected' : ''; ?>">
-				<span class="gawao-kpi-label"><?php echo esc_html( self::t( 'Published Posts' ) ); ?></span>
+			<a href="<?php echo esc_url( add_query_arg( array( 'bucket' => 'all', 'lang_filter' => $lang, 'type_filter' => $type_filter ), $base_url ) ); ?>" class="gawao-kpi-card <?php echo 'all' === $bucket ? 'is-selected' : ''; ?>">
+				<span class="gawao-kpi-label"><?php echo esc_html( $total_kpi_label ); ?></span>
 				<strong class="gawao-kpi-val"><?php echo esc_html( number_format_i18n( $counts['total'] ) ); ?></strong>
 				<span class="gawao-kpi-meta"><?php echo esc_html( number_format_i18n( $counts['unchecked'] ) . ' ' . self::t( 'unchecked' ) ); ?></span>
 			</a>
-			<a href="<?php echo esc_url( add_query_arg( array( 'bucket' => 'indexed', 'lang_filter' => $lang ), $base_url ) ); ?>" class="gawao-kpi-card kpi-green <?php echo 'indexed' === $bucket ? 'is-selected' : ''; ?>">
+			<a href="<?php echo esc_url( add_query_arg( array( 'bucket' => 'indexed', 'lang_filter' => $lang, 'type_filter' => $type_filter ), $base_url ) ); ?>" class="gawao-kpi-card kpi-green <?php echo 'indexed' === $bucket ? 'is-selected' : ''; ?>">
 				<span class="gawao-kpi-label"><?php echo esc_html( self::t( 'Indexed in Google' ) ); ?></span>
 				<strong class="gawao-kpi-val"><?php echo esc_html( number_format_i18n( $counts['indexed'] ) ); ?></strong>
 				<span class="gawao-kpi-meta"><?php echo esc_html( self::t( 'Verdict: PASS' ) ); ?></span>
 			</a>
-			<a href="<?php echo esc_url( add_query_arg( array( 'bucket' => 'zombie', 'lang_filter' => $lang ), $base_url ) ); ?>" class="gawao-kpi-card kpi-red <?php echo 'zombie' === $bucket ? 'is-selected' : ''; ?>">
+			<a href="<?php echo esc_url( add_query_arg( array( 'bucket' => 'zombie', 'lang_filter' => $lang, 'type_filter' => $type_filter ), $base_url ) ); ?>" class="gawao-kpi-card kpi-red <?php echo 'zombie' === $bucket ? 'is-selected' : ''; ?>">
 				<span class="gawao-kpi-label"><?php echo esc_html( self::t( 'Zombie (Not Indexed & 0 Traffic)' ) ); ?></span>
 				<strong class="gawao-kpi-val"><?php echo esc_html( number_format_i18n( $counts['zombie'] ) ); ?></strong>
 				<span class="gawao-kpi-meta"><?php echo esc_html( self::t( 'Candidates to refresh / noindex / prune' ) ); ?></span>
 			</a>
-			<a href="<?php echo esc_url( add_query_arg( array( 'bucket' => 'not_indexed', 'lang_filter' => $lang ), $base_url ) ); ?>" class="gawao-kpi-card kpi-amber <?php echo 'not_indexed' === $bucket ? 'is-selected' : ''; ?>">
+			<a href="<?php echo esc_url( add_query_arg( array( 'bucket' => 'not_indexed', 'lang_filter' => $lang, 'type_filter' => $type_filter ), $base_url ) ); ?>" class="gawao-kpi-card kpi-amber <?php echo 'not_indexed' === $bucket ? 'is-selected' : ''; ?>">
 				<span class="gawao-kpi-label"><?php echo esc_html( self::t( 'All Not Indexed' ) ); ?></span>
 				<strong class="gawao-kpi-val"><?php echo esc_html( number_format_i18n( $counts['not_indexed'] ) ); ?></strong>
 				<span class="gawao-kpi-meta"><?php echo esc_html( self::t( 'Waiting / Crawled / Excluded' ) ); ?></span>
 			</a>
-			<a href="<?php echo esc_url( add_query_arg( array( 'bucket' => 'low_ctr', 'lang_filter' => $lang ), $base_url ) ); ?>" class="gawao-kpi-card kpi-purple <?php echo 'low_ctr' === $bucket ? 'is-selected' : ''; ?>">
+			<a href="<?php echo esc_url( add_query_arg( array( 'bucket' => 'low_ctr', 'lang_filter' => $lang, 'type_filter' => $type_filter ), $base_url ) ); ?>" class="gawao-kpi-card kpi-purple <?php echo 'low_ctr' === $bucket ? 'is-selected' : ''; ?>">
 				<span class="gawao-kpi-label"><?php echo esc_html( self::t( 'Low CTR Opportunities' ) ); ?></span>
 				<strong class="gawao-kpi-val"><?php echo esc_html( number_format_i18n( $counts['low_ctr'] ) ); ?></strong>
 				<span class="gawao-kpi-meta"><?php echo esc_html( self::t( 'Indexed, 50+ Imp, CTR < 1.5%' ) ); ?></span>
@@ -508,6 +523,11 @@ class Gawao_Audit_Admin_UI {
 				<input type="hidden" name="page" value="gawao-content-audit" />
 				<input type="hidden" name="tab" value="dashboard" />
 				<input type="hidden" name="bucket" value="<?php echo esc_attr( $bucket ); ?>" />
+				<select name="type_filter" onchange="this.form.submit()">
+					<option value="" <?php selected( $type_filter, '' ); ?>><?php echo esc_html( self::t( 'All Content' ) ); ?></option>
+					<option value="post" <?php selected( $type_filter, 'post' ); ?>><?php echo esc_html( self::t( 'Posts Only' ) ); ?></option>
+					<option value="page" <?php selected( $type_filter, 'page' ); ?>><?php echo esc_html( self::t( 'Pages Only' ) ); ?></option>
+				</select>
 				<?php if ( function_exists( 'pll_languages_list' ) ) :
 					$langs = pll_languages_list( array( 'fields' => 'slug' ) );
 					?>
@@ -644,6 +664,9 @@ class Gawao_Audit_Admin_UI {
 												<?php echo Gawao_Audit_I18n::render_flag_svg( $lang_slug ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 												<span><?php echo esc_html( $post_lang ); ?></span>
 											</span>
+										<?php endif; ?>
+										<?php if ( isset( $item->post_type ) && 'page' === $item->post_type ) : ?>
+											<span class="gawao-type-pill"><?php echo esc_html( self::t( 'Page' ) ); ?></span>
 										<?php endif; ?>
 										<a href="<?php echo esc_url( $edit_url ); ?>" class="gawao-post-title" target="_blank"><?php echo esc_html( $item->post_title ); ?></a>
 									</div>
@@ -1243,8 +1266,8 @@ class Gawao_Audit_Admin_UI {
 		$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
 		$act     = isset( $_POST['post_action'] ) ? sanitize_key( $_POST['post_action'] ) : '';
 
-		if ( ! $post_id || 'post' !== get_post_type( $post_id ) ) {
-			wp_send_json_error( array( 'message' => 'Invalid post.' ) );
+		if ( ! $post_id || ! in_array( get_post_type( $post_id ), array( 'post', 'page' ), true ) ) {
+			wp_send_json_error( array( 'message' => 'Invalid post or page.' ) );
 		}
 
 		if ( 'noindex' === $act ) {
@@ -1308,7 +1331,7 @@ class Gawao_Audit_Admin_UI {
 			$errors        = array();
 
 			foreach ( $post_ids as $pid ) {
-				if ( 'post' !== get_post_type( $pid ) || 'publish' !== get_post_status( $pid ) ) {
+				if ( ! in_array( get_post_type( $pid ), array( 'post', 'page' ), true ) || 'publish' !== get_post_status( $pid ) ) {
 					$skipped++;
 					continue;
 				}
@@ -1382,7 +1405,7 @@ class Gawao_Audit_Admin_UI {
 		$failed    = 0;
 
 		foreach ( $post_ids as $pid ) {
-			if ( 'post' !== get_post_type( $pid ) ) {
+			if ( ! in_array( get_post_type( $pid ), array( 'post', 'page' ), true ) ) {
 				$failed++;
 				continue;
 			}
