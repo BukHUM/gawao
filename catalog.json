@@ -52,7 +52,7 @@
       "type": "plugin",
       "name": "Gawao Site Auditor",
       "tagline": "Comprehensive Inside-Out & Outside-In WordPress Site Auditor: Performance, Cloudflare Cache/TTFB, PageSpeed Insights, DB Autoload, Security Hardening, and Telegram/Email Alerts.",
-      "version": "1.1.3",
+      "version": "1.1.4",
       "released_at": "2026-12-17",
       "requires_wp": "6.0",
       "tested_up_to": "7.2",
@@ -60,10 +60,10 @@
       "author": "Gawao",
       "author_url": "https://gawao.com",
       "homepage": "https://github.com/BukHUM/gawao",
-      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.1.3/gawao-site-auditor-v1.1.3.zip",
+      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.1.4/gawao-site-auditor-v1.1.4.zip",
       "sections": {
         "description": "<p>Comprehensive WordPress Site Auditor (Inside-Out &amp; Outside-In): Performance, Cloudflare Cache &amp; TTFB, PageSpeed Insights, DB Autoload &amp; Cleanup, Security Hardening, Core Checksums, Theme/Plugin Source Code Static Analysis, PHP Error Log Watcher, Technical SEO, and Scheduled Telegram/Email Alerts.</p><h4>Preview</h4><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-site-auditor-overview-modal.webp?v=3\" alt=\"Gawao Site Auditor UI Preview\" /></p><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-suite-dashboard-modal.webp?v=3\" alt=\"Gawao Suite Unified Dashboard\" /></p>",
-        "changelog": "<h4>1.1.3 (2026-12-17)</h4><ul><li>Unified bottom-right Gawao credit footer styling and bundled Gawao Suite Core v1.0.5.</li></ul><h4>1.1.2 (2026-12-17)</h4><ul><li>Suite Core v1.0.3: Sequential update queue &amp; zero-reload in-place card updates (just like WordPress Plugins page) + 1-click Update All button.</li></ul><h4>1.1.1 (2026-12-17)</h4><ul><li>Renamed unified sidebar menu to <strong>Gawao Suite</strong> (Suite Core v1.0.1).</li></ul><h4>1.1.0 (2026-12-17)</h4><ul><li>Integrated into the unified Gawao Suite Dashboard &amp; 1-click installer menu.</li></ul><h4>1.0.1 (2026-12-16)</h4><ul><li>Fix vertical alignment of the search Dashicon inside the Run Full Audit Now button.</li></ul><h4>1.0.0 (2026-12-16)</h4><ul><li>Initial public release on GitHub.</li></ul>"
+        "changelog": "<h4>1.1.4 (2026-12-17)</h4><ul><li>Added 1-click <strong>Clear Error Log</strong> quick-fix button inside <em>Security &amp; Source Code &rarr; PHP Error Log Watcher</em>.</li></ul><h4>1.1.3 (2026-12-17)</h4><ul><li>Unified bottom-right Gawao credit footer styling and bundled Gawao Suite Core v1.0.5.</li></ul><h4>1.1.2 (2026-12-17)</h4><ul><li>Suite Core v1.0.3: Sequential update queue &amp; zero-reload in-place card updates (just like WordPress Plugins page) + 1-click Update All button.</li></ul><h4>1.1.1 (2026-12-17)</h4><ul><li>Renamed unified sidebar menu to <strong>Gawao Suite</strong> (Suite Core v1.0.1).</li></ul><h4>1.1.0 (2026-12-17)</h4><ul><li>Integrated into the unified Gawao Suite Dashboard &amp; 1-click installer menu.</li></ul><h4>1.0.1 (2026-12-16)</h4><ul><li>Fix vertical alignment of the search Dashicon inside the Run Full Audit Now button.</li></ul><h4>1.0.0 (2026-12-16)</h4><ul><li>Initial public release on GitHub.</li></ul>"
       },
       "dashicon": "dashicons-shield-alt"
     },
@@ -97,7 +97,7 @@
       "is_new": true,
       "name": "Gawao Link Page",
       "tagline": "3-in-1 Visual Resource Directory, Link-in-Bio Hub (Linktree alternative), and Privacy-First Outbound Click Tracker with 1-click URL auto-fetch & local WebP screenshots.",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "released_at": "2026-12-17",
       "requires_wp": "6.0",
       "tested_up_to": "7.2",
@@ -105,10 +105,10 @@
       "author": "Gawao",
       "author_url": "https://gawao.com",
       "homepage": "https://github.com/BukHUM/gawao",
-      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-link-page-v1.0.2/gawao-link-page-v1.0.2.zip",
+      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-link-page-v1.0.3/gawao-link-page-v1.0.3.zip",
       "sections": {
         "description": "<p>Build stunning visual link galleries, curated tool directories, and mobile-first Link-in-Bio pages directly on your own WordPress domain.</p><ul><li><strong>1-Click Async URL Fetcher &amp; WebP Screenshots:</strong> Automatically extracts site title, description, OG image, favicon, and live website screenshot cached locally as WebP.</li><li><strong>4 Display Modes + Instant Filter:</strong> Browser-Frame Screenshot Grid, Compact Resource List, Affiliate Cards, and <code>[gawao_bio]</code> Link-in-Bio Hub with instant search &amp; category pills.</li><li><strong>Click Analytics, Pretty Redirects &amp; Broken Link Watcher:</strong> Cookie-free 7d/30d/Total click tracking, <code>/go/slug</code> redirects, SEO <code>nofollow</code>/<code>sponsored</code> toggles, and weekly broken link health checks.</li><li><strong>1-Click Migration:</strong> Import existing links from WP Links Page.</li></ul><h4>Preview</h4><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-link-page-modal.webp?v=3\" alt=\"Gawao Link Page UI Preview\" /></p><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-suite-dashboard-modal.webp?v=3\" alt=\"Gawao Suite Unified Dashboard\" /></p>",
-        "changelog": "<h4>1.0.2 (2026-12-17)</h4><ul><li>Added bottom-right Gawao credit footer across Link Page dashboard, All Links, and Link Categories screens, and bundled Gawao Suite Core v1.0.5.</li></ul><h4>1.0.1 (2026-12-17)</h4><ul><li>Consolidated Custom Post Type screens cleanly inside the unified <strong>Gawao Suite</strong> menu (removed duplicate top-level sidebar menu).</li></ul><h4>1.0.0 (2026-12-17)</h4><ul><li>Initial public release as part of Gawao Suite.</li></ul>"
+        "changelog": "<h4>1.0.3 (2026-12-17)</h4><ul><li>Fixed PHP 8.x <code>preg_match(): Unknown modifier</code> warning in <code>/go/&lt;slug&gt;</code> path fallback (<code>class-link-tracker.php</code>) and added fast <code>/go/</code> prefix guard.</li></ul><h4>1.0.2 (2026-12-17)</h4><ul><li>Added bottom-right Gawao credit footer across Link Page dashboard, All Links, and Link Categories screens, and bundled Gawao Suite Core v1.0.5.</li></ul><h4>1.0.1 (2026-12-17)</h4><ul><li>Consolidated Custom Post Type screens cleanly inside the unified <strong>Gawao Suite</strong> menu (removed duplicate top-level sidebar menu).</li></ul><h4>1.0.0 (2026-12-17)</h4><ul><li>Initial public release as part of Gawao Suite.</li></ul>"
       }
     },
     "gawao-timeline": {

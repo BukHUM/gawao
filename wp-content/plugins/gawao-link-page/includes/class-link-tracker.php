@@ -96,7 +96,7 @@ class Gawao_Link_Tracker {
 			if ( '' !== $home_path && '/' !== $home_path && 0 === strpos( $req_path, $home_path ) ) {
 				$req_path = '/' . ltrim( substr( $req_path, strlen( $home_path ) ), '/' );
 			}
-			if ( preg_match( '#^/go/([^/?#]+)/?$#i', $req_path, $m ) ) {
+			if ( 0 === strncasecmp( $req_path, '/go/', 4 ) && preg_match( '~^/go/([^/?#]+)/?$~i', $req_path, $m ) ) {
 				$token = sanitize_text_field( rawurldecode( $m[1] ) );
 			}
 		}

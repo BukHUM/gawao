@@ -588,9 +588,14 @@ class Gawao_Auditor_Admin_UI {
 		<div class="gawao-sa-card">
 			<div class="gawao-sa-card-head">
 				<h2><?php echo esc_html( self::t( 'PHP Error Log Watcher', 'ตรวจสอบ PHP Error Log ล่าสุด' ) ); ?></h2>
-				<?php if ( ! empty( $log['found'] ) ) : ?>
-					<span class="gawao-sa-pill pill-muted"><?php echo esc_html( $log['path'] . ' (' . $log['size_kb'] . ' KB)' ); ?></span>
-				<?php endif; ?>
+				<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+					<?php if ( ! empty( $log['found'] ) ) : ?>
+						<span class="gawao-sa-pill pill-muted"><?php echo esc_html( $log['path'] . ' (' . $log['size_kb'] . ' KB)' ); ?></span>
+						<button type="button" class="button gawao-sa-quick-fix" data-fix="clear_error_log" data-confirm="<?php echo esc_attr( self::t( 'Clear all entries in this PHP error log file?', 'ต้องการล้างข้อมูลเก่าทั้งหมดในไฟล์ PHP Error Log นี้ใช่หรือไม่?' ) ); ?>">
+							<?php echo esc_html( self::t( 'Clear Error Log', 'ล้าง Error Log' ) ); ?>
+						</button>
+					<?php endif; ?>
+				</div>
 			</div>
 			<?php if ( empty( $log['entries'] ) ) : ?>
 				<p style="color:#64748b;margin:0;"><?php echo esc_html( self::t( 'No recent PHP Fatal/Warning entries detected in debug.log / PHP error_log.', 'ไม่พบ PHP Fatal/Warning ล่าสุดใน Error Log' ) ); ?></p>

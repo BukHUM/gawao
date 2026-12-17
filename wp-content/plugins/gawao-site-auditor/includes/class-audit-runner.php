@@ -425,6 +425,38 @@ class Gawao_Auditor_Runner {
 					'ok'      => ( false !== $updated ),
 					'message' => sprintf( Gawao_Auditor_I18n::t( 'Set autoload = "no" for "%s".', 'ปิด autoload ของ "%s" เรียบร้อยแล้ว' ), $opt_name ),
 				);
+
+			case 'clear_error_log':
+				$candidates = array();
+				if ( defined( 'WP_DEBUG_LOG' ) && is_string( WP_DEBUG_LOG ) && file_exists( WP_DEBUG_LOG ) ) {
+					$candidates[] = WP_DEBUG_LOG;
+				}
+				if ( file_exists( WP_CONTENT_DIR . '/debug.log' ) ) {
+					$candidates[] = WP_CONTENT_DIR . '/debug.log';
+				}
+				$php_log = (string) ini_get( 'error_log' );
+				if ( '' !== $php_log && file_exists( $php_log ) ) {
+					$candidates[] = $php_log;
+				}
+				$cleared = 0;
+				foreach ( array_unique( $candidates ) as $log_path ) {
+					if ( is_file( $log_path ) && is_writable( $log_path ) && filesize( $log_path ) > 0 ) {
+						// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+						if ( false !== @file_put_contents( $log_path, '' ) ) {
+							$cleared++;
+						}
+					}
+				}
+				if ( $cleared > 0 ) {
+					return array(
+						'ok'      => true,
+						'message' => Gawao_Auditor_I18n::t( 'Cleared PHP error log! Click "Run Full Audit Now" to refresh your score.', 'ล้างไฟล์ PHP Error Log เรียบร้อยแล้ว! กด "Run Full Audit Now" เพื่อคำนวณคะแนนใหม่' ),
+					);
+				}
+				return array(
+					'ok'      => false,
+					'message' => Gawao_Auditor_I18n::t( 'Error log is already empty or managed read-only by the hosting panel.', 'ไฟล์ Error Log ว่างอยู่แล้ว หรือโฮสต์จำกัดสิทธิ์แก้ไขไฟล์ log โดยตรง' ),
+				);
 		}
 
 		return array(
