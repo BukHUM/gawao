@@ -3,14 +3,17 @@
 [![License: GPL v2+](https://img.shields.io/badge/License-GPLv2%2B-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
 [![WordPress 6.0+](https://img.shields.io/badge/WordPress-6.0%2B-21759b.svg)](https://wordpress.org/)
 [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/)
+[![Live Demo: gawao.com](https://img.shields.io/badge/Live_Demo-gawao.com-0f766e.svg)](https://gawao.com/vi/)
 
-**Ngôn ngữ:** [English](../README.md) | [ไทย](README.th.md) | **Tiếng Việt** | [Deutsch](README.de.md) | [Français](README.fr.md) | [繁體中文](README.zh.md)
+**Ngôn ngữ:** [English](../README.md) · [ไทย](README.th.md) · **Tiếng Việt** · [Deutsch](README.de.md) · [Français](README.fr.md) · [繁體中文](README.zh.md)
 
-Kho mã nguồn mở chính thức của **Gawao WordPress Suite** từ [gawao.com](https://gawao.com) — tập hợp theme và plugin WordPress nhẹ, nhanh, không phụ thuộc CDN ngoài, đi kèm bảng điều khiển trung tâm **Gawao → Suite Dashboard** giúp cài đặt và cập nhật toàn bộ bộ công cụ chỉ với 1 cú nhấp.
+Kho mã nguồn mở chính thức của **Gawao WordPress Suite** từ **[gawao.com](https://gawao.com/vi/)** — tập hợp theme và plugin WordPress nhẹ, nhanh, không phụ thuộc CDN bên ngoài, đi kèm bảng điều khiển trung tâm **Gawao → Suite Dashboard** giúp cài đặt và cập nhật trực tiếp trong `wp-admin`.
+
+> 🚀 **Website Demo Thực Tế:** **[https://gawao.com/vi/](https://gawao.com/vi/)** đang vận hành trực tiếp trên **Gawao Theme (`v1.2.11`)** với 6 ngôn ngữ, đạt tốc độ phản hồi Cloudflare Edge cực nhanh cùng giao diện Sáng / Tối mượt mà.
 
 ---
 
-## Danh sách sản phẩm
+## Danh sách sản phẩm trong bộ Suite
 
 | Sản phẩm | Loại | Phiên bản | Tính năng nổi bật | Tải xuống |
 |---|---|---|---|---|
@@ -23,6 +26,38 @@ Kho mã nguồn mở chính thức của **Gawao WordPress Suite** từ [gawao.c
 
 ---
 
-## Giấy phép
+## Ảnh chụp giao diện thực tế (Product Screenshots)
 
-Phát hành theo giấy phép **GNU General Public License v2.0 or later (GPLv2+)** — miễn phí cho website cá nhân và thương mại · Phát triển bởi **[Gawao.com](https://gawao.com)**.
+### 1. Gawao Suite Dashboard — Trung tâm quản lý & cài đặt plugin 1 chạm
+
+![1. Gawao Suite Dashboard — Trung tâm quản lý & cài đặt plugin 1 chạm](screenshots/gawao-suite-dashboard-vi.webp)
+
+### 2. Gawao WordPress Theme — Giao diện Tạp chí 6 khu vực (Sáng & Tối)
+
+![2. Gawao WordPress Theme — Giao diện Tạp chí 6 khu vực (Sáng & Tối)](screenshots/gawao-theme-light-dark.webp)
+
+### 3. Gawao SEO Content Audit — Theo dõi Index GSC, lọc bài Zombie & gợi ý Gemini AI
+
+![3. Gawao SEO Content Audit — Theo dõi Index GSC, lọc bài Zombie & gợi ý Gemini AI](screenshots/gawao-content-audit-vi.webp)
+
+### 4. Gawao Site Auditor — Kiểm tra Cloudflare TTFB, Bảo mật 6/6 & dọn dẹp DB Autoload
+
+![4. Gawao Site Auditor — Kiểm tra Cloudflare TTFB, Bảo mật 6/6 & dọn dẹp DB Autoload](screenshots/gawao-site-auditor-overview-vi.webp)
+
+### 5. Gawao User Avatar — Cắt ảnh đại diện WebP nội bộ, chặn Gravatar & chữ cái SVG
+
+![5. Gawao User Avatar — Cắt ảnh đại diện WebP nội bộ, chặn Gravatar & chữ cái SVG](screenshots/gawao-user-avatar-vi.webp)
+
+### 6. Gawao Link Page — Thư mục liên kết WebP, trang `[gawao_bio]` & thống kê click `/go/`
+
+![6. Gawao Link Page — Thư mục liên kết WebP, trang `[gawao_bio]` & thống kê click `/go/`](screenshots/gawao-link-page-vi.webp)
+
+### 7. Gawao Timeline — Dòng thời gian & Lộ trình sản phẩm siêu nhẹ không cần jQuery
+
+![7. Gawao Timeline — Dòng thời gian & Lộ trình sản phẩm siêu nhẹ không cần jQuery](screenshots/gawao-timeline-vi.webp)
+
+---
+
+## License
+
+GNU General Public License v2.0 or later (**GPLv2+**) · **[Gawao.com](https://gawao.com/vi/)** · **[Free WordPress Tools](https://gawao.com/vi/mien-phi/)**

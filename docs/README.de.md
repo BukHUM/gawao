@@ -3,10 +3,13 @@
 [![License: GPL v2+](https://img.shields.io/badge/License-GPLv2%2B-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
 [![WordPress 6.0+](https://img.shields.io/badge/WordPress-6.0%2B-21759b.svg)](https://wordpress.org/)
 [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/)
+[![Live Demo: gawao.com](https://img.shields.io/badge/Live_Demo-gawao.com-0f766e.svg)](https://gawao.com/de/)
 
-**Sprachen:** [English](../README.md) | [ไทย](README.th.md) | [Tiếng Việt](README.vi.md) | **Deutsch** | [Français](README.fr.md) | [繁體中文](README.zh.md)
+**Sprachen:** [English](../README.md) · [ไทย](README.th.md) · [Tiếng Việt](README.vi.md) · **Deutsch** · [Français](README.fr.md) · [繁體中文](README.zh.md)
 
-Offizielles Open-Source-Repository der **Gawao WordPress Suite** von [gawao.com](https://gawao.com) — schnelle, schlanke WordPress-Themes und -Plugins mit zentralem **Gawao → Suite Dashboard** zur 1-Klick-Installation und automatischen Aktualisierung direkt im WordPress-Backend.
+Offizielles Open-Source-Repository der **Gawao WordPress Suite** von **[gawao.com](https://gawao.com/de/)** — schnelle, schlanke WordPress-Themes und -Plugins ohne CDN-Ballast mit zentralem **Gawao → Suite Dashboard** für 1-Klick-Installationen und native Updates.
+
+> 🚀 **Live-Demo im Produktivbetrieb:** **[https://gawao.com/de/](https://gawao.com/de/)** läuft produktiv mit dem **Gawao Theme (`v1.2.11`)** in 6 Sprachen inklusive Cloudflare-Edge-Caching und Dark Mode.
 
 ---
 
@@ -23,6 +26,38 @@ Offizielles Open-Source-Repository der **Gawao WordPress Suite** von [gawao.com]
 
 ---
 
-## Lizenz
+## Produkt-Screenshots
 
-Veröffentlicht unter der **GNU General Public License v2.0 oder neuer (GPLv2+)** — kostenlos für private und kommerzielle Websites · Entwickelt von **[Gawao.com](https://gawao.com)**.
+### 1. Gawao Suite Dashboard — Zentrale Verwaltung & 1-Klick-Installation
+
+![1. Gawao Suite Dashboard — Zentrale Verwaltung & 1-Klick-Installation](screenshots/gawao-suite-dashboard-de.webp)
+
+### 2. Gawao WordPress Theme — 6-Zonen-Magazin-Layout (Light & Dark Mode)
+
+![2. Gawao WordPress Theme — 6-Zonen-Magazin-Layout (Light & Dark Mode)](screenshots/gawao-theme-light-dark.webp)
+
+### 3. Gawao SEO Content Audit — Google-Indexstatus, 28-Tage-Traffic & Gemini-KI
+
+![3. Gawao SEO Content Audit — Google-Indexstatus, 28-Tage-Traffic & Gemini-KI](screenshots/gawao-content-audit-de.webp)
+
+### 4. Gawao Site Auditor — Cloudflare-TTFB, Security Hardening & DB-Autoload
+
+![4. Gawao Site Auditor — Cloudflare-TTFB, Security Hardening & DB-Autoload](screenshots/gawao-site-auditor-overview-de.webp)
+
+### 5. Gawao User Avatar — Lokaler WebP-Quadrat-Cropper, DSGVO-Modus & SVG-Initialen
+
+![5. Gawao User Avatar — Lokaler WebP-Quadrat-Cropper, DSGVO-Modus & SVG-Initialen](screenshots/gawao-user-avatar-de.webp)
+
+### 6. Gawao Link Page — Visuelles Ressourcen-Verzeichnis, `[gawao_bio]` & Klick-Tracking
+
+![6. Gawao Link Page — Visuelles Ressourcen-Verzeichnis, `[gawao_bio]` & Klick-Tracking](screenshots/gawao-link-page-de.webp)
+
+### 7. Gawao Timeline — Ultraschnelle Produkt-Roadmaps & Beitrags-Timelines
+
+![7. Gawao Timeline — Ultraschnelle Produkt-Roadmaps & Beitrags-Timelines](screenshots/gawao-timeline-de.webp)
+
+---
+
+## License
+
+GNU General Public License v2.0 or later (**GPLv2+**) · **[Gawao.com](https://gawao.com/de/)** · **[Free WordPress Tools](https://gawao.com/de/kostenlos/)**

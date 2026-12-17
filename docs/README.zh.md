@@ -3,14 +3,17 @@
 [![License: GPL v2+](https://img.shields.io/badge/License-GPLv2%2B-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
 [![WordPress 6.0+](https://img.shields.io/badge/WordPress-6.0%2B-21759b.svg)](https://wordpress.org/)
 [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg)](https://www.php.net/)
+[![Live Demo: gawao.com](https://img.shields.io/badge/Live_Demo-gawao.com-0f766e.svg)](https://gawao.com/en/)
 
-**語言：** [English](../README.md) | [ไทย](README.th.md) | [Tiếng Việt](README.vi.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | **繁體中文**
+**語言：** [English](../README.md) · [ไทย](README.th.md) · [Tiếng Việt](README.vi.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **繁體中文**
 
-由 [gawao.com](https://gawao.com) 打造的 **Gawao WordPress Suite** 官方開源專案 — 輕量、高速、零外部 CDN 依賴，並內建統一的 **Gawao → Suite Dashboard** 管理中心，只需安裝任一外掛，即可於 WordPress 後台一鍵探索、安裝與自動更新整套工具。
+由 **[gawao.com](https://gawao.com/en/)** 打造的 **Gawao WordPress Suite** 官方開源專案 — 輕量、高速、零外部 CDN 依賴，並內建統一的 **Gawao → Suite Dashboard** 管理中心，只需安裝任一外掛，即可於 WordPress 後台一鍵安裝與自動更新整套工具。
+
+> 🚀 **線上實機展示（Live Demo）：** **[https://gawao.com/en/](https://gawao.com/en/)** 實際採用本專案的 **Gawao 佈景主題（`v1.2.11`）** 運作 6 語系內容，歡迎直接測試實際載入速度與深淺色模式切換。
 
 ---
 
-## 套件清單
+## 套件產品清單
 
 | 產品名稱 | 類型 | 版本 | 核心特色 | 下載 |
 |---|---|---|---|---|
@@ -23,6 +26,38 @@
 
 ---
 
-## 授權條款
+## 產品實機畫面預覽（Screenshots）
 
-本專案採用 **GNU General Public License v2.0 或更新版本（GPLv2+）** 授權，個人與商業網站皆可免費使用 · 由 **[Gawao.com](https://gawao.com)** 開發維護。
+### 1. Gawao Suite Dashboard — 統一管理中心與一鍵安裝系統
+
+![1. Gawao Suite Dashboard — 統一管理中心與一鍵安裝系統](screenshots/gawao-suite-dashboard-zh.webp)
+
+### 2. Gawao WordPress 佈景主題 — 6 區雜誌首頁（淺色與深色模式）
+
+![2. Gawao WordPress 佈景主題 — 6 區雜誌首頁（淺色與深色模式）](screenshots/gawao-theme-light-dark.webp)
+
+### 3. Gawao SEO Content Audit — Google 索引追蹤、殭屍文章篩選與 Gemini AI 建議
+
+![3. Gawao SEO Content Audit — Google 索引追蹤、殭屍文章篩選與 Gemini AI 建議](screenshots/gawao-content-audit-zh.webp)
+
+### 4. Gawao Site Auditor — Cloudflare TTFB 實測、資安標頭檢測與資料庫清理
+
+![4. Gawao Site Auditor — Cloudflare TTFB 實測、資安標頭檢測與資料庫清理](screenshots/gawao-site-auditor-overview-zh.webp)
+
+### 5. Gawao User Avatar — 本地 WebP 正方形頭像裁切、停用 Gravatar 與 SVG 文字頭像
+
+![5. Gawao User Avatar — 本地 WebP 正方形頭像裁切、停用 Gravatar 與 SVG 文字頭像](screenshots/gawao-user-avatar-zh.webp)
+
+### 6. Gawao Link Page — 視覺化資源目錄、`[gawao_bio]` 個人連結頁與 `/go/` 點擊統計
+
+![6. Gawao Link Page — 視覺化資源目錄、`[gawao_bio]` 個人連結頁與 `/go/` 點擊統計](screenshots/gawao-link-page-zh.webp)
+
+### 7. Gawao Timeline — 零臃腫互動式時間軸與產品開發路線圖
+
+![7. Gawao Timeline — 零臃腫互動式時間軸與產品開發路線圖](screenshots/gawao-timeline-zh.webp)
+
+---
+
+## License
+
+GNU General Public License v2.0 or later (**GPLv2+**) · **[Gawao.com](https://gawao.com/en/)** · **[Free WordPress Tools](https://gawao.com/en/free-tools/)**
