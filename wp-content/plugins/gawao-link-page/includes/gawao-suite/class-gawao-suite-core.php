@@ -4,7 +4,7 @@
  * 1-Click GitHub Product Installer/Activator/Updater & Shared UI Shell.
  *
  * @package Gawao_Suite
- * @version 1.0.2
+ * @version 1.0.3
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,7 +15,7 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 
 	class Gawao_Suite_Core {
 
-		const VERSION       = '1.0.2';
+		const VERSION       = '1.0.3';
 		const MENU_SLUG     = 'gawao-suite';
 		const CATALOG_URL   = 'https://raw.githubusercontent.com/BukHUM/gawao/main/catalog.json';
 		const TRANSIENT_KEY = 'gawao_suite_github_catalog';
@@ -211,10 +211,18 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'gawao_suite_nonce' ),
 				'i18n'    => array(
-					'working'   => self::t( 'Processing...', 'กำลังดำเนินการ...' ),
-					'done'      => self::t( 'Completed! Reloading...', 'สำเร็จ! กำลังรีโหลดหน้า...' ),
-					'error'     => self::t( 'Action failed:', 'เกิดข้อผิดพลาด:' ),
-					'refreshed' => self::t( 'Catalog refreshed!', 'อัปเดตรายการล่าสุดแล้ว!' ),
+					'queued'     => self::t( 'Queued...', 'รอคิว...' ),
+					'installing' => self::t( 'Installing...', 'กำลังติดตั้ง...' ),
+					'updating'   => self::t( 'Updating...', 'กำลังอัปเดต...' ),
+					'activating' => self::t( 'Activating...', 'กำลังเปิดใช้งาน...' ),
+					'activeBadge'=> self::t( 'Active', 'ใช้งานอยู่' ),
+					'instBadge'  => self::t( 'Installed', 'ติดตั้งแล้ว' ),
+					'openBtn'    => self::t( 'Open Settings', 'เปิดหน้าจัดการ' ),
+					'actBtn'     => self::t( 'Activate', 'เปิดใช้งาน' ),
+					'doneItem'   => self::t( 'Updated successfully:', 'ดำเนินการสำเร็จ:' ),
+					'allDone'    => self::t( 'All queued tasks completed!', 'อัปเดต/ติดตั้งครบทุกรายการในคิวแล้ว!' ),
+					'error'      => self::t( 'Action failed:', 'เกิดข้อผิดพลาด:' ),
+					'refreshed'  => self::t( 'Catalog refreshed!', 'อัปเดตรายการล่าสุดแล้ว!' ),
 				),
 			) );
 			wp_add_inline_script( 'gawao-suite-hub', self::get_hub_js() );
@@ -339,6 +347,13 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 						</div>
 					</div>
 					<div class="gawao-hub-actions">
+						<?php if ( $update_count > 1 ) : ?>
+							<button type="button" class="button button-primary gawao-hub-btn" id="gawao-hub-update-all">
+								<span class="dashicons dashicons-Saved" style="display:none"></span>
+								<span class="dashicons dashicons-update-alt"></span>
+								<?php echo esc_html( self::t( 'Update All', 'อัปเดตทั้งหมด' ) . ' (' . (int) $update_count . ')' ); ?>
+							</button>
+						<?php endif; ?>
 						<button type="button" class="button gawao-hub-btn" id="gawao-hub-refresh">
 							<span class="dashicons dashicons-update"></span>
 							<?php echo esc_html( self::t( 'Check for Updates', 'เช็กอัปเดตและปลั๊กอินใหม่' ) ); ?>
@@ -355,15 +370,15 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 				<div class="gawao-hub-stats">
 					<div class="gawao-hub-stat">
 						<span class="gawao-hub-stat-label"><?php echo esc_html( self::t( 'Total in Suite', 'สินค้าทั้งหมดในชุด' ) ); ?></span>
-						<strong class="gawao-hub-stat-val"><?php echo (int) count( $enriched ); ?></strong>
+						<strong class="gawao-hub-stat-val" id="gawao-stat-total"><?php echo (int) count( $enriched ); ?></strong>
 					</div>
 					<div class="gawao-hub-stat">
 						<span class="gawao-hub-stat-label"><?php echo esc_html( self::t( 'Active on This Site', 'เปิดใช้งานอยู่บนเว็บนี้' ) ); ?></span>
-						<strong class="gawao-hub-stat-val is-green"><?php echo (int) $active_count; ?></strong>
+						<strong class="gawao-hub-stat-val is-green" id="gawao-stat-active"><?php echo (int) $active_count; ?></strong>
 					</div>
 					<div class="gawao-hub-stat">
 						<span class="gawao-hub-stat-label"><?php echo esc_html( self::t( 'Updates Available', 'มีอัปเดตเวอร์ชันใหม่' ) ); ?></span>
-						<strong class="gawao-hub-stat-val <?php echo $update_count > 0 ? 'is-amber' : ''; ?>"><?php echo (int) $update_count; ?></strong>
+						<strong class="gawao-hub-stat-val <?php echo $update_count > 0 ? 'is-amber' : ''; ?>" id="gawao-stat-updates"><?php echo (int) $update_count; ?></strong>
 					</div>
 				</div>
 
@@ -380,7 +395,7 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 							$type = ! empty( $item['type'] ) ? $item['type'] : 'plugin';
 							$icon = ! empty( $item['dashicon'] ) ? $item['dashicon'] : ( 'theme' === $type ? 'dashicons-admin-appearance' : 'dashicons-admin-plugins' );
 							?>
-							<div class="gawao-hub-card <?php echo $st['active'] ? 'is-active' : ''; ?>">
+							<div class="gawao-hub-card <?php echo $st['active'] ? 'is-active' : ''; ?>" data-card-slug="<?php echo esc_attr( $slug ); ?>" data-was-active="<?php echo $st['active'] ? '1' : '0'; ?>" data-had-update="<?php echo $st['has_update'] ? '1' : '0'; ?>">
 								<div class="gawao-hub-card-top">
 									<div class="gawao-hub-card-icon <?php echo 'theme' === $type ? 'is-theme' : 'is-plugin'; ?>">
 										<span class="dashicons <?php echo esc_attr( $icon ); ?>"></span>
@@ -496,13 +511,25 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 					}
 					wp_clean_themes_cache( true );
 					delete_site_transient( 'update_themes' );
-					wp_send_json_success( array( 'message' => 'Theme installed/updated.' ) );
+					wp_send_json_success( array(
+						'message' => 'Theme installed/updated.',
+						'slug'    => $slug,
+						'type'    => $type,
+						'name'    => ! empty( $item['name'] ) ? $item['name'] : $slug,
+						'status'  => self::get_product_status( $slug, $item ),
+					) );
 				} elseif ( 'activate' === $do ) {
 					if ( ! current_user_can( 'switch_themes' ) ) {
 						wp_send_json_error( array( 'message' => 'Cannot switch themes.' ) );
 					}
 					switch_theme( $slug );
-					wp_send_json_success( array( 'message' => 'Theme activated.' ) );
+					wp_send_json_success( array(
+						'message' => 'Theme activated.',
+						'slug'    => $slug,
+						'type'    => $type,
+						'name'    => ! empty( $item['name'] ) ? $item['name'] : $slug,
+						'status'  => self::get_product_status( $slug, $item ),
+					) );
 				}
 			} else {
 				if ( ! current_user_can( 'install_plugins' ) ) {
@@ -532,7 +559,13 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 							wp_send_json_error( array( 'message' => $act->get_error_message() ) );
 						}
 					}
-					wp_send_json_success( array( 'message' => 'Plugin installed/updated.' ) );
+					wp_send_json_success( array(
+						'message' => 'Plugin installed/updated.',
+						'slug'    => $slug,
+						'type'    => $type,
+						'name'    => ! empty( $item['name'] ) ? $item['name'] : $slug,
+						'status'  => self::get_product_status( $slug, $item ),
+					) );
 				} elseif ( 'activate' === $do ) {
 					if ( ! current_user_can( 'activate_plugins' ) ) {
 						wp_send_json_error( array( 'message' => 'Cannot activate plugins.' ) );
@@ -541,7 +574,13 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 					if ( is_wp_error( $act ) ) {
 						wp_send_json_error( array( 'message' => $act->get_error_message() ) );
 					}
-					wp_send_json_success( array( 'message' => 'Plugin activated.' ) );
+					wp_send_json_success( array(
+						'message' => 'Plugin activated.',
+						'slug'    => $slug,
+						'type'    => $type,
+						'name'    => ! empty( $item['name'] ) ? $item['name'] : $slug,
+						'status'  => self::get_product_status( $slug, $item ),
+					) );
 				}
 			}
 
@@ -601,18 +640,155 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 		}
 
 		/**
-		 * JS for 1-Click Install / Activate / Update / Refresh.
+		 * JS for Sequential Queue + In-Place UI Updates (Zero page reload, just like WP plugins.php).
 		 *
 		 * @return string
 		 */
 		private static function get_hub_js() {
 			return '
 			jQuery(function($){
+				var queue = [];
+				var busy  = false;
+
 				function showToast(msg, ok) {
 					var $t = $("#gawao-hub-toast");
 					$t.removeClass("is-ok is-err").addClass(ok ? "is-ok" : "is-err").text(msg).show();
 				}
+
+				function escHtml(s) {
+					return $("<div>").text(s || "").html();
+				}
+
+				function setBtnLabel($btn, iconClass, text) {
+					$btn.html("<span class=\"dashicons " + iconClass + "\"></span> " + escHtml(text));
+				}
+
+				function updateCountersAndSidebar(data) {
+					var $card     = $(".gawao-hub-card[data-card-slug=\"" + data.slug + "\"]");
+					var wasActive = $card.attr("data-was-active") === "1";
+					var hadUpdate = $card.attr("data-had-update") === "1";
+					var st        = data.status || {};
+
+					if (!wasActive && st.active) {
+						$card.attr("data-was-active", "1");
+						var curAct = parseInt($("#gawao-stat-active").text(), 10) || 0;
+						$("#gawao-stat-active").text(curAct + 1);
+					}
+					if (hadUpdate && !st.has_update) {
+						$card.attr("data-had-update", "0");
+						var curUpd = Math.max(0, (parseInt($("#gawao-stat-updates").text(), 10) || 0) - 1);
+						$("#gawao-stat-updates").text(curUpd);
+						if (curUpd === 0) {
+							$("#gawao-stat-updates").removeClass("is-amber");
+							$("#gawao-hub-update-all").fadeOut(150);
+							$("#toplevel_page_gawao-suite .update-plugins").remove();
+						} else {
+							$("#toplevel_page_gawao-suite .plugin-count").text(curUpd);
+						}
+					}
+
+					// Dynamically append submenu link if newly installed & activated plugin
+					if (st.active && data.type === "plugin" && st.open_url) {
+						var $sub = $("#toplevel_page_gawao-suite ul.wp-submenu");
+						if ($sub.length && !$sub.find("a[href*=\"page=" + data.slug + "\"]").length) {
+							var shortName = (data.name || data.slug).replace(/^Gawao\s+(SEO\s+)?/i, "");
+							$sub.append("<li><a href=\"" + escHtml(st.open_url) + "\">" + escHtml(shortName) + "</a></li>");
+						}
+					}
+				}
+
+				function updateCardInPlace($card, data) {
+					var st      = data.status || {};
+					var $badges = $card.find(".gawao-hub-badges");
+					var $foot   = $card.find(".gawao-hub-card-foot");
+
+					$badges.find(".is-new, .is-update, .is-active, .is-inactive, .is-avail").remove();
+					if (st.active) {
+						$card.addClass("is-active");
+						$badges.append("<span class=\"gawao-badge is-new\">&#10003; " + escHtml(GawaoSuiteHub.i18n.activeBadge + " · v" + st.local_ver) + "</span>");
+					} else if (st.installed) {
+						$badges.append("<span class=\"gawao-badge is-inactive\">" + escHtml(GawaoSuiteHub.i18n.instBadge + " · v" + st.local_ver) + "</span>");
+					}
+
+					$foot.empty();
+					if (st.installed && !st.active) {
+						$foot.append("<button type=\"button\" class=\"button button-primary gawao-hub-act\" data-action=\"activate\" data-slug=\"" + escHtml(data.slug) + "\"><span class=\"dashicons dashicons-yes-alt\"></span> " + escHtml(GawaoSuiteHub.i18n.actBtn) + "</button>");
+					}
+					if (st.active && st.open_url) {
+						$foot.append("<a href=\"" + escHtml(st.open_url) + "\" class=\"button gawao-hub-btn\"><span class=\"dashicons dashicons-admin-generic\"></span> " + escHtml(GawaoSuiteHub.i18n.openBtn) + "</a>");
+					}
+				}
+
+				function processNext() {
+					if (busy || queue.length === 0) {
+						if (!busy && queue.length === 0) {
+							$("#gawao-hub-update-all").prop("disabled", false);
+						}
+						return;
+					}
+					busy = true;
+					var job   = queue.shift();
+					var $b    = job.$btn;
+					var $card = $b.closest(".gawao-hub-card");
+					var verb  = job.act === "install" ? GawaoSuiteHub.i18n.installing : (job.act === "activate" ? GawaoSuiteHub.i18n.activating : GawaoSuiteHub.i18n.updating);
+
+					setBtnLabel($b, "dashicons-update gawao-spin", verb);
+
+					$.post(GawaoSuiteHub.ajaxUrl, {
+						action: "gawao_suite_action",
+						nonce: GawaoSuiteHub.nonce,
+						suite_action: job.act,
+						slug: job.slug
+					}).done(function(res){
+						if (res && res.success && res.data) {
+							updateCountersAndSidebar(res.data);
+							updateCardInPlace($card, res.data);
+							if (queue.length === 0) {
+								showToast(GawaoSuiteHub.i18n.allDone, true);
+							} else {
+								showToast(GawaoSuiteHub.i18n.doneItem + " " + (res.data.name || job.slug), true);
+							}
+						} else {
+							showToast(GawaoSuiteHub.i18n.error + " " + ((res && res.data && res.data.message) || "Unknown error"), false);
+							$b.prop("disabled", false).removeAttr("data-queued").html(job.origHtml);
+						}
+					}).fail(function(xhr){
+						showToast(GawaoSuiteHub.i18n.error + " HTTP " + xhr.status, false);
+						$b.prop("disabled", false).removeAttr("data-queued").html(job.origHtml);
+					}).always(function(){
+						busy = false;
+						processNext();
+					});
+				}
+
+				function enqueueButton($b) {
+					if (!$b.length || $b.attr("data-queued") === "1") {
+						return;
+					}
+					var origHtml = $b.html();
+					var act      = $b.data("action");
+					var slug     = $b.data("slug");
+					$b.attr("data-queued", "1").prop("disabled", true);
+					setBtnLabel($b, "dashicons-clock", GawaoSuiteHub.i18n.queued);
+					queue.push({ $btn: $b, act: act, slug: slug, origHtml: origHtml });
+					processNext();
+				}
+
+				$(document).on("click", ".gawao-hub-act", function(){
+					enqueueButton($(this));
+				});
+
+				$("#gawao-hub-update-all").on("click", function(){
+					$(this).prop("disabled", true);
+					$(".gawao-hub-act[data-action=\"update\"]").each(function(){
+						enqueueButton($(this));
+					});
+				});
+
 				$("#gawao-hub-refresh").on("click", function(){
+					if (busy || queue.length > 0) {
+						return;
+					}
 					var $b = $(this);
 					$b.prop("disabled", true).find(".dashicons").addClass("gawao-spin");
 					$.post(GawaoSuiteHub.ajaxUrl, {
@@ -629,27 +805,6 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 						}
 					}).fail(function(){
 						showToast(GawaoSuiteHub.i18n.error + " Network error", false);
-						$b.prop("disabled", false).find(".dashicons").removeClass("gawao-spin");
-					});
-				});
-				$(".gawao-hub-act").on("click", function(){
-					var $b = $(this), act = $b.data("action"), slug = $b.data("slug");
-					$b.prop("disabled", true).find(".dashicons").attr("class", "dashicons dashicons-update gawao-spin");
-					$.post(GawaoSuiteHub.ajaxUrl, {
-						action: "gawao_suite_action",
-						nonce: GawaoSuiteHub.nonce,
-						suite_action: act,
-						slug: slug
-					}).done(function(res){
-						if (res && res.success) {
-							showToast(GawaoSuiteHub.i18n.done, true);
-							window.location.reload();
-						} else {
-							showToast(GawaoSuiteHub.i18n.error + " " + ((res && res.data && res.data.message) || "Unknown error"), false);
-							$b.prop("disabled", false).find(".dashicons").removeClass("gawao-spin");
-						}
-					}).fail(function(xhr){
-						showToast(GawaoSuiteHub.i18n.error + " HTTP " + xhr.status, false);
 						$b.prop("disabled", false).find(".dashicons").removeClass("gawao-spin");
 					});
 				});
