@@ -327,6 +327,9 @@ class Gawao_Audit_Admin_UI {
 		$reinspect_days = min( 90, max( 1, absint( $_POST['gawao_audit_reinspect_days'] ?? 7 ) ) );
 		update_option( 'gawao_audit_reinspect_days', $reinspect_days, false );
 
+		$unindexed_hours = min( 168, max( 6, absint( $_POST['gawao_audit_unindexed_reinspect_hours'] ?? 24 ) ) );
+		update_option( 'gawao_audit_unindexed_reinspect_hours', $unindexed_hours, false );
+
 		$zombie_days = min( 365, max( 7, absint( $_POST['gawao_audit_zombie_days'] ?? 30 ) ) );
 		update_option( 'gawao_audit_zombie_days', $zombie_days, false );
 
@@ -829,6 +832,7 @@ class Gawao_Audit_Admin_UI {
 		$quota_cap       = absint( get_option( 'gawao_audit_daily_quota_cap', 500 ) );
 		$cron_batch      = absint( get_option( 'gawao_audit_cron_batch_size', 15 ) );
 		$reinspect_days  = absint( get_option( 'gawao_audit_reinspect_days', 7 ) );
+		$unindexed_hours = absint( get_option( 'gawao_audit_unindexed_reinspect_hours', 24 ) );
 		$zombie_days     = absint( get_option( 'gawao_audit_zombie_days', 30 ) );
 		$auto_submit     = (string) get_option( 'gawao_audit_auto_submit_enabled', '0' );
 		$submit_cap      = absint( get_option( 'gawao_audit_daily_submit_cap', 30 ) );
@@ -965,9 +969,15 @@ class Gawao_Audit_Admin_UI {
 					<div class="gawao-field">
 						<label for="gawao_audit_reinspect_days"><?php echo esc_html( self::t( 'Re-inspect Interval (Days)' ) ); ?></label>
 						<input type="number" id="gawao_audit_reinspect_days" name="gawao_audit_reinspect_days" min="1" max="90" value="<?php echo esc_attr( $reinspect_days ); ?>" />
+						<p class="gawao-help"><?php echo esc_html( self::t( 'For already-Indexed (PASS) & noindex URLs.' ) ); ?></p>
 					</div>
 				</div>
 				<div class="gawao-field-row">
+					<div class="gawao-field">
+						<label for="gawao_audit_unindexed_reinspect_hours"><?php echo esc_html( self::t( 'Fast Re-inspect Not Indexed (Hours)' ) ); ?></label>
+						<input type="number" id="gawao_audit_unindexed_reinspect_hours" name="gawao_audit_unindexed_reinspect_hours" min="6" max="168" value="<?php echo esc_attr( $unindexed_hours ); ?>" />
+						<p class="gawao-help"><?php echo esc_html( self::t( 'Recommended: 24–48h. Prioritizes submitted URLs waiting to turn Indexed.' ) ); ?></p>
+					</div>
 					<div class="gawao-field">
 						<label for="gawao_audit_zombie_days"><?php echo esc_html( self::t( 'Zombie Post Age Threshold (Days)' ) ); ?></label>
 						<input type="number" id="gawao_audit_zombie_days" name="gawao_audit_zombie_days" min="7" max="365" value="<?php echo esc_attr( $zombie_days ); ?>" />

@@ -321,32 +321,70 @@ class Gawao_Audit_Repository {
 	}
 
 	/**
-	 * Fetch a batch of published post IDs that have never been inspected or are stale.
+	 * Fetch a batch of published post/page IDs that have never been inspected or are stale.
+	 * Uses a smart 2-tier schedule:
+	 *  - Unchecked URLs first
+	 *  - Not-Indexed URLs (excluding Rank Math noindex) re-checked after $unindexed_hours (default 24h), prioritizing already-submitted URLs
+	 *  - Already-Indexed (PASS) and noindex URLs re-checked after $stale_days (default 7d)
 	 *
 	 * @param int $limit Max post IDs.
 	 * @return int[]
 	 */
 	public static function get_stale_post_ids( $limit = 15 ) {
 		global $wpdb;
-		$table      = self::table_name();
-		$stale_days = max( 1, absint( get_option( 'gawao_audit_reinspect_days', 7 ) ) );
-		$cutoff     = gmdate( 'Y-m-d H:i:s', time() - ( $stale_days * DAY_IN_SECONDS ) );
+		$table            = self::table_name();
+		$max_out          = min( 100, max( 1, absint( $limit ) ) );
+		$fetch_limit      = min( 200, max( 25, $max_out * 3 ) );
+		$stale_days       = max( 1, absint( get_option( 'gawao_audit_reinspect_days', 7 ) ) );
+		$unindexed_hours  = min( 168, max( 6, absint( get_option( 'gawao_audit_unindexed_reinspect_hours', 24 ) ) ) );
+		$indexed_cutoff   = wp_date( 'Y-m-d H:i:s', time() - ( $stale_days * DAY_IN_SECONDS ) );
+		$unindexed_cutoff = wp_date( 'Y-m-d H:i:s', time() - ( $unindexed_hours * HOUR_IN_SECONDS ) );
 
 		$sql = $wpdb->prepare(
-			"SELECT p.ID
+			"SELECT p.ID, a.inspected_at, a.index_verdict
 			FROM {$wpdb->posts} p
 			LEFT JOIN {$table} a ON (p.ID = a.post_id)
 			WHERE p.post_type IN ('post', 'page')
 			  AND p.post_status = 'publish'
-			  AND (a.inspected_at IS NULL OR a.inspected_at < %s)
-			ORDER BY (a.inspected_at IS NULL) DESC, a.inspected_at ASC, p.post_date DESC
+			  AND (
+			    a.inspected_at IS NULL
+			    OR a.inspected_at < %s
+			    OR (a.index_verdict IN ('NEUTRAL', 'FAIL') AND a.inspected_at < %s)
+			  )
+			ORDER BY
+			  (a.inspected_at IS NULL) DESC,
+			  (a.index_verdict IN ('NEUTRAL', 'FAIL') AND a.index_submitted_at IS NOT NULL) DESC,
+			  (a.index_verdict IN ('NEUTRAL', 'FAIL')) DESC,
+			  a.inspected_at ASC,
+			  p.post_date DESC
 			LIMIT %d",
-			$cutoff,
-			min( 100, max( 1, absint( $limit ) ) )
+			$indexed_cutoff,
+			$unindexed_cutoff,
+			$fetch_limit
 		);
 
-		$ids = $wpdb->get_col( $sql );
-		return array_map( 'intval', is_array( $ids ) ? $ids : array() );
+		$rows = $wpdb->get_results( $sql );
+		if ( ! is_array( $rows ) || empty( $rows ) ) {
+			return array();
+		}
+
+		$eligible = array();
+		foreach ( $rows as $row ) {
+			$pid = (int) $row->ID;
+			// Do not burn fast 24h re-inspect quota on posts intentionally marked noindex in Rank Math
+			if ( ! empty( $row->inspected_at ) && $row->inspected_at >= $indexed_cutoff ) {
+				$robots = get_post_meta( $pid, 'rank_math_robots', true );
+				if ( is_array( $robots ) && in_array( 'noindex', $robots, true ) ) {
+					continue;
+				}
+			}
+			$eligible[] = $pid;
+			if ( count( $eligible ) >= $max_out ) {
+				break;
+			}
+		}
+
+		return $eligible;
 	}
 
 	/**
@@ -361,7 +399,7 @@ class Gawao_Audit_Repository {
 		global $wpdb;
 		$table         = self::table_name();
 		$cooldown_days = max( 1, absint( $cooldown_days ) );
-		$cutoff        = gmdate( 'Y-m-d H:i:s', time() - ( $cooldown_days * DAY_IN_SECONDS ) );
+		$cutoff        = wp_date( 'Y-m-d H:i:s', time() - ( $cooldown_days * DAY_IN_SECONDS ) );
 		$fetch_limit   = min( 150, max( 10, absint( $limit ) * 3 ) );
 
 		$sql = $wpdb->prepare(
