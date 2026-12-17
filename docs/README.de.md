@@ -9,7 +9,7 @@
 
 Offizielles Open-Source-Repository der **Gawao WordPress Suite** von **[gawao.com](https://gawao.com/de/)** — schnelle, schlanke WordPress-Themes und -Plugins ohne unnötigen Ballast, ohne externe CDN-Abhängigkeiten und mit nativen 1-Klick-Updates direkt im WordPress-Dashboard.
 
-> 🚀 **Live-Theme-Demo im Produktivbetrieb:** **[https://gawao.com/de/](https://gawao.com/de/)** (sowie die Hauptseite **[https://gawao.com/](https://gawao.com/de/)**) läuft produktiv mit dem **Gawao Theme (`v1.2.11`)** aus diesem Repository in 6 Sprachen. Testen Sie Ladezeit, Cloudflare-Edge-Caching und den Light/Dark-Modus direkt live.
+> 🚀 **Live-Theme-Demo im Produktivbetrieb:** **[https://gawao.com/de/](https://gawao.com/de/)** läuft produktiv mit dem **Gawao Theme (`v1.2.11`)** aus diesem Repository in 6 Sprachen. Testen Sie Ladezeit, Cloudflare-Edge-Caching und den Light/Dark-Modus direkt live.
 
 ---
 

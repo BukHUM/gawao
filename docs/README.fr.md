@@ -9,7 +9,7 @@
 
 Dépôt open-source officiel de la **Gawao WordPress Suite** par **[gawao.com](https://gawao.com/fr/)** — des thèmes et extensions WordPress rapides, légers, sans dépendance CDN externe et dotés de mises à jour natives en 1 clic directement depuis `wp-admin`.
 
-> 🚀 **Démo Live en Production :** **[https://gawao.com/fr/](https://gawao.com/fr/)** (ainsi que **[https://gawao.com/](https://gawao.com/fr/)**) tourne en production avec le **Thème Gawao (`v1.2.11`)** de ce dépôt en 6 langues. Visitez le site pour tester en conditions réelles la vitesse, le cache Edge Cloudflare et le Mode Clair/Sombre.
+> 🚀 **Démo Live en Production :** **[https://gawao.com/fr/](https://gawao.com/fr/)** tourne en production avec le **Thème Gawao (`v1.2.11`)** de ce dépôt en 6 langues. Visitez le site pour tester en conditions réelles la vitesse, le cache Edge Cloudflare et le Mode Clair/Sombre.
 
 ---
 

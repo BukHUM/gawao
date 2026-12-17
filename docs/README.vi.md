@@ -9,7 +9,7 @@
 
 Kho mã nguồn mở chính thức của **Gawao WordPress Suite** từ **[gawao.com](https://gawao.com/vi/)** — tập hợp các theme và plugin WordPress nhẹ, nhanh, không phụ thuộc CDN bên ngoài và hỗ trợ cập nhật 1 chạm trực tiếp ngay trong trang quản trị WordPress.
 
-> 🚀 **Live Theme Demo thực tế:** Trang chủ **[https://gawao.com/vi/](https://gawao.com/vi/)** (cùng bản gốc **[https://gawao.com/](https://gawao.com/vi/)**) đang vận hành trực tiếp bằng chính **Gawao Theme (`v1.2.11`)** trong kho này trên 6 ngôn ngữ. Bạn có thể truy cập ngay để kiểm chứng tốc độ tải trang, Cloudflare Edge Cache và chế độ Sáng/Tối (Light/Dark Mode).
+> 🚀 **Live Theme Demo thực tế:** Trang chủ **[https://gawao.com/vi/](https://gawao.com/vi/)** đang vận hành trực tiếp bằng chính **Gawao Theme (`v1.2.11`)** trong kho này trên 6 ngôn ngữ. Bạn có thể truy cập ngay để kiểm chứng tốc độ tải trang, Cloudflare Edge Cache và chế độ Sáng/Tối (Light/Dark Mode).
 
 ---
 
