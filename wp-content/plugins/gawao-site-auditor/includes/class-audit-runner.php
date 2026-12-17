@@ -384,6 +384,11 @@ class Gawao_Auditor_Runner {
 						$cnt++;
 					}
 				}
+				$latest = self::get_latest_report();
+				if ( is_array( $latest ) && isset( $latest['security'], $latest['code'], $latest['seo'] ) ) {
+					$fresh_perf = Gawao_Auditor_Scanner_Performance::scan();
+					self::finalize_and_save( $fresh_perf, $latest['security'], $latest['code'], $latest['seo'], 'quick_fix', false );
+				}
 				return array(
 					'ok'      => true,
 					'message' => sprintf( Gawao_Auditor_I18n::t( 'Deleted %d old post revision(s) (kept 30 most recent).', 'ลบ Post Revisions เก่าแล้ว %d รายการ (เก็บ 30 รายการล่าสุดไว้)' ), $cnt ),
@@ -438,24 +443,51 @@ class Gawao_Auditor_Runner {
 				if ( '' !== $php_log && file_exists( $php_log ) ) {
 					$candidates[] = $php_log;
 				}
-				$cleared = 0;
-				foreach ( array_unique( $candidates ) as $log_path ) {
-					if ( is_file( $log_path ) && is_writable( $log_path ) && filesize( $log_path ) > 0 ) {
-						// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
-						if ( false !== @file_put_contents( $log_path, '' ) ) {
-							$cleared++;
-						}
-					}
+				if ( file_exists( ABSPATH . 'error_log' ) ) {
+					$candidates[] = ABSPATH . 'error_log';
 				}
-				if ( $cleared > 0 ) {
+
+				$bookmarks = get_option( 'gawao_auditor_log_bookmarks', array() );
+				if ( ! is_array( $bookmarks ) ) {
+					$bookmarks = array();
+				}
+
+				$now_ts  = time();
+				$handled = 0;
+				foreach ( array_unique( $candidates ) as $log_path ) {
+					if ( ! is_file( $log_path ) ) {
+						continue;
+					}
+					if ( is_writable( $log_path ) && filesize( $log_path ) > 0 ) {
+						// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+						@file_put_contents( $log_path, '' );
+					}
+					clearstatcache( true, $log_path );
+					$bookmarks[ wp_normalize_path( $log_path ) ] = array(
+						'offset'     => max( 0, (int) @filesize( $log_path ) ),
+						'cleared_at' => $now_ts,
+					);
+					$handled++;
+				}
+
+				update_option( 'gawao_auditor_log_bookmarks', $bookmarks, false );
+
+				// Immediately refresh the saved report's Code & Logs pillar so the Overview score updates right away.
+				$latest = self::get_latest_report();
+				if ( is_array( $latest ) && isset( $latest['performance'], $latest['security'], $latest['seo'] ) ) {
+					$fresh_code = Gawao_Auditor_Scanner_Code::scan();
+					self::finalize_and_save( $latest['performance'], $latest['security'], $fresh_code, $latest['seo'], 'quick_fix', false );
+				}
+
+				if ( $handled > 0 ) {
 					return array(
 						'ok'      => true,
-						'message' => Gawao_Auditor_I18n::t( 'Cleared PHP error log! Click "Run Full Audit Now" to refresh your score.', 'ล้างไฟล์ PHP Error Log เรียบร้อยแล้ว! กด "Run Full Audit Now" เพื่อคำนวณคะแนนใหม่' ),
+						'message' => Gawao_Auditor_I18n::t( 'Cleared old PHP error log entries & updated your audit score!', 'ล้างประวัติ PHP Error Log เก่าและคำนวณคะแนนใหม่เรียบร้อยแล้ว!' ),
 					);
 				}
 				return array(
-					'ok'      => false,
-					'message' => Gawao_Auditor_I18n::t( 'Error log is already empty or managed read-only by the hosting panel.', 'ไฟล์ Error Log ว่างอยู่แล้ว หรือโฮสต์จำกัดสิทธิ์แก้ไขไฟล์ log โดยตรง' ),
+					'ok'      => true,
+					'message' => Gawao_Auditor_I18n::t( 'Error log is already clean — audit score refreshed!', 'ไม่พบ Error Log ค้าง — อัปเดตคะแนนเรียบร้อยแล้ว!' ),
 				);
 		}
 

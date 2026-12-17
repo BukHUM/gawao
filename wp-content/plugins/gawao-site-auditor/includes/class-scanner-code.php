@@ -312,9 +312,18 @@ class Gawao_Auditor_Scanner_Code {
 		if ( '' !== $php_log && file_exists( $php_log ) && is_readable( $php_log ) ) {
 			$candidates[] = $php_log;
 		}
+		if ( file_exists( ABSPATH . 'error_log' ) && is_readable( ABSPATH . 'error_log' ) ) {
+			$candidates[] = ABSPATH . 'error_log';
+		}
+
+		$bookmarks = get_option( 'gawao_auditor_log_bookmarks', array() );
+		if ( ! is_array( $bookmarks ) ) {
+			$bookmarks = array();
+		}
 
 		$log_file = '';
 		foreach ( array_unique( $candidates ) as $c ) {
+			clearstatcache( true, $c );
 			if ( is_readable( $c ) && filesize( $c ) > 0 ) {
 				$log_file = $c;
 				break;
@@ -332,17 +341,33 @@ class Gawao_Auditor_Scanner_Code {
 			);
 		}
 
-		$size = (int) filesize( $log_file );
-		$fp   = @fopen( $log_file, 'rb' );
+		$size         = (int) filesize( $log_file );
+		$norm_path    = wp_normalize_path( $log_file );
+		$bm           = isset( $bookmarks[ $norm_path ] ) && is_array( $bookmarks[ $norm_path ] ) ? $bookmarks[ $norm_path ] : array();
+		$bm_offset    = isset( $bm['offset'] ) ? max( 0, (int) $bm['offset'] ) : 0;
+		$cleared_at   = isset( $bm['cleared_at'] ) ? max( 0, (int) $bm['cleared_at'] ) : 0;
+		$start_offset = ( $bm_offset > 0 && $size >= $bm_offset ) ? $bm_offset : 0;
+		$unread_bytes = max( 0, $size - $start_offset );
+
+		if ( 0 === $unread_bytes ) {
+			return array(
+				'found'         => true,
+				'path'          => basename( $log_file ),
+				'size_kb'       => round( $size / 1024, 1 ),
+				'fatal_count'   => 0,
+				'warning_count' => 0,
+				'entries'       => array(),
+			);
+		}
+
+		$fp = @fopen( $log_file, 'rb' );
 		if ( ! $fp ) {
 			return array( 'found' => false, 'path' => $log_file, 'size_kb' => 0, 'fatal_count' => 0, 'warning_count' => 0, 'entries' => array() );
 		}
 
-		// Read last 64 KB safely
-		$read_bytes = min( 65536, $size );
-		if ( $size > $read_bytes ) {
-			fseek( $fp, -$read_bytes, SEEK_END );
-		}
+		// Read at most the last 64 KB of unread log entries safely
+		$read_bytes = min( 65536, $unread_bytes );
+		fseek( $fp, -$read_bytes, SEEK_END );
 		$chunk = (string) fread( $fp, $read_bytes );
 		fclose( $fp );
 
@@ -359,6 +384,16 @@ class Gawao_Auditor_Scanner_Code {
 			if ( ! preg_match( '/PHP\s+(Fatal error|Parse error|Warning|Deprecated|Notice):\s*(.+)$/i', $line, $m ) ) {
 				continue;
 			}
+			$ts = '';
+			if ( preg_match( '/^\[([^\]]+)\]/', $line, $tm ) ) {
+				$ts = $tm[1];
+				if ( $cleared_at > 0 ) {
+					$parsed_ts = strtotime( $ts );
+					if ( false !== $parsed_ts && $parsed_ts <= $cleared_at ) {
+						continue;
+					}
+				}
+			}
 			$level = strtolower( $m[1] );
 			$msg   = trim( $m[2] );
 			// Normalize absolute path for cleaner display
@@ -373,10 +408,6 @@ class Gawao_Auditor_Scanner_Code {
 			}
 
 			if ( ! isset( $grouped[ $key ] ) ) {
-				$ts = '';
-				if ( preg_match( '/^\[([^\]]+)\]/', $line, $tm ) ) {
-					$ts = $tm[1];
-				}
 				$grouped[ $key ] = array(
 					'level'     => $is_fatal ? 'fatal' : $level,
 					'message'   => substr( $msg_short, 0, 260 ),

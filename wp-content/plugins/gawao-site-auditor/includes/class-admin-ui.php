@@ -330,6 +330,23 @@ class Gawao_Auditor_Admin_UI {
 						<?php if ( ! empty( $f['fix'] ) ) : ?>
 							<p class="gawao-sa-finding-fix">&rarr; <?php echo esc_html( $f['fix'] ); ?></p>
 						<?php endif; ?>
+						<?php
+						$f_title = (string) ( $f['title'] ?? '' );
+						$f_cat   = (string) ( $f['category'] ?? '' );
+						if ( 'code' === $f_cat && false !== stripos( $f_title, 'error log' ) ) :
+							?>
+							<div style="margin-top:8px;">
+								<button type="button" class="button button-small gawao-sa-quick-fix" data-fix="clear_error_log">
+									<?php echo esc_html( self::t( '✓ Clear / Dismiss Resolved Error Log', '✓ ล้างประวัติ Error Log เก่าที่แก้แล้ว' ) ); ?>
+								</button>
+							</div>
+						<?php elseif ( 'performance' === $f_cat && false !== stripos( $f_title, 'post revisions' ) ) : ?>
+							<div style="margin-top:8px;">
+								<button type="button" class="button button-small gawao-sa-quick-fix" data-fix="clean_revisions">
+									<?php echo esc_html( self::t( '✓ Clean Old Revisions', '✓ ลบ Revisions เก่าในคลิกเดียว' ) ); ?>
+								</button>
+							</div>
+						<?php endif; ?>
 					</div>
 				<?php endforeach; ?>
 			</div>
