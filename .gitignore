@@ -30,9 +30,18 @@
 /wp-content/plugins/*
 !/wp-content/plugins/gawao-content-audit/
 !/wp-content/plugins/gawao-site-auditor/
+!/wp-content/plugins/gawao-web-tools/
 !/wp-content/plugins/gawao-user-avatar/
 !/wp-content/plugins/gawao-link-page/
 !/wp-content/plugins/gawao-timeline/
+!/wp-content/plugins/gawao-media-optimizer/
+!/wp-content/plugins/gawao-smart-toc/
+!/wp-content/plugins/gawao-code-snippets/
+!/wp-content/plugins/gawao-lite-embed/
+!/wp-content/plugins/gawao-login-shield/
+!/wp-content/plugins/gawao-instant-search/
+!/wp-content/plugins/gawao-review-box/
+!/wp-content/plugins/gawao-interactive-blocks/
 
 # --- Always Ignore Everywhere (Safety Net) ---
 .env

@@ -132,6 +132,28 @@
         "description": "<p>Showcase company history, product roadmaps, changelogs, or step-by-step tutorials with fast, Dark-Mode-ready timelines — zero jQuery and zero FontAwesome CDN bloat.</p><ul><li><strong>Unlimited Timelines &amp; 4 Modes:</strong> Vertical Alternating, Vertical Compact (Docs/Changelog), Horizontal Scroll-Snap Roadmap, plus Dynamic Blog Post Timeline (<code>source=\"posts\"</code>).</li><li><strong>Roadmap Status Pills &amp; Sticky Jump Bar:</strong> Custom labels (<code>Q1 2027</code>, <code>Step 01</code>), Completed/In Progress/Planned badges, inline SVG icons, and live filter tabs.</li><li><strong>Gutenberg Block + Visual Shortcode Builder + JSON-LD Schema:</strong> Includes <code>gawao/timeline</code> block and <code>ItemList</code> structured data.</li><li><strong>1-Click Migration:</strong> Import stories directly from Cool Timeline.</li></ul><h4>Preview</h4><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-timeline-modal.webp?v=3\" alt=\"Gawao Timeline UI Preview\" /></p><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-suite-dashboard-modal.webp?v=3\" alt=\"Gawao Suite Unified Dashboard\" /></p>",
         "changelog": "<h4>1.0.2 (2026-12-17)</h4><ul><li>Added bottom-right Gawao credit footer across Timeline dashboard, All Stories, and Timeline Groups screens, and bundled Gawao Suite Core v1.0.5.</li></ul><h4>1.0.1 (2026-12-17)</h4><ul><li>Consolidated Custom Post Type screens cleanly inside the unified <strong>Gawao Suite</strong> menu (removed duplicate top-level sidebar menu).</li></ul><h4>1.0.0 (2026-12-17)</h4><ul><li>Initial public release as part of Gawao Suite.</li></ul>"
       }
+    },
+    "gawao-web-tools": {
+      "slug": "gawao-web-tools",
+      "plugin_file": "gawao-web-tools/gawao-web-tools.php",
+      "type": "plugin",
+      "dashicon": "dashicons-admin-tools",
+      "is_new": true,
+      "name": "Gawao Web Tools",
+      "tagline": "15 zero-bloat, 100% client-side interactive web utilities (Global DNS Checker, Local PDF Toolkit, ID/PDF Watermark & E-Sign, AI/NAS/Hardware calculators) + 24/7 4-source Critical CVE & Patch Radar across 6+ languages.",
+      "version": "2.0.1",
+      "released_at": "2026-12-18",
+      "requires_wp": "6.0",
+      "tested_up_to": "7.2",
+      "requires_php": "7.4",
+      "author": "Gawao",
+      "author_url": "https://gawao.com",
+      "homepage": "https://gawao.com/tools/",
+      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-web-tools-v2.0.1/gawao-web-tools-v2.0.1.zip",
+      "sections": {
+        "description": "<p>Zero-bloat, 100% client-side interactive web utilities and live 24/7 security/AI radars engineered for WordPress — zero server file uploads and 0 KB loaded on non-tool pages.</p><ul><li><strong>13 Client-Side Utilities:</strong> Global DNS Propagation Checker (20 probes + SVG world map + SPF/DMARC audit), Local PDF Toolkit (Merge, Split, Rotate, 300-DPI Image, Compress), Anti-Tamper ID/PDF Watermark &amp; E-Sign, Monitor Dead Pixel &amp; Hz Tester, Local LLM VRAM Calculator, NAS RAID &amp; 3-Year Power TCO, CSV UTF-8 BOM Fixer, EXIF/GPS Stripper &amp; Offline QR, Nginx/WSL2/Crontab Builder, PPI/HiDPI Calculator, AI Subscription vs API Cost, Excel Formula Translator, and IPv4 CIDR / WireGuard AllowedIPs Generator.</li><li><strong>24/7 Automatic 4-Source Global CVE &amp; Patch Radar:</strong> Continuously syncs CISA KEV, NIST NVD v2.0 (CVSS v3 &amp; v4), Openwall oss-security, and GitHub Security Advisories via WP-Cron with executive KPI cards &amp; 0-ms pagination.</li><li><strong>SEO &amp; Multilingual Ready:</strong> Built-in Dark Mode, 6-language UI (TH, EN, VI, DE, FR, ZH), and automatic <code>WebApplication</code> + <code>FAQPage</code> JSON-LD Schema.</li></ul>",
+        "changelog": "<h4>2.0.1 (2026-12-18)</h4><ul><li>Fixed cross-language post title leak and placeholder <code>Gawao Security Advisory</code> rows on the Critical CVE &amp; Patch Radar by querying NIST NVD v2.0 directly (supporting CVSS v3 &amp; v4), enforcing same-language Gawao guide links, and upgrading cache to <code>engine_ver = 3</code>.</li></ul><h4>2.0.0 (2026-12-17)</h4><ul><li>Upgraded CVE Radar to a 4-source Day-0 Exploit Detection Engine (CISA KEV, NIST NVD, Openwall oss-security + Red Hat CVSS, and GitHub Security Advisories).</li></ul><h4>1.8.0 – 1.9.0 (2026-12-17)</h4><ul><li>Added Global DNS Propagation Checker, Local PDF Toolkit, ID/PDF Watermark &amp; E-Sign Studio, and CVE Radar KPI cards + pagination.</li></ul>"
+      }
     }
   },
   "core": {

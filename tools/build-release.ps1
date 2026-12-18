@@ -9,7 +9,7 @@
 #>
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet("gawao-suite-core", "gawao", "gawao-content-audit", "gawao-site-auditor", "gawao-user-avatar", "gawao-link-page", "gawao-timeline", "all")]
+    [ValidateSet("gawao-suite-core", "gawao", "gawao-content-audit", "gawao-site-auditor", "gawao-web-tools", "gawao-user-avatar", "gawao-link-page", "gawao-timeline", "gawao-media-optimizer", "gawao-smart-toc", "gawao-code-snippets", "gawao-lite-embed", "gawao-login-shield", "gawao-instant-search", "gawao-review-box", "gawao-interactive-blocks", "all")]
     [string]$Product,
 
     [switch]$Publish,
@@ -46,6 +46,11 @@ $ProductMap = @{
         SourceDir  = Join-Path $RepoRoot "wp-content\plugins\gawao-site-auditor"
         HeaderFile = "gawao-site-auditor.php"
     }
+    "gawao-web-tools" = @{
+        Type       = "plugin"
+        SourceDir  = Join-Path $RepoRoot "wp-content\plugins\gawao-web-tools"
+        HeaderFile = "gawao-web-tools.php"
+    }
     "gawao-user-avatar" = @{
         Type       = "plugin"
         SourceDir  = Join-Path $RepoRoot "wp-content\plugins\gawao-user-avatar"
@@ -60,6 +65,46 @@ $ProductMap = @{
         Type       = "plugin"
         SourceDir  = Join-Path $RepoRoot "wp-content\plugins\gawao-timeline"
         HeaderFile = "gawao-timeline.php"
+    }
+    "gawao-media-optimizer" = @{
+        Type       = "plugin"
+        SourceDir  = Join-Path $RepoRoot "wp-content\plugins\gawao-media-optimizer"
+        HeaderFile = "gawao-media-optimizer.php"
+    }
+    "gawao-smart-toc" = @{
+        Type       = "plugin"
+        SourceDir  = Join-Path $RepoRoot "wp-content\plugins\gawao-smart-toc"
+        HeaderFile = "gawao-smart-toc.php"
+    }
+    "gawao-code-snippets" = @{
+        Type       = "plugin"
+        SourceDir  = Join-Path $RepoRoot "wp-content\plugins\gawao-code-snippets"
+        HeaderFile = "gawao-code-snippets.php"
+    }
+    "gawao-lite-embed" = @{
+        Type       = "plugin"
+        SourceDir  = Join-Path $RepoRoot "wp-content\plugins\gawao-lite-embed"
+        HeaderFile = "gawao-lite-embed.php"
+    }
+    "gawao-login-shield" = @{
+        Type       = "plugin"
+        SourceDir  = Join-Path $RepoRoot "wp-content\plugins\gawao-login-shield"
+        HeaderFile = "gawao-login-shield.php"
+    }
+    "gawao-instant-search" = @{
+        Type       = "plugin"
+        SourceDir  = Join-Path $RepoRoot "wp-content\plugins\gawao-instant-search"
+        HeaderFile = "gawao-instant-search.php"
+    }
+    "gawao-review-box" = @{
+        Type       = "plugin"
+        SourceDir  = Join-Path $RepoRoot "wp-content\plugins\gawao-review-box"
+        HeaderFile = "gawao-review-box.php"
+    }
+    "gawao-interactive-blocks" = @{
+        Type       = "plugin"
+        SourceDir  = Join-Path $RepoRoot "wp-content\plugins\gawao-interactive-blocks"
+        HeaderFile = "gawao-interactive-blocks.php"
     }
 }
 
@@ -160,7 +205,7 @@ function Build-ProductZip {
     }
 }
 
-$targets = if ($Product -eq "all") { @("gawao-suite-core", "gawao", "gawao-content-audit", "gawao-site-auditor", "gawao-user-avatar", "gawao-link-page", "gawao-timeline") } else { @($Product) }
+$targets = if ($Product -eq "all") { @("gawao-suite-core", "gawao", "gawao-content-audit", "gawao-site-auditor", "gawao-web-tools", "gawao-user-avatar", "gawao-link-page", "gawao-timeline", "gawao-media-optimizer", "gawao-smart-toc", "gawao-code-snippets", "gawao-lite-embed", "gawao-login-shield", "gawao-instant-search", "gawao-review-box", "gawao-interactive-blocks") } else { @($Product) }
 foreach ($t in $targets) {
     Build-ProductZip -Slug $t
 }
