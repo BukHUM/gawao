@@ -22,7 +22,7 @@
  *   ) );
  *
  * @package Gawao_Suite
- * @version 1.0.0
+ * @version 1.1.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -121,7 +121,65 @@ if ( ! class_exists( 'Gawao_GitHub_Updater' ) ) {
 			add_filter( 'pre_set_site_transient_update_plugins', array( __CLASS__, 'check_plugin_updates' ) );
 			add_filter( 'pre_set_site_transient_update_themes', array( __CLASS__, 'check_theme_updates' ) );
 			add_filter( 'plugins_api', array( __CLASS__, 'plugin_info_modal' ), 20, 3 );
+			add_filter( 'plugin_row_meta', array( __CLASS__, 'add_view_details_row_meta' ), 10, 2 );
+			add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_plugins_thickbox' ) );
 			add_action( 'upgrader_process_complete', array( __CLASS__, 'purge_cache_after_upgrade' ), 10, 2 );
+		}
+
+		/**
+		 * Ensure Thickbox modal JS/CSS is loaded on plugins.php so "View details" opens cleanly.
+		 *
+		 * @param string $hook Current admin screen hook.
+		 */
+		public static function enqueue_plugins_thickbox( $hook ) {
+			if ( 'plugins.php' === $hook ) {
+				add_thickbox();
+				wp_enqueue_script( 'plugin-install' );
+			}
+		}
+
+		/**
+		 * Ensure "View details" modal link appears on the WordPress Plugins screen for Gawao plugins.
+		 *
+		 * @param string[] $plugin_meta Existing row meta links.
+		 * @param string   $plugin_file Plugin basename.
+		 * @return string[]
+		 */
+		public static function add_view_details_row_meta( $plugin_meta, $plugin_file ) {
+			if ( ! current_user_can( 'install_plugins' ) ) {
+				return $plugin_meta;
+			}
+
+			$matched_slug = '';
+			foreach ( self::$plugins as $slug => $info ) {
+				if ( isset( $info['plugin_file'] ) && $info['plugin_file'] === $plugin_file ) {
+					$matched_slug = $slug;
+					break;
+				}
+			}
+
+			if ( '' === $matched_slug ) {
+				return $plugin_meta;
+			}
+
+			foreach ( $plugin_meta as $existing_link ) {
+				if ( false !== strpos( $existing_link, 'plugin-information' ) ) {
+					return $plugin_meta;
+				}
+			}
+
+			$locale    = function_exists( 'get_user_locale' ) ? get_user_locale() : get_locale();
+			$is_th     = ( 0 === strpos( (string) $locale, 'th' ) );
+			$modal_url = self_admin_url( 'plugin-install.php?tab=plugin-information&plugin=' . rawurlencode( $matched_slug ) . '&TB_iframe=true&width=772&height=640' );
+
+			$plugin_meta[] = sprintf(
+				'<a href="%s" class="thickbox open-plugin-details-modal" aria-label="%s">%s</a>',
+				esc_url( $modal_url ),
+				esc_attr( $matched_slug ),
+				esc_html( $is_th ? 'ดูรายละเอียด' : __( 'View details' ) )
+			);
+
+			return $plugin_meta;
 		}
 
 		/**
@@ -280,6 +338,35 @@ if ( ! class_exists( 'Gawao_GitHub_Updater' ) ) {
 			}
 
 			$remote = $catalog['products'][ $args->slug ];
+			$locale = function_exists( 'get_user_locale' ) ? get_user_locale() : get_locale();
+			$is_th  = ( 0 === strpos( (string) $locale, 'th' ) );
+			$sec    = ! empty( $remote['sections'] ) && is_array( $remote['sections'] ) ? $remote['sections'] : array();
+
+			$desc_html = ! empty( $sec['description'] ) ? $sec['description'] : '';
+			if ( $is_th && ! empty( $sec['description_clean_th'] ) ) {
+				$preview_tail = '';
+				if ( false !== strpos( $desc_html, '<h4>Preview</h4>' ) ) {
+					$preview_tail = substr( $desc_html, strpos( $desc_html, '<h4>Preview</h4>' ) );
+				}
+				$desc_html = $sec['description_clean_th'] . $preview_tail;
+			}
+
+			$inst_html = ( $is_th && ! empty( $sec['installation_th'] ) )
+				? $sec['installation_th']
+				: ( ! empty( $sec['installation'] ) ? $sec['installation'] : '' );
+
+			$sections = array(
+				'description' => wp_kses_post( $desc_html ),
+			);
+			if ( '' !== $inst_html ) {
+				$sections['installation'] = wp_kses_post( $inst_html );
+			}
+			if ( ! empty( $sec['screenshots'] ) ) {
+				$sections['screenshots'] = wp_kses_post( $sec['screenshots'] );
+			}
+			if ( ! empty( $sec['changelog'] ) ) {
+				$sections['changelog'] = wp_kses_post( $sec['changelog'] );
+			}
 
 			return (object) array(
 				'name'          => ! empty( $remote['name'] ) ? $remote['name'] : $args->slug,
@@ -296,10 +383,7 @@ if ( ! class_exists( 'Gawao_GitHub_Updater' ) ) {
 				'requires_php'  => ! empty( $remote['requires_php'] ) ? $remote['requires_php'] : '7.4',
 				'last_updated'  => ! empty( $remote['released_at'] ) ? $remote['released_at'] : '',
 				'download_link' => ! empty( $remote['download_url'] ) ? $remote['download_url'] : '',
-				'sections'      => array(
-					'description' => ! empty( $remote['sections']['description'] ) ? wp_kses_post( $remote['sections']['description'] ) : '',
-					'changelog'   => ! empty( $remote['sections']['changelog'] ) ? wp_kses_post( $remote['sections']['changelog'] ) : '',
-				),
+				'sections'      => $sections,
 			);
 		}
 
