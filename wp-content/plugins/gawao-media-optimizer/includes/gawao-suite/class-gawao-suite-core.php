@@ -4,7 +4,7 @@
  * 1-Click GitHub Product Installer/Activator/Updater & Shared UI Shell.
  *
  * @package Gawao_Suite
- * @version 1.0.7
+ * @version 1.0.8
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,7 +15,7 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 
 	class Gawao_Suite_Core {
 
-		const VERSION       = '1.0.7';
+		const VERSION       = '1.0.8';
 		const MENU_SLUG     = 'gawao-suite';
 		const CATALOG_URL   = 'https://raw.githubusercontent.com/BukHUM/gawao/main/catalog.json';
 		const TRANSIENT_KEY = 'gawao_suite_github_catalog';
@@ -698,7 +698,7 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 			$wp_filesystem->mkdir( $extract_dir );
 
 			$unzipped = unzip_file( $tmp_zip, $extract_dir );
-			@unlink( $tmp_zip ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+			wp_delete_file( $tmp_zip );
 
 			if ( is_wp_error( $unzipped ) ) {
 				$wp_filesystem->delete( $extract_dir, true );

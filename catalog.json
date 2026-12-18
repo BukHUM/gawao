@@ -154,13 +154,189 @@
         "description": "<p>Zero-bloat, 100% client-side interactive web utilities and live 24/7 security/AI radars engineered for WordPress — zero server file uploads and 0 KB loaded on non-tool pages.</p><ul><li><strong>13 Client-Side Utilities:</strong> Global DNS Propagation Checker (20 probes + SVG world map + SPF/DMARC audit), Local PDF Toolkit (Merge, Split, Rotate, 300-DPI Image, Compress), Anti-Tamper ID/PDF Watermark &amp; E-Sign, Monitor Dead Pixel &amp; Hz Tester, Local LLM VRAM Calculator, NAS RAID &amp; 3-Year Power TCO, CSV UTF-8 BOM Fixer, EXIF/GPS Stripper &amp; Offline QR, Nginx/WSL2/Crontab Builder, PPI/HiDPI Calculator, AI Subscription vs API Cost, Excel Formula Translator, and IPv4 CIDR / WireGuard AllowedIPs Generator.</li><li><strong>24/7 Automatic 4-Source Global CVE &amp; Patch Radar:</strong> Continuously syncs CISA KEV, NIST NVD v2.0 (CVSS v3 &amp; v4), Openwall oss-security, and GitHub Security Advisories via WP-Cron with executive KPI cards &amp; 0-ms pagination.</li><li><strong>SEO &amp; Multilingual Ready:</strong> Built-in Dark Mode, 6-language UI (TH, EN, VI, DE, FR, ZH), and automatic <code>WebApplication</code> + <code>FAQPage</code> JSON-LD Schema.</li></ul>",
         "changelog": "<h4>2.0.1 (2026-12-18)</h4><ul><li>Fixed cross-language post title leak and placeholder <code>Gawao Security Advisory</code> rows on the Critical CVE &amp; Patch Radar by querying NIST NVD v2.0 directly (supporting CVSS v3 &amp; v4), enforcing same-language Gawao guide links, and upgrading cache to <code>engine_ver = 3</code>.</li></ul><h4>2.0.0 (2026-12-17)</h4><ul><li>Upgraded CVE Radar to a 4-source Day-0 Exploit Detection Engine (CISA KEV, NIST NVD, Openwall oss-security + Red Hat CVSS, and GitHub Security Advisories).</li></ul><h4>1.8.0 – 1.9.0 (2026-12-17)</h4><ul><li>Added Global DNS Propagation Checker, Local PDF Toolkit, ID/PDF Watermark &amp; E-Sign Studio, and CVE Radar KPI cards + pagination.</li></ul>"
       }
+    },
+    "gawao-media-optimizer": {
+      "slug": "gawao-media-optimizer",
+      "plugin_file": "gawao-media-optimizer/gawao-media-optimizer.php",
+      "type": "plugin",
+      "dashicon": "dashicons-format-gallery",
+      "is_new": true,
+      "name": "Gawao Local WebP & Media Cleaner",
+      "tagline": "100% local PHP GD/Imagick auto-WebP & AVIF converter (unlimited quota, zero API), EXIF/GPS privacy stripper, and Unused Media Scanner with 1-click reversible Safe Quarantine.",
+      "version": "1.0.0",
+      "released_at": "2026-12-18",
+      "requires_wp": "6.0",
+      "tested_up_to": "7.2",
+      "requires_php": "7.4",
+      "author": "Gawao",
+      "author_url": "https://gawao.com",
+      "homepage": "https://github.com/BukHUM/gawao",
+      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-media-optimizer-v1.0.0/gawao-media-optimizer-v1.0.0.zip",
+      "sections": {
+        "description": "<p>Convert uploads and existing media libraries to crisp <strong>WebP &amp; AVIF</strong> 100% locally on your own server — zero monthly API quotas, automatic EXIF/GPS privacy stripping, and a deep <strong>Unused Media Scanner</strong> with a reversible Quarantine vault.</p><h4>Preview</h4><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-media-optimizer-modal.webp?v=1\" alt=\"Gawao Local WebP &amp; Media Cleaner UI\" /></p>",
+        "changelog": "<h4>1.0.0 (2026-12-18)</h4><ul><li>Initial public release as part of Gawao Suite.</li></ul>"
+      }
+    },
+    "gawao-smart-toc": {
+      "slug": "gawao-smart-toc",
+      "plugin_file": "gawao-smart-toc/gawao-smart-toc.php",
+      "type": "plugin",
+      "dashicon": "dashicons-editor-ol",
+      "is_new": true,
+      "name": "Gawao Smart TOC & Reading Progress",
+      "tagline": "Zero-jQuery (< 8 KB) inline collapsible Table of Contents, non-overlapping Floating Pill Popover Drawer with ScrollSpy, Reading Progress Bar, 9-language auto-titles, and Easy TOC migrator.",
+      "version": "1.0.0",
+      "released_at": "2026-12-18",
+      "requires_wp": "6.0",
+      "tested_up_to": "7.2",
+      "requires_php": "7.4",
+      "author": "Gawao",
+      "author_url": "https://gawao.com",
+      "homepage": "https://github.com/BukHUM/gawao",
+      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-smart-toc-v1.0.0/gawao-smart-toc-v1.0.0.zip",
+      "sections": {
+        "description": "<p>Ultra-fast, wide-screen-friendly Table of Contents and GPU Reading Progress Bar with automatic 9-language title translation (TH, EN, VI, DE, FR, ZH, ES, JA, KO), Thai/CJK/diacritic-safe anchors, and 1-click migration from Easy Table of Contents.</p><h4>Preview</h4><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-smart-toc-modal.webp?v=1\" alt=\"Gawao Smart TOC &amp; Reading Progress UI\" /></p>",
+        "changelog": "<h4>1.0.0 (2026-12-18)</h4><ul><li>Initial public release as part of Gawao Suite.</li></ul>"
+      }
+    },
+    "gawao-code-snippets": {
+      "slug": "gawao-code-snippets",
+      "plugin_file": "gawao-code-snippets/gawao-code-snippets.php",
+      "type": "plugin",
+      "dashicon": "dashicons-editor-code",
+      "is_new": true,
+      "name": "Gawao Code Snippets & Safe Header/Footer",
+      "tagline": "Manage PHP, JS, CSS & Header/Footer scripts with Auto Panic Safe-Mode fatal-error protection, 10 built-in 1-click Zero-Bloat WP Tweaks, and Code Snippets / WPCode migration.",
+      "version": "1.0.0",
+      "released_at": "2026-12-18",
+      "requires_wp": "6.0",
+      "tested_up_to": "7.2",
+      "requires_php": "7.4",
+      "author": "Gawao",
+      "author_url": "https://gawao.com",
+      "homepage": "https://github.com/BukHUM/gawao",
+      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-code-snippets-v1.0.0/gawao-code-snippets-v1.0.0.zip",
+      "sections": {
+        "description": "<p>Zero-nag, zero-cloud code snippet manager and Header/Footer script injector featuring Zend pre-save PHP syntax validation, runtime <strong>Auto Panic Safe-Mode</strong> fatal-error recovery, 10 built-in WordPress performance/security switches, and 1-click import from Code Snippets &amp; WPCode.</p><h4>Preview</h4><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-code-snippets-modal.webp?v=1\" alt=\"Gawao Code Snippets &amp; Safe Header/Footer UI\" /></p>",
+        "changelog": "<h4>1.0.0 (2026-12-18)</h4><ul><li>Initial public release as part of Gawao Suite.</li></ul>"
+      }
+    },
+    "gawao-lite-embed": {
+      "slug": "gawao-lite-embed",
+      "plugin_file": "gawao-lite-embed/gawao-lite-embed.php",
+      "type": "plugin",
+      "dashicon": "dashicons-video-alt3",
+      "is_new": true,
+      "name": "Gawao Lite Video & Embed Facade",
+      "tagline": "4.3 KB zero-cookie YouTube, Shorts & Vimeo facade saving ~820 KB JS per video, with GDPR local WebP thumbnail proxy cache, clickable chapter timestamps, and GSC VideoObject Schema control.",
+      "version": "1.0.0",
+      "released_at": "2026-12-18",
+      "requires_wp": "6.0",
+      "tested_up_to": "7.2",
+      "requires_php": "7.4",
+      "author": "Gawao",
+      "author_url": "https://gawao.com",
+      "homepage": "https://github.com/BukHUM/gawao",
+      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-lite-embed-v1.0.0/gawao-lite-embed-v1.0.0.zip",
+      "sections": {
+        "description": "<p>Boost PageSpeed Mobile scores by replacing heavy YouTube &amp; Vimeo iframes with a 4.3 KB clickable facade, local WebP thumbnail proxy (zero visitor IP leaks before click), interactive chapter jump pills, and smart Google Search Console <code>VideoObject</code> Schema control.</p><h4>Preview</h4><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-lite-embed-modal.webp?v=1\" alt=\"Gawao Lite Video &amp; Embed Facade UI\" /></p>",
+        "changelog": "<h4>1.0.0 (2026-12-18)</h4><ul><li>Initial public release as part of Gawao Suite.</li></ul>"
+      }
+    },
+    "gawao-login-shield": {
+      "slug": "gawao-login-shield",
+      "plugin_file": "gawao-login-shield/gawao-login-shield.php",
+      "type": "plugin",
+      "dashicon": "dashicons-lock",
+      "is_new": true,
+      "name": "Gawao Login Shield & 2FA",
+      "tagline": "4-in-1 zero-bloat login security: Custom Login URL, IPv4/IPv6 Brute-Force Lockout, Pure-PHP Local SVG QR TOTP 2FA + Backup Codes, Cloudflare Turnstile, and instant Telegram login alerts.",
+      "version": "1.0.0",
+      "released_at": "2026-12-18",
+      "requires_wp": "6.0",
+      "tested_up_to": "7.2",
+      "requires_php": "7.4",
+      "author": "Gawao",
+      "author_url": "https://gawao.com",
+      "homepage": "https://github.com/BukHUM/gawao",
+      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-login-shield-v1.0.0/gawao-login-shield-v1.0.0.zip",
+      "sections": {
+        "description": "<p>Replace 4 separate security plugins with one lightweight shield adding <strong>0 bytes</strong> and <strong>0 cookies</strong> to public pages: Custom Login Slug, Brute-Force IP Lockout, 100% local RFC 6238 TOTP 2FA (built-in SVG QR generator), Cloudflare Turnstile, and Telegram push alerts.</p><h4>Preview</h4><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-login-shield-modal.webp?v=1\" alt=\"Gawao Login Shield &amp; 2FA UI\" /></p>",
+        "changelog": "<h4>1.0.0 (2026-12-18)</h4><ul><li>Initial public release as part of Gawao Suite.</li></ul>"
+      }
+    },
+    "gawao-instant-search": {
+      "slug": "gawao-instant-search",
+      "plugin_file": "gawao-instant-search/gawao-instant-search.php",
+      "type": "plugin",
+      "dashicon": "dashicons-search",
+      "is_new": true,
+      "name": "Gawao Instant Search (Ctrl+K)",
+      "tagline": "Modern Ctrl+K / Cmd+K Command Palette search powered by Polylang-sharded Static JSON indexes — < 5 ms instant results with 0 MySQL queries and 0 admin-ajax hits.",
+      "version": "1.0.0",
+      "released_at": "2026-12-18",
+      "requires_wp": "6.0",
+      "tested_up_to": "7.2",
+      "requires_php": "7.4",
+      "author": "Gawao",
+      "author_url": "https://gawao.com",
+      "homepage": "https://github.com/BukHUM/gawao",
+      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-instant-search-v1.0.0/gawao-instant-search-v1.0.0.zip",
+      "sections": {
+        "description": "<p>Deliver sub-5ms Docs-style <code>Ctrl+K</code> instant search across Posts, Pages &amp; CPTs using lazy-loaded, per-language static JSON shards — zero database load even under heavy traffic spikes, diacritic-insensitive matching, and Pinned Quick Links.</p><h4>Preview</h4><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-instant-search-modal.webp?v=1\" alt=\"Gawao Instant Search Ctrl+K Command Palette\" /></p>",
+        "changelog": "<h4>1.0.0 (2026-12-18)</h4><ul><li>Initial public release as part of Gawao Suite.</li></ul>"
+      }
+    },
+    "gawao-review-box": {
+      "slug": "gawao-review-box",
+      "plugin_file": "gawao-review-box/gawao-review-box.php",
+      "type": "plugin",
+      "dashicon": "dashicons-star-filled",
+      "is_new": true,
+      "name": "Gawao Review Box & Specs Table",
+      "tagline": "Pure-CSS (0 KB JS) editorial Scorecard bars, Pros & Cons, Buy If / Skip If decision box, side-by-side Comparison Matrix, Google Review JSON-LD Schema, and Gawao Link Page /go/ tracking.",
+      "version": "1.0.0",
+      "released_at": "2026-12-18",
+      "requires_wp": "6.0",
+      "tested_up_to": "7.2",
+      "requires_php": "7.4",
+      "author": "Gawao",
+      "author_url": "https://gawao.com",
+      "homepage": "https://github.com/BukHUM/gawao",
+      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-review-box-v1.0.0/gawao-review-box-v1.0.0.zip",
+      "sections": {
+        "description": "<p>Publish authoritative product &amp; software reviews with multi-axis Scorecards, Pros/Cons, Buy If / Skip If matrices, multi-product comparison tables, Google <code>positiveNotes</code>/<code>negativeNotes</code> Review Schema, and native 1-click <code>Gawao Link Page</code> affiliate tracking.</p><h4>Preview</h4><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-review-box-modal.webp?v=1\" alt=\"Gawao Review Box &amp; Specs Table UI\" /></p>",
+        "changelog": "<h4>1.0.0 (2026-12-18)</h4><ul><li>Initial public release as part of Gawao Suite.</li></ul>"
+      }
+    },
+    "gawao-interactive-blocks": {
+      "slug": "gawao-interactive-blocks",
+      "plugin_file": "gawao-interactive-blocks/gawao-interactive-blocks.php",
+      "type": "plugin",
+      "dashicon": "dashicons-yes-alt",
+      "is_new": true,
+      "name": "Gawao Interactive FAQ, Checklist & Quiz",
+      "tagline": "3-in-1 reader engagement suite (< 9 KB, zero cookies, 100% Cloudflare CF=HIT safe): Accessible FAQ Accordion + FAQPage Schema, localStorage Checklists, and weighted Product Finder Quizzes.",
+      "version": "1.0.0",
+      "released_at": "2026-12-18",
+      "requires_wp": "6.0",
+      "tested_up_to": "7.2",
+      "requires_php": "7.4",
+      "author": "Gawao",
+      "author_url": "https://gawao.com",
+      "homepage": "https://github.com/BukHUM/gawao",
+      "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-interactive-blocks-v1.0.0/gawao-interactive-blocks-v1.0.0.zip",
+      "sections": {
+        "description": "<p>Boost time-on-page and rich snippets without breaking full-page edge caching: searchable FAQ Accordions with consolidated <code>FAQPage</code> JSON-LD, persistent tutorial Checklists saved in <code>localStorage</code>, and a visual Product/Tool Finder Quiz Studio.</p><h4>Preview</h4><p><img src=\"https://raw.githubusercontent.com/BukHUM/gawao/main/docs/images/gawao-interactive-blocks-modal.webp?v=1\" alt=\"Gawao Interactive FAQ, Checklist &amp; Quiz UI\" /></p>",
+        "changelog": "<h4>1.0.0 (2026-12-18)</h4><ul><li>Initial public release as part of Gawao Suite.</li></ul>"
+      }
     }
   },
   "core": {
     "slug": "gawao-suite-core",
     "name": "Gawao Suite Core",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "released_at": "2026-12-18",
-    "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-suite-core-v1.0.7/gawao-suite-core-v1.0.7.zip"
+    "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-suite-core-v1.0.8/gawao-suite-core-v1.0.8.zip"
   }
 }

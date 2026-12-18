@@ -7,7 +7,7 @@
  * at `plugins_loaded` priority 5, ONLY the highest semver core is loaded.
  *
  * @package Gawao_Suite
- * @version 1.0.7
+ * @version 1.0.8
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -86,4 +86,4 @@ if ( ! has_action( 'plugins_loaded', 'gawao_suite_boot_highest_core' ) ) {
 }
 
 // Register this copy automatically when required.
-gawao_suite_register_core( '1.0.7', __DIR__ );
+gawao_suite_register_core( '1.0.8', __DIR__ );
