@@ -3,7 +3,7 @@ Contributors: tonklait
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,9 @@ The theme uses icon classes that work with Font Awesome. To display icons, you c
 For code syntax highlighting in posts, you can install a plugin like "Prism Syntax Highlighter" or "Enlighter" from the WordPress plugin repository.
 
 == Changelog ==
+
+= 1.3.2 - 2026-12-18 (18 ธันวาคม 2569) =
+* Fixed PHP 8.x Warning (`Undefined array key "url"` in Rank Math `includes/modules/schema/snippets/class-author.php` on line 41) on Author Archive pages via an update-safe `rank_math/json_ld` priority-5 guard in `inc/user-profile.php` that pre-populates `$jsonld->parts['url']` before `RankMath\Schema\Author::process()` executes.
 
 = 1.3.1 - 2026-12-17 (17 ธันวาคม 2569) =
 * Added full native Spanish (`es`), Japanese (`ja`), and Korean (`ko`) frontend localization (9 languages total) across Magazine Homepage (`template-parts/home-magazine.php`), UI strings & SEO metadata packs (`inc/i18n-translations.php`), E-E-A-T Author Box (`template-parts/author-box.php`), Video Tutorial player (`inc/video-tutorial.php`), Series Learning Path (`inc/learning-path.php`), Interactive Checklists (`inc/interactive-checklist.php`), and PWA manifest (`inc/pwa.php`).

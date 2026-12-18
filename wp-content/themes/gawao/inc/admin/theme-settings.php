@@ -1369,7 +1369,7 @@ function chrysoberyl_settings_page()
                 <p class="gawao-admin-subtitle"><?php _e('ปรับแต่งโลโก้ หน้าแรก ฟุตเตอร์ การค้นหา สารบัญ และวิดเจ็ตของธีม Gawao', 'gawao'); ?></p>
             </div>
             <div class="gawao-admin-header-actions">
-                <a href="#changelog" class="gawao-version-pill" style="text-decoration:none;cursor:pointer;" title="<?php echo esc_attr(gawao_admin_t('Click to view Theme Changelog', 'คลิกเพื่อดูประวัติการอัปเดตธีม')); ?>">Gawao v<?php echo esc_html(wp_get_theme()->get('Version')); ?> &middot; <?php echo esc_html(gawao_admin_t('2026-12-17', '17 ธ.ค. 2026')); ?></a>
+                <a href="#changelog" class="gawao-version-pill" style="text-decoration:none;cursor:pointer;" title="<?php echo esc_attr(gawao_admin_t('Click to view Theme Changelog', 'คลิกเพื่อดูประวัติการอัปเดตธีม')); ?>">Gawao v<?php echo esc_html(wp_get_theme()->get('Version')); ?> &middot; <?php echo esc_html(gawao_admin_t('2026-12-18', '18 ธ.ค. 2026')); ?></a>
                 <button type="submit" form="chrysoberyl-settings-form" name="chrysoberyl_save_settings" value="1" class="button button-primary gawao-save-btn">
                     <span class="dashicons dashicons-saved" aria-hidden="true"></span>
                     <?php esc_html_e('Save Settings', 'gawao'); ?>
@@ -3437,8 +3437,18 @@ function chrysoberyl_settings_page()
                     <div style="display:flex;flex-direction:column;gap:14px;">
                         <div style="border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;padding:14px 18px;">
                             <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
-                                <span style="background:#1a73e8;color:#fff;font-weight:700;font-size:12px;padding:2px 10px;border-radius:999px;">v1.3.1 (<?php echo esc_html(gawao_admin_t('Latest', 'ล่าสุด')); ?>)</span>
-                                <strong style="color:#1e3a8a;font-size:13.5px;"><?php echo esc_html(gawao_admin_t('December 17, 2026 (2026-12-17)', '17 ธันวาคม 2026 (2026-12-17)')); ?></strong>
+                                <span style="background:#1a73e8;color:#fff;font-weight:700;font-size:12px;padding:2px 10px;border-radius:999px;">v1.3.2 (<?php echo esc_html(gawao_admin_t('Latest', 'ล่าสุด')); ?>)</span>
+                                <strong style="color:#1e3a8a;font-size:13.5px;"><?php echo esc_html(gawao_admin_t('December 18, 2026 (2026-12-18)', '18 ธันวาคม 2026 (2026-12-18)')); ?></strong>
+                            </div>
+                            <ul style="margin:0;padding-left:18px;line-height:1.7;color:#1e293b;">
+                                <li><?php echo wp_kses_post(gawao_admin_t('<strong>PHP 8.x Compatibility Guard for Rank Math Author Schema (<code>inc/user-profile.php</code>):</strong> Resolved upstream Rank Math PHP Warning (<code>Undefined array key "url"</code> in <code>seo-by-rank-math/includes/modules/schema/snippets/class-author.php:41</code>) on Author Archive pages by pre-populating <code>$jsonld-&gt;parts[\'url\']</code> via <code>rank_math/json_ld</code> at priority 5 — 100% update-safe across future Rank Math upgrades.', '<strong>แก้ PHP 8.x Warning ของ Rank Math Author Schema แบบถาวรไม่หายเมื่ออัปเดตปลั๊กอิน (<code>inc/user-profile.php</code>):</strong> ป้องกันแจ้งเตือน <code>Undefined array key "url"</code> ในไฟล์ <code>class-author.php</code> บรรทัด 41 ของ Rank Math บนหน้ารวมบทความผู้เขียน (<code>/author/...</code>) ด้วยการเติมค่า <code>$jsonld-&gt;parts[\'url\']</code> ผ่าน Hook <code>rank_math/json_ld</code> ลำดับที่ 5 ก่อน Rank Math ประมวลผล Schema')); ?></li>
+                            </ul>
+                        </div>
+
+                        <div style="border:1px solid #e2e8f0;background:#fff;border-radius:10px;padding:14px 18px;">
+                            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                                <span style="background:#e2e8f0;color:#0f172a;font-weight:700;font-size:12px;padding:2px 10px;border-radius:999px;">v1.3.1</span>
+                                <strong style="color:#334155;font-size:13.5px;"><?php echo esc_html(gawao_admin_t('December 17, 2026 (2026-12-17)', '17 ธันวาคม 2026 (2026-12-17)')); ?></strong>
                             </div>
                             <ul style="margin:0;padding-left:18px;line-height:1.7;color:#1e293b;">
                                 <li><?php echo wp_kses_post(gawao_admin_t('<strong>9-Language Frontend Expansion (Added Spanish <code>ES</code>, Japanese <code>JA</code> &amp; Korean <code>KO</code>):</strong> Full native UI translations, SEO tagline/meta packs, Magazine Homepage category mappings, E-E-A-T Author Box bios, Video Tutorial labels, Learning Path, Interactive Checklists, and PWA start paths for <code>/es/</code>, <code>/ja/</code>, and <code>/ko/</code>.', '<strong>ขยายการรองรับหน้าบ้านครบ 9 ภาษา (เพิ่มสเปน <code>ES</code>, ญี่ปุ่น <code>JA</code> และเกาหลี <code>KO</code>):</strong> เพิ่มชุดคำแปล UI หน้าบ้าน, ชุด Meta Description/Tagline SEO, หมวดหมู่หน้าแรก 6 โซน Magazine, กล่องประวัติผู้เขียน E-E-A-T, ตัวเล่นวิดีโอ, Learning Path, เช็กลิสต์ และ PWA สำหรับ <code>/es/</code>, <code>/ja/</code>, <code>/ko/</code> ครบทุกส่วน')); ?></li>

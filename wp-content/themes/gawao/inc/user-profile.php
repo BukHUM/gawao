@@ -301,6 +301,38 @@ function gawao_get_author_profile_links( $user_id ) {
 }
 
 /**
+ * Fix Rank Math upstream PHP 8.x Warning ("Undefined array key 'url' in includes/modules/schema/snippets/class-author.php on line 41"):
+ * Rank Math's JsonLD::json_ld() only calls get_parts() when is_singular() is true, leaving $jsonld->parts empty ([])
+ * on author archive requests (is_author()) when titles.disable_author_archives is set, causing class-author.php:41 to warn.
+ * Pre-populating $jsonld->parts['url'] at priority 5 (before Rank Math's add_context_data at priority 10) fixes it cleanly
+ * and survives all future Rank Math plugin updates.
+ *
+ * @param array       $data   Rank Math JSON-LD graph array.
+ * @param object|null $jsonld RankMath\Schema\JsonLD instance.
+ * @return array
+ */
+function gawao_fix_rankmath_jsonld_parts_url( $data, $jsonld = null ) {
+	if ( is_object( $jsonld ) && property_exists( $jsonld, 'parts' ) ) {
+		if ( ! is_array( $jsonld->parts ) ) {
+			$jsonld->parts = array();
+		}
+		if ( empty( $jsonld->parts['url'] ) ) {
+			if ( is_author() ) {
+				$aid                  = absint( get_queried_object_id() );
+				$jsonld->parts['url'] = $aid > 0 ? (string) get_author_posts_url( $aid ) : home_url( '/' );
+			} elseif ( is_singular() ) {
+				$pid                  = absint( get_queried_object_id() );
+				$jsonld->parts['url'] = $pid > 0 ? (string) get_permalink( $pid ) : home_url( '/' );
+			} else {
+				$jsonld->parts['url'] = home_url( '/' );
+			}
+		}
+	}
+	return $data;
+}
+add_filter( 'rank_math/json_ld', 'gawao_fix_rankmath_jsonld_parts_url', 5, 2 );
+
+/**
  * Enrich Rank Math JSON-LD Person entity `sameAs` array with the author's verified social/GitHub links.
  *
  * @param array $data Rank Math JSON-LD graph array.
