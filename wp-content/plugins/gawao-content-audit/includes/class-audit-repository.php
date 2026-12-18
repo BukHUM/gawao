@@ -22,6 +22,94 @@ class Gawao_Audit_Repository {
 	}
 
 	/**
+	 * Return slugs of all temporarily disabled / non-public Polylang languages.
+	 * Detects both Gawao's `gawao_pll_inactive_languages` option and Polylang Pro's native `$lang->active === false` flag.
+	 *
+	 * @return string[]
+	 */
+	public static function get_inactive_language_slugs() {
+		$out = array();
+		$raw = get_option( 'gawao_pll_inactive_languages', array() );
+		if ( is_array( $raw ) ) {
+			foreach ( $raw as $slug ) {
+				if ( is_string( $slug ) && '' !== $slug ) {
+					$out[] = sanitize_key( $slug );
+				}
+			}
+		}
+
+		if ( function_exists( 'PLL' ) && isset( PLL()->model ) && method_exists( PLL()->model, 'get_languages_list' ) ) {
+			$pll_langs = PLL()->model->get_languages_list();
+			if ( is_array( $pll_langs ) ) {
+				foreach ( $pll_langs as $lang_obj ) {
+					if ( is_object( $lang_obj ) && ! empty( $lang_obj->slug ) && isset( $lang_obj->active ) && ! $lang_obj->active ) {
+						$out[] = sanitize_key( (string) $lang_obj->slug );
+					}
+				}
+			}
+		}
+
+		$default_lang = function_exists( 'pll_default_language' ) ? (string) pll_default_language( 'slug' ) : '';
+		if ( '' !== $default_lang ) {
+			$out = array_diff( $out, array( $default_lang ) );
+		}
+
+		$out = apply_filters( 'gawao_audit_inactive_language_slugs', $out );
+		return array_values( array_unique( array_filter( is_array( $out ) ? $out : array() ) ) );
+	}
+
+	/**
+	 * Return `term_taxonomy_id` list for all disabled Polylang languages.
+	 *
+	 * @return int[]
+	 */
+	public static function get_inactive_language_tt_ids() {
+		if ( ! taxonomy_exists( 'language' ) ) {
+			return array();
+		}
+		$slugs  = self::get_inactive_language_slugs();
+		$tt_ids = array();
+		foreach ( $slugs as $slug ) {
+			$term = get_term_by( 'slug', $slug, 'language' );
+			if ( $term && ! is_wp_error( $term ) && ! empty( $term->term_taxonomy_id ) ) {
+				$tt_ids[] = (int) $term->term_taxonomy_id;
+			}
+		}
+		return array_values( array_unique( array_filter( $tt_ids ) ) );
+	}
+
+	/**
+	 * Build a fast primary-key anti-join SQL snippet excluding posts/pages assigned to disabled Polylang languages.
+	 *
+	 * @param string $post_alias SQL alias of `wp_posts` (default 'p').
+	 * @return string Empty string when no languages are disabled, or ` AND NOT EXISTS (...)`.
+	 */
+	private static function get_inactive_language_sql_clause( $post_alias = 'p' ) {
+		global $wpdb;
+		$tt_ids = self::get_inactive_language_tt_ids();
+		if ( empty( $tt_ids ) ) {
+			return '';
+		}
+		$in_list = implode( ',', array_map( 'intval', $tt_ids ) );
+		return " AND NOT EXISTS (SELECT 1 FROM {$wpdb->term_relationships} tr_inact WHERE tr_inact.object_id = {$post_alias}.ID AND tr_inact.term_taxonomy_id IN ({$in_list})) ";
+	}
+
+	/**
+	 * Check whether a specific post/page belongs to a disabled Polylang language.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return bool
+	 */
+	public static function is_post_in_inactive_language( $post_id ) {
+		$inactive = self::get_inactive_language_slugs();
+		if ( empty( $inactive ) || ! function_exists( 'pll_get_post_language' ) ) {
+			return false;
+		}
+		$plang = (string) pll_get_post_language( absint( $post_id ), 'slug' );
+		return '' !== $plang && in_array( $plang, $inactive, true );
+	}
+
+	/**
 	 * Create or upgrade the audit table via dbDelta.
 	 */
 	public static function create_table() {
@@ -182,6 +270,8 @@ class Gawao_Audit_Repository {
 			}
 		}
 
+		$inactive_sql = self::get_inactive_language_sql_clause( 'p' );
+
 		$base_sql = "SELECT
 			COUNT(p.ID) AS total,
 			SUM(CASE WHEN a.index_verdict = 'PASS' THEN 1 ELSE 0 END) AS indexed,
@@ -192,7 +282,7 @@ class Gawao_Audit_Repository {
 		FROM {$wpdb->posts} p
 		LEFT JOIN {$table} a ON (p.ID = a.post_id)
 		{$lang_join}
-		WHERE {$type_where} AND p.post_status = 'publish' {$lang_where}";
+		WHERE {$type_where} AND p.post_status = 'publish' {$lang_where} {$inactive_sql}";
 
 		array_unshift( $params, $cutoff );
 		$row = $wpdb->get_row( $wpdb->prepare( $base_sql, $params ), ARRAY_A );
@@ -234,9 +324,14 @@ class Gawao_Audit_Repository {
 			$type_clause = "p.post_type = 'page'";
 		}
 
-		$joins  = "LEFT JOIN {$table} a ON (p.ID = a.post_id)";
-		$where  = array( $type_clause, "p.post_status = 'publish'" );
-		$params = array();
+		$joins        = "LEFT JOIN {$table} a ON (p.ID = a.post_id)";
+		$where        = array( $type_clause, "p.post_status = 'publish'" );
+		$params       = array();
+		$inactive_tts = self::get_inactive_language_tt_ids();
+		if ( ! empty( $inactive_tts ) ) {
+			$in_list = implode( ',', array_map( 'intval', $inactive_tts ) );
+			$where[] = "NOT EXISTS (SELECT 1 FROM {$wpdb->term_relationships} tr_inact WHERE tr_inact.object_id = p.ID AND tr_inact.term_taxonomy_id IN ({$in_list}))";
+		}
 
 		if ( '' !== $lang && taxonomy_exists( 'language' ) ) {
 			$term = get_term_by( 'slug', $lang, 'language' );
@@ -340,12 +435,15 @@ class Gawao_Audit_Repository {
 		$indexed_cutoff   = wp_date( 'Y-m-d H:i:s', time() - ( $stale_days * DAY_IN_SECONDS ) );
 		$unindexed_cutoff = wp_date( 'Y-m-d H:i:s', time() - ( $unindexed_hours * HOUR_IN_SECONDS ) );
 
+		$inactive_sql = self::get_inactive_language_sql_clause( 'p' );
+
 		$sql = $wpdb->prepare(
 			"SELECT p.ID, a.inspected_at, a.index_verdict
 			FROM {$wpdb->posts} p
 			LEFT JOIN {$table} a ON (p.ID = a.post_id)
 			WHERE p.post_type IN ('post', 'page')
 			  AND p.post_status = 'publish'
+			  {$inactive_sql}
 			  AND (
 			    a.inspected_at IS NULL
 			    OR a.inspected_at < %s
@@ -369,16 +467,10 @@ class Gawao_Audit_Repository {
 		}
 
 		$eligible = array();
-		$inactive_langs = get_option( 'gawao_pll_inactive_languages', array() );
-		$inactive_langs = is_array( $inactive_langs ) ? $inactive_langs : array();
 		foreach ( $rows as $row ) {
 			$pid = (int) $row->ID;
-			// Skip posts/pages belonging to temporarily disabled Polylang languages (404 on frontend until launch)
-			if ( ! empty( $inactive_langs ) && function_exists( 'pll_get_post_language' ) ) {
-				$plang = (string) pll_get_post_language( $pid, 'slug' );
-				if ( '' !== $plang && in_array( $plang, $inactive_langs, true ) ) {
-					continue;
-				}
+			if ( self::is_post_in_inactive_language( $pid ) ) {
+				continue;
 			}
 			// Do not burn fast 24h re-inspect quota on posts intentionally marked noindex in Rank Math
 			if ( ! empty( $row->inspected_at ) && $row->inspected_at >= $indexed_cutoff ) {
@@ -411,12 +503,15 @@ class Gawao_Audit_Repository {
 		$cutoff        = wp_date( 'Y-m-d H:i:s', time() - ( $cooldown_days * DAY_IN_SECONDS ) );
 		$fetch_limit   = min( 150, max( 10, absint( $limit ) * 3 ) );
 
+		$inactive_sql = self::get_inactive_language_sql_clause( 'p' );
+
 		$sql = $wpdb->prepare(
 			"SELECT p.ID
 			FROM {$wpdb->posts} p
 			INNER JOIN {$table} a ON (p.ID = a.post_id)
 			WHERE p.post_type IN ('post', 'page')
 			  AND p.post_status = 'publish'
+			  {$inactive_sql}
 			  AND a.index_verdict IN ('NEUTRAL', 'FAIL')
 			  AND (a.index_submitted_at IS NULL OR a.index_submitted_at < %s)
 			ORDER BY (a.index_submitted_at IS NULL) DESC, p.post_date DESC
@@ -430,16 +525,11 @@ class Gawao_Audit_Repository {
 			return array();
 		}
 
-		$eligible       = array();
-		$inactive_langs = get_option( 'gawao_pll_inactive_languages', array() );
-		$inactive_langs = is_array( $inactive_langs ) ? $inactive_langs : array();
+		$eligible = array();
 		foreach ( $raw_ids as $raw_id ) {
 			$pid = (int) $raw_id;
-			if ( ! empty( $inactive_langs ) && function_exists( 'pll_get_post_language' ) ) {
-				$plang = (string) pll_get_post_language( $pid, 'slug' );
-				if ( '' !== $plang && in_array( $plang, $inactive_langs, true ) ) {
-					continue;
-				}
+			if ( self::is_post_in_inactive_language( $pid ) ) {
+				continue;
 			}
 			$robots = get_post_meta( $pid, 'rank_math_robots', true );
 			if ( is_array( $robots ) && in_array( 'noindex', $robots, true ) ) {

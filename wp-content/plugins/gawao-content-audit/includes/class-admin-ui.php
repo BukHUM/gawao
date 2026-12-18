@@ -164,6 +164,10 @@ class Gawao_Audit_Admin_UI {
 		if ( 'gawao_gsc_index' !== $column && 'gawao_gsc_traffic' !== $column ) {
 			return;
 		}
+		if ( Gawao_Audit_Repository::is_post_in_inactive_language( $post_id ) ) {
+			echo '<span class="gawao-muted">—</span>';
+			return;
+		}
 		$row = isset( self::$posts_table_cache[ $post_id ] ) ? self::$posts_table_cache[ $post_id ] : Gawao_Audit_Repository::get_row( $post_id );
 
 		if ( 'gawao_gsc_index' === $column ) {
@@ -418,7 +422,11 @@ class Gawao_Audit_Admin_UI {
 		if ( ! in_array( $type_filter, array( 'post', 'page' ), true ) ) {
 			$type_filter = '';
 		}
-		$lang    = isset( $_GET['lang_filter'] ) ? sanitize_key( $_GET['lang_filter'] ) : '';
+		$lang           = isset( $_GET['lang_filter'] ) ? sanitize_key( $_GET['lang_filter'] ) : '';
+		$inactive_langs = Gawao_Audit_Repository::get_inactive_language_slugs();
+		if ( '' !== $lang && in_array( $lang, $inactive_langs, true ) ) {
+			$lang = '';
+		}
 		$search  = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
 		$orderby = isset( $_GET['orderby'] ) ? sanitize_key( $_GET['orderby'] ) : 'date';
 		$order   = ( isset( $_GET['order'] ) && strtoupper( $_GET['order'] ) === 'ASC' ) ? 'ASC' : 'DESC';
@@ -532,7 +540,7 @@ class Gawao_Audit_Admin_UI {
 					<option value="page" <?php selected( $type_filter, 'page' ); ?>><?php echo esc_html( self::t( 'Pages Only' ) ); ?></option>
 				</select>
 				<?php if ( function_exists( 'pll_languages_list' ) ) :
-					$langs = pll_languages_list( array( 'fields' => 'slug' ) );
+					$langs = array_values( array_diff( (array) pll_languages_list( array( 'fields' => 'slug' ) ), $inactive_langs ) );
 					?>
 					<select name="lang_filter" onchange="this.form.submit()">
 						<option value=""><?php echo esc_html( self::t( 'All Languages' ) ); ?></option>

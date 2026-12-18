@@ -601,6 +601,9 @@ class Gawao_Audit_GSC_Client {
 		if ( ! $post_id || 'publish' !== get_post_status( $post_id ) ) {
 			return new WP_Error( 'invalid_post', 'Post must be published to inspect.' );
 		}
+		if ( Gawao_Audit_Repository::is_post_in_inactive_language( $post_id ) ) {
+			return new WP_Error( 'inactive_language', 'Skipped: this post belongs to a disabled Polylang language and is not public yet.' );
+		}
 
 		$daily_cap = min( 1900, max( 10, absint( get_option( 'gawao_audit_daily_quota_cap', 500 ) ) ) );
 		if ( $this->get_today_quota_used() >= $daily_cap ) {
@@ -783,6 +786,9 @@ class Gawao_Audit_GSC_Client {
 		$post_id = absint( $post_id );
 		if ( ! $post_id || 'publish' !== get_post_status( $post_id ) ) {
 			return new WP_Error( 'invalid_post', 'Only published posts can be submitted for indexing.' );
+		}
+		if ( Gawao_Audit_Repository::is_post_in_inactive_language( $post_id ) ) {
+			return new WP_Error( 'inactive_language', 'Skipped: this post belongs to a disabled Polylang language and is not public yet.' );
 		}
 
 		$robots = get_post_meta( $post_id, 'rank_math_robots', true );
