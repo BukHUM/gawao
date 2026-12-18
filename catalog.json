@@ -159,8 +159,8 @@
   "core": {
     "slug": "gawao-suite-core",
     "name": "Gawao Suite Core",
-    "version": "1.0.5",
-    "released_at": "2026-12-17",
-    "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-suite-core-v1.0.5/gawao-suite-core-v1.0.5.zip"
+    "version": "1.0.6",
+    "released_at": "2026-12-18",
+    "download_url": "https://github.com/BukHUM/gawao/releases/download/gawao-suite-core-v1.0.6/gawao-suite-core-v1.0.6.zip"
   }
 }

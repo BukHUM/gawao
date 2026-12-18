@@ -4,7 +4,7 @@
  * 1-Click GitHub Product Installer/Activator/Updater & Shared UI Shell.
  *
  * @package Gawao_Suite
- * @version 1.0.5
+ * @version 1.0.6
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,7 +15,7 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 
 	class Gawao_Suite_Core {
 
-		const VERSION       = '1.0.5';
+		const VERSION       = '1.0.6';
 		const MENU_SLUG     = 'gawao-suite';
 		const CATALOG_URL   = 'https://raw.githubusercontent.com/BukHUM/gawao/main/catalog.json';
 		const TRANSIENT_KEY = 'gawao_suite_github_catalog';
@@ -212,21 +212,31 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 			wp_register_script( 'gawao-suite-hub', '', array( 'jquery' ), self::VERSION, true );
 			wp_enqueue_script( 'gawao-suite-hub' );
 			wp_localize_script( 'gawao-suite-hub', 'GawaoSuiteHub', array(
-				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-				'nonce'   => wp_create_nonce( 'gawao_suite_nonce' ),
-				'i18n'    => array(
-					'queued'     => self::t( 'Queued...', 'รอคิว...' ),
-					'installing' => self::t( 'Installing...', 'กำลังติดตั้ง...' ),
-					'updating'   => self::t( 'Updating...', 'กำลังอัปเดต...' ),
-					'activating' => self::t( 'Activating...', 'กำลังเปิดใช้งาน...' ),
-					'activeBadge'=> self::t( 'Active', 'ใช้งานอยู่' ),
-					'instBadge'  => self::t( 'Installed', 'ติดตั้งแล้ว' ),
-					'openBtn'    => self::t( 'Open Settings', 'เปิดหน้าจัดการ' ),
-					'actBtn'     => self::t( 'Activate', 'เปิดใช้งาน' ),
-					'doneItem'   => self::t( 'Updated successfully:', 'ดำเนินการสำเร็จ:' ),
-					'allDone'    => self::t( 'All queued tasks completed!', 'อัปเดต/ติดตั้งครบทุกรายการในคิวแล้ว!' ),
-					'error'      => self::t( 'Action failed:', 'เกิดข้อผิดพลาด:' ),
-					'refreshed'  => self::t( 'Catalog refreshed!', 'อัปเดตรายการล่าสุดแล้ว!' ),
+				'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
+				'pluginsUrl' => admin_url( 'plugins.php' ),
+				'nonce'      => wp_create_nonce( 'gawao_suite_nonce' ),
+				'i18n'       => array(
+					'queued'             => self::t( 'Queued...', 'รอคิว...' ),
+					'installing'         => self::t( 'Installing...', 'กำลังติดตั้ง...' ),
+					'updating'           => self::t( 'Updating...', 'กำลังอัปเดต...' ),
+					'activating'         => self::t( 'Activating...', 'กำลังเปิดใช้งาน...' ),
+					'deactivating'       => self::t( 'Disabling...', 'กำลังปิดใช้งาน...' ),
+					'activeBadge'        => self::t( 'Active', 'ใช้งานอยู่' ),
+					'inactBadge'         => self::t( 'Inactive', 'ปิดอยู่' ),
+					'openBtn'            => self::t( 'Open Settings', 'เปิดหน้าจัดการ' ),
+					'actBtn'             => self::t( 'Activate', 'เปิดใช้งาน' ),
+					'disableBtn'         => self::t( 'Disable', 'ปิดใช้งาน' ),
+					'updBtnPrefix'       => self::t( 'Update to v', 'อัปเดตเป็น v' ),
+					'activatedDone'      => self::t( 'Plugin activated:', 'เปิดใช้งานปลั๊กอินแล้ว:' ),
+					'disabledDone'       => self::t( 'Plugin disabled:', 'ปิดใช้งานปลั๊กอินแล้ว:' ),
+					'doneItem'           => self::t( 'Updated successfully:', 'ดำเนินการสำเร็จ:' ),
+					'allDone'            => self::t( 'All queued tasks completed!', 'อัปเดต/ติดตั้งครบทุกรายการในคิวแล้ว!' ),
+					'error'              => self::t( 'Action failed:', 'เกิดข้อผิดพลาด:' ),
+					'refreshed'          => self::t( 'Catalog refreshed!', 'อัปเดตรายการล่าสุดแล้ว!' ),
+					'confirmLastDisable' => self::t(
+						'This is the last active Gawao plugin on your site. Disabling it will hide the Gawao Suite menu until you re-activate a Gawao plugin on the WordPress Plugins page. Continue?',
+						'นี่คือปลั๊กอิน Gawao ตัวสุดท้ายที่เปิดใช้งานอยู่บนเว็บ การปิดใช้งานจะซ่อนเมนู Gawao Suite ชั่วคราว (สามารถไปเปิดใหม่ได้ที่หน้า Plugins ของ WordPress) ต้องการปิดใช้งานต่อหรือไม่?'
+					),
 				),
 			) );
 			wp_add_inline_script( 'gawao-suite-hub', self::get_hub_js() );
@@ -285,6 +295,7 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 				$active    = $installed && ( get_stylesheet() === $slug || get_template() === $slug );
 				$local_ver = $installed ? (string) $theme->get( 'Version' ) : '';
 				$has_upd   = $installed && version_compare( $remote_ver, $local_ver, '>' );
+				$menu_slug = '';
 				$open_url  = $active ? admin_url( 'themes.php?page=chrysoberyl-settings' ) : admin_url( 'themes.php' );
 			} else {
 				$pfile             = ! empty( $item['plugin_file'] ) ? $item['plugin_file'] : ( $slug . '/' . $slug . '.php' );
@@ -300,12 +311,14 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 			}
 
 			return array(
-				'installed'  => $installed,
-				'active'     => $active,
-				'local_ver'  => $local_ver,
-				'remote_ver' => $remote_ver,
-				'has_update' => $has_upd,
-				'open_url'   => $open_url,
+				'installed'    => $installed,
+				'active'       => $active,
+				'local_ver'    => $local_ver,
+				'remote_ver'   => $remote_ver,
+				'has_update'   => $has_upd,
+				'menu_slug'    => $menu_slug,
+				'open_url'     => $open_url,
+				'download_url' => ! empty( $item['download_url'] ) ? (string) $item['download_url'] : '',
 			);
 		}
 
@@ -415,7 +428,7 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 							$type = ! empty( $item['type'] ) ? $item['type'] : 'plugin';
 							$icon = ! empty( $item['dashicon'] ) ? $item['dashicon'] : ( 'theme' === $type ? 'dashicons-admin-appearance' : 'dashicons-admin-plugins' );
 							?>
-							<div class="gawao-hub-card <?php echo $st['active'] ? 'is-active' : ''; ?>" data-card-slug="<?php echo esc_attr( $slug ); ?>" data-was-active="<?php echo $st['active'] ? '1' : '0'; ?>" data-had-update="<?php echo $st['has_update'] ? '1' : '0'; ?>">
+							<div class="gawao-hub-card <?php echo $st['active'] ? 'is-active' : ''; ?>" data-card-slug="<?php echo esc_attr( $slug ); ?>" data-card-type="<?php echo esc_attr( $type ); ?>" data-menu-slug="<?php echo esc_attr( $st['menu_slug'] ); ?>" data-was-active="<?php echo $st['active'] ? '1' : '0'; ?>" data-had-update="<?php echo $st['has_update'] ? '1' : '0'; ?>">
 								<div class="gawao-hub-card-top">
 									<div class="gawao-hub-card-icon <?php echo 'theme' === $type ? 'is-theme' : 'is-plugin'; ?>">
 										<span class="dashicons <?php echo esc_attr( $icon ); ?>"></span>
@@ -430,7 +443,7 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 										<?php elseif ( $st['active'] ) : ?>
 											<span class="gawao-badge is-active"><?php echo esc_html( self::t( 'Active', 'ใช้งานอยู่' ) . ' · v' . $st['local_ver'] ); ?></span>
 										<?php elseif ( $st['installed'] ) : ?>
-											<span class="gawao-badge is-inactive"><?php echo esc_html( self::t( 'Installed', 'ติดตั้งแล้ว' ) . ' · v' . $st['local_ver'] ); ?></span>
+											<span class="gawao-badge is-inactive"><?php echo esc_html( self::t( 'Inactive', 'ปิดอยู่' ) . ' · v' . $st['local_ver'] ); ?></span>
 										<?php else : ?>
 											<span class="gawao-badge is-avail"><?php echo esc_html( 'v' . $st['remote_ver'] ); ?></span>
 										<?php endif; ?>
@@ -446,13 +459,15 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 											<span class="dashicons dashicons-update"></span>
 											<?php echo esc_html( self::t( 'Update to v', 'อัปเดตเป็น v' ) . $st['remote_ver'] ); ?>
 										</button>
-									<?php elseif ( ! $st['installed'] ) : ?>
+									<?php endif; ?>
+
+									<?php if ( ! $st['installed'] ) : ?>
 										<button type="button" class="button button-primary gawao-hub-act" data-action="install" data-slug="<?php echo esc_attr( $slug ); ?>">
 											<span class="dashicons dashicons-download"></span>
 											<?php echo 'theme' === $type ? esc_html( self::t( 'Install Theme', 'ติดตั้งธีม' ) ) : esc_html( self::t( 'Install & Activate', 'ติดตั้งและเปิดใช้งาน' ) ); ?>
 										</button>
 									<?php elseif ( ! $st['active'] ) : ?>
-										<button type="button" class="button button-primary gawao-hub-act" data-action="activate" data-slug="<?php echo esc_attr( $slug ); ?>">
+										<button type="button" class="button <?php echo $st['has_update'] ? 'gawao-hub-btn' : 'button-primary'; ?> gawao-hub-act" data-action="activate" data-slug="<?php echo esc_attr( $slug ); ?>">
 											<span class="dashicons dashicons-yes-alt"></span>
 											<?php echo esc_html( self::t( 'Activate', 'เปิดใช้งาน' ) ); ?>
 										</button>
@@ -463,6 +478,12 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 											<span class="dashicons dashicons-admin-generic"></span>
 											<?php echo esc_html( self::t( 'Open Settings', 'เปิดหน้าจัดการ' ) ); ?>
 										</a>
+										<?php if ( 'plugin' === $type ) : ?>
+											<button type="button" class="button gawao-hub-btn gawao-hub-disable gawao-hub-act" data-action="deactivate" data-slug="<?php echo esc_attr( $slug ); ?>">
+												<span class="dashicons dashicons-controls-pause"></span>
+												<?php echo esc_html( self::t( 'Disable', 'ปิดใช้งาน' ) ); ?>
+											</button>
+										<?php endif; ?>
 									<?php elseif ( ! empty( $item['download_url'] ) ) : ?>
 										<a href="<?php echo esc_url( $item['download_url'] ); ?>" class="button gawao-hub-btn" target="_blank" rel="noopener">
 											<span class="dashicons dashicons-media-archive"></span> ZIP
@@ -562,13 +583,12 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 					) );
 				}
 			} else {
-				if ( ! current_user_can( 'install_plugins' ) ) {
-					wp_send_json_error( array( 'message' => 'Insufficient permissions to manage plugins.' ) );
-				}
-
 				$pfile = ! empty( $item['plugin_file'] ) ? $item['plugin_file'] : ( $slug . '/' . $slug . '.php' );
 
 				if ( 'install' === $do || 'update' === $do ) {
+					if ( ! current_user_can( 'install_plugins' ) ) {
+						wp_send_json_error( array( 'message' => 'Insufficient permissions to install or update plugins.' ) );
+					}
 					if ( empty( $pkg ) ) {
 						wp_send_json_error( array( 'message' => 'Missing plugin package URL.' ) );
 					}
@@ -604,12 +624,39 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 					if ( is_wp_error( $act ) ) {
 						wp_send_json_error( array( 'message' => $act->get_error_message() ) );
 					}
+					wp_clean_plugins_cache( false );
 					wp_send_json_success( array(
 						'message' => 'Plugin activated.',
 						'slug'    => $slug,
 						'type'    => $type,
 						'name'    => ! empty( $item['name'] ) ? $item['name'] : $slug,
 						'status'  => self::get_product_status( $slug, $item ),
+					) );
+				} elseif ( 'deactivate' === $do ) {
+					if ( ! current_user_can( 'activate_plugins' ) ) {
+						wp_send_json_error( array( 'message' => 'Cannot deactivate plugins.' ) );
+					}
+					if ( is_plugin_active( $pfile ) ) {
+						deactivate_plugins( $pfile, false, false );
+					}
+					wp_clean_plugins_cache( false );
+
+					$remaining_suite_plugins = 0;
+					$active_plugins          = (array) get_option( 'active_plugins', array() );
+					foreach ( $active_plugins as $ap ) {
+						$ap_dir = dirname( WP_PLUGIN_DIR . '/' . $ap );
+						if ( file_exists( $ap_dir . '/includes/gawao-suite/gawao-suite-loader.php' ) ) {
+							$remaining_suite_plugins++;
+						}
+					}
+
+					wp_send_json_success( array(
+						'message'                 => 'Plugin deactivated.',
+						'slug'                    => $slug,
+						'type'                    => $type,
+						'name'                    => ! empty( $item['name'] ) ? $item['name'] : $slug,
+						'status'                  => self::get_product_status( $slug, $item ),
+						'remaining_suite_plugins' => $remaining_suite_plugins,
 					) );
 				}
 			}
@@ -766,6 +813,8 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 			.gawao-hub-card-title { margin: 0 0 6px !important; font-size: 17px; font-weight: 700; color: #0f172a; }
 			.gawao-hub-card-desc { margin: 0 0 18px; font-size: 13.5px; line-height: 1.55; color: #475569; flex: 1; }
 			.gawao-hub-card-foot { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px; border-top: 1px solid #f1f5f9; }
+			.wp-core-ui .gawao-hub-wrap .button.gawao-hub-disable { color: #64748b; border-color: #cbd5e1; background: #fff; transition: color .15s ease, border-color .15s ease, background .15s ease; }
+			.wp-core-ui .gawao-hub-wrap .button.gawao-hub-disable:hover, .wp-core-ui .gawao-hub-wrap .button.gawao-hub-disable:focus { color: #dc2626; border-color: #fca5a5; background: #fef2f2; box-shadow: none; }
 			.gawao-hub-footer { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 16px; font-size: 12.5px; color: #64748b; }
 			.gawao-hub-footer a { color: #1a73e8; text-decoration: none; }
 			.gawao-hub-footer a:hover { text-decoration: underline; }
@@ -808,7 +857,12 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 						$card.attr("data-was-active", "1");
 						var curAct = parseInt($("#gawao-stat-active").text(), 10) || 0;
 						$("#gawao-stat-active").text(curAct + 1);
+					} else if (wasActive && !st.active) {
+						$card.attr("data-was-active", "0");
+						var decAct = Math.max(0, (parseInt($("#gawao-stat-active").text(), 10) || 0) - 1);
+						$("#gawao-stat-active").text(decAct);
 					}
+
 					if (hadUpdate && !st.has_update) {
 						$card.attr("data-had-update", "0");
 						var curUpd = Math.max(0, (parseInt($("#gawao-stat-updates").text(), 10) || 0) - 1);
@@ -822,12 +876,24 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 						}
 					}
 
-					// Dynamically append submenu link if newly installed & activated plugin
-					if (st.active && data.type === "plugin" && st.open_url) {
-						var $sub = $("#toplevel_page_gawao-suite ul.wp-submenu");
-						if ($sub.length && !$sub.find("a[href*=\"page=" + data.slug + "\"]").length) {
-							var shortName = (data.name || data.slug).replace(/^Gawao\s+(SEO\s+)?/i, "");
-							$sub.append("<li><a href=\"" + escHtml(st.open_url) + "\">" + escHtml(shortName) + "</a></li>");
+					// Dynamically sync sidebar submenu links for activated / deactivated plugins
+					if (data.type === "plugin") {
+						var $sub  = $("#toplevel_page_gawao-suite ul.wp-submenu");
+						var mSlug = st.menu_slug || $card.attr("data-menu-slug") || data.slug;
+						if ($sub.length) {
+							if (st.active && st.open_url) {
+								if (!$sub.find("a[href*=\"page=" + mSlug + "\"]").length) {
+									var shortName = (data.name || data.slug).replace(/^Gawao\s+(SEO\s+)?/i, "");
+									$sub.append("<li><a href=\"" + escHtml(st.open_url) + "\">" + escHtml(shortName) + "</a></li>");
+								}
+							} else if (!st.active) {
+								$sub.find("a[href*=\"page=" + mSlug + "\"]").closest("li").remove();
+								if (data.slug === "gawao-link-page") {
+									$sub.find("a[href*=\"post_type=gawao_link\"]").closest("li").remove();
+								} else if (data.slug === "gawao-timeline") {
+									$sub.find("a[href*=\"post_type=gawao_timeline\"]").closest("li").remove();
+								}
+							}
 						}
 					}
 				}
@@ -837,20 +903,34 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 					var $badges = $card.find(".gawao-hub-badges");
 					var $foot   = $card.find(".gawao-hub-card-foot");
 
+					$card.toggleClass("is-active", !!st.active);
 					$badges.find(".is-new, .is-update, .is-active, .is-inactive, .is-avail").remove();
-					if (st.active) {
-						$card.addClass("is-active");
+					if (st.has_update) {
+						$badges.append("<span class=\"gawao-badge is-update\">" + escHtml("v" + st.local_ver + " → v" + st.remote_ver) + "</span>");
+					} else if (st.active) {
 						$badges.append("<span class=\"gawao-badge is-new\">&#10003; " + escHtml(GawaoSuiteHub.i18n.activeBadge + " · v" + st.local_ver) + "</span>");
 					} else if (st.installed) {
-						$badges.append("<span class=\"gawao-badge is-inactive\">" + escHtml(GawaoSuiteHub.i18n.instBadge + " · v" + st.local_ver) + "</span>");
+						$badges.append("<span class=\"gawao-badge is-inactive\">" + escHtml(GawaoSuiteHub.i18n.inactBadge + " · v" + st.local_ver) + "</span>");
 					}
 
 					$foot.empty();
-					if (st.installed && !st.active) {
-						$foot.append("<button type=\"button\" class=\"button button-primary gawao-hub-act\" data-action=\"activate\" data-slug=\"" + escHtml(data.slug) + "\"><span class=\"dashicons dashicons-yes-alt\"></span> " + escHtml(GawaoSuiteHub.i18n.actBtn) + "</button>");
+					if (st.has_update) {
+						$foot.append("<button type=\"button\" class=\"button button-primary gawao-hub-act\" data-action=\"update\" data-slug=\"" + escHtml(data.slug) + "\"><span class=\"dashicons dashicons-update\"></span> " + escHtml(GawaoSuiteHub.i18n.updBtnPrefix + st.remote_ver) + "</button>");
 					}
-					if (st.active && st.open_url) {
-						$foot.append("<a href=\"" + escHtml(st.open_url) + "\" class=\"button gawao-hub-btn\"><span class=\"dashicons dashicons-admin-generic\"></span> " + escHtml(GawaoSuiteHub.i18n.openBtn) + "</a>");
+					if (st.installed && !st.active) {
+						var actCls = st.has_update ? "button gawao-hub-btn gawao-hub-act" : "button button-primary gawao-hub-act";
+						$foot.append("<button type=\"button\" class=\"" + actCls + "\" data-action=\"activate\" data-slug=\"" + escHtml(data.slug) + "\"><span class=\"dashicons dashicons-yes-alt\"></span> " + escHtml(GawaoSuiteHub.i18n.actBtn) + "</button>");
+						if (st.download_url) {
+							$foot.append("<a href=\"" + escHtml(st.download_url) + "\" class=\"button gawao-hub-btn\" target=\"_blank\" rel=\"noopener\"><span class=\"dashicons dashicons-media-archive\"></span> ZIP</a>");
+						}
+					}
+					if (st.active) {
+						if (st.open_url) {
+							$foot.append("<a href=\"" + escHtml(st.open_url) + "\" class=\"button gawao-hub-btn\"><span class=\"dashicons dashicons-admin-generic\"></span> " + escHtml(GawaoSuiteHub.i18n.openBtn) + "</a>");
+						}
+						if (data.type === "plugin") {
+							$foot.append("<button type=\"button\" class=\"button gawao-hub-btn gawao-hub-disable gawao-hub-act\" data-action=\"deactivate\" data-slug=\"" + escHtml(data.slug) + "\"><span class=\"dashicons dashicons-controls-pause\"></span> " + escHtml(GawaoSuiteHub.i18n.disableBtn) + "</button>");
+						}
 					}
 				}
 
@@ -865,7 +945,14 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 					var job   = queue.shift();
 					var $b    = job.$btn;
 					var $card = $b.closest(".gawao-hub-card");
-					var verb  = job.act === "install" ? GawaoSuiteHub.i18n.installing : (job.act === "activate" ? GawaoSuiteHub.i18n.activating : GawaoSuiteHub.i18n.updating);
+					var verb  = GawaoSuiteHub.i18n.updating;
+					if (job.act === "install") {
+						verb = GawaoSuiteHub.i18n.installing;
+					} else if (job.act === "activate") {
+						verb = GawaoSuiteHub.i18n.activating;
+					} else if (job.act === "deactivate") {
+						verb = GawaoSuiteHub.i18n.deactivating;
+					}
 
 					setBtnLabel($b, "dashicons-update gawao-spin", verb);
 
@@ -876,6 +963,10 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 						slug: job.slug
 					}).done(function(res){
 						if (res && res.success && res.data) {
+							if (job.act === "deactivate" && typeof res.data.remaining_suite_plugins !== "undefined" && parseInt(res.data.remaining_suite_plugins, 10) === 0) {
+								window.location.href = GawaoSuiteHub.pluginsUrl;
+								return;
+							}
 							if (res.data.type === "core") {
 								$("#gawao-core-ver-pill").attr("class", "gawao-badge is-new").html("&#10003; Core v" + escHtml(res.data.core_version));
 								$b.fadeOut(150, function(){ $(this).remove(); });
@@ -892,7 +983,11 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 								updateCountersAndSidebar(res.data);
 								updateCardInPlace($card, res.data);
 							}
-							if (queue.length === 0) {
+							if (job.act === "deactivate") {
+								showToast(GawaoSuiteHub.i18n.disabledDone + " " + (res.data.name || job.slug), true);
+							} else if (job.act === "activate") {
+								showToast(GawaoSuiteHub.i18n.activatedDone + " " + (res.data.name || job.slug), true);
+							} else if (queue.length === 0) {
 								showToast(GawaoSuiteHub.i18n.allDone, true);
 							} else {
 								showToast(GawaoSuiteHub.i18n.doneItem + " " + (res.data.name || job.slug), true);
@@ -914,8 +1009,14 @@ if ( ! class_exists( 'Gawao_Suite_Core' ) ) {
 					if (!$b.length || $b.attr("data-queued") === "1") {
 						return;
 					}
+					var act = $b.data("action");
+					if (act === "deactivate") {
+						var activePlugins = $(".gawao-hub-card[data-card-type=\"plugin\"][data-was-active=\"1\"]").length;
+						if (activePlugins <= 1 && !window.confirm(GawaoSuiteHub.i18n.confirmLastDisable)) {
+							return;
+						}
+					}
 					var origHtml = $b.html();
-					var act      = $b.data("action");
 					var slug     = $b.data("slug");
 					$b.attr("data-queued", "1").prop("disabled", true);
 					setBtnLabel($b, "dashicons-clock", GawaoSuiteHub.i18n.queued);
