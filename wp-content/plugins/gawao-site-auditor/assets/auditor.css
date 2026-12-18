@@ -34,6 +34,18 @@
 	align-items: center;
 	gap: 10px;
 }
+.gawao-sa-ver-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 9px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: #1d4ed8;
+	background: #eff6ff;
+	border: 1px solid #bfdbfe;
+}
 .gawao-sa-sub { margin: 4px 0 0; font-size: 13px; color: #64748b; }
 .gawao-sa-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .wp-core-ui .gawao-sa-actions .button,

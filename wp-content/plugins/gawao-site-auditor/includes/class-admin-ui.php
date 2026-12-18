@@ -170,6 +170,7 @@ class Gawao_Auditor_Admin_UI {
 					<h1>
 						<span class="dashicons dashicons-shield-alt" style="color:#1a73e8;font-size:24px;width:24px;height:24px;"></span>
 						<?php echo esc_html( self::t( 'Gawao Site Auditor', 'Gawao Site Auditor — ตรวจสอบสุขภาพเว็บครบวงจร' ) ); ?>
+						<span class="gawao-sa-ver-pill">v<?php echo esc_html( GAWAO_AUDITOR_VERSION ); ?></span>
 					</h1>
 					<p class="gawao-sa-sub">
 						<?php echo esc_html( self::t( 'Performance, Cloudflare Cache, DB Autoload, Security Hardening, Source Code Static Scan, Technical SEO & Auto-Alerts', 'สแกนความเร็ว, Cloudflare Cache, DB Autoload, ความปลอดภัย, Source Code, SEO และแจ้งเตือนอัตโนมัติ' ) ); ?>
