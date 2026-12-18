@@ -1,4 +1,4 @@
-# Gawao — 高效能輕量級 WordPress 佈景主題與 13 款免費外掛套件
+# Gawao — 高效能輕量級 WordPress 佈景主題與 15 款免費外掛套件
 
 [![License: GPL v2+](https://img.shields.io/badge/License-GPLv2%2B-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
 [![WordPress 6.0+](https://img.shields.io/badge/WordPress-6.0%2B-21759b.svg)](https://wordpress.org/)
@@ -7,19 +7,19 @@
 
 **Languages:** [English](../README.md) · [ไทย](README.th.md) · [Tiếng Việt](README.vi.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **中文** · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-由 **[gawao.com](https://gawao.com/zh/)** 開發維護的 **Gawao WordPress Suite** 官方開源儲存庫 — 包含 **1 款多語系佈景主題 + 13 款零臃腫外掛**，內建統一的 **Gawao Suite Dashboard**（只需安裝任一外掛，即可於 `wp-admin` 後台一鍵安裝與自動更新全套工具）。
+由 **[gawao.com](https://gawao.com/zh/)** 開發維護的 **Gawao WordPress Suite** 官方開源儲存庫 — 包含 **1 款多語系佈景主題 + 15 款零臃腫外掛**，內建統一的 **Gawao Suite Dashboard**（只需安裝任一外掛，即可於 `wp-admin` 後台一鍵安裝與自動更新全套工具）。
 
-> 🚀 **線上實機展示：** **[https://gawao.com/zh/](https://gawao.com/zh/)** 實際採用本儲存庫之 **Gawao Theme (`v1.3.1`)** 與全系列外掛運作。
+> 🚀 **線上實機展示：** **[https://gawao.com/zh/](https://gawao.com/zh/)** 實際採用本儲存庫之 **Gawao Theme (`v1.3.2`)** 與全系列外掛運作。
 
 ---
 
-## 套件內含全部 14 款產品（100% 免費開源 · GPLv2+）
+## 套件內含全部 16 款產品（100% 免費開源 · GPLv2+）
 
 | 產品名稱 | 類型 | 版本 | 核心特色 | 教學與展示 | 下載 |
 |---|---|---|---|---|---|
-| **[Gawao](../wp-content/themes/gawao/)** | 佈景主題 | `1.3.1` | 9-language tech news & learning hub theme: 6-zone Magazine homepage (`1440px`), Lite YouTube player, Smart Floating TOC, Learning Path tracker, PWA, Dark Mode & Polylang | [Live Demo](https://gawao.com/zh/) · [Guide](https://gawao.com/zh/free-tools-zh/) | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-v1.3.1/gawao-v1.3.1.zip) |
+| **[Gawao](../wp-content/themes/gawao/)** | 佈景主題 | `1.3.2` | 9-language tech news & learning hub theme: 6-zone Magazine homepage (`1440px`), Lite YouTube player, Smart Floating TOC, Learning Path tracker, PWA, Dark Mode & Polylang | [Live Demo](https://gawao.com/zh/) · [Guide](https://gawao.com/zh/free-tools-zh/) | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-v1.3.2/gawao-v1.3.2.zip) |
 | **[Gawao SEO Content Audit](../wp-content/plugins/gawao-content-audit/)** | 外掛 | `1.4.4` | Google Search Console index status & 28-day traffic across Posts & Pages, Smart 24h Re-inspect, Zombie URL detector, Google Indexing API batch submit & Gemini AI advisor | [Guide](https://gawao.com/zh/free-tools-zh/) | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.4.4/gawao-content-audit-v1.4.4.zip) |
-| **[Gawao Site Auditor](../wp-content/plugins/gawao-site-auditor/)** | 外掛 | `1.1.5` | 4-pillar site health audit: live Cloudflare Cache & TTFB probes, PageSpeed Insights, DB Autoload/Revisions cleanup, `6/6` Security Headers, Core Checksums, Error Log clear & Telegram alerts | [Guide](https://gawao.com/zh/free-tools-zh/) | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.1.5/gawao-site-auditor-v1.1.5.zip) |
+| **[Gawao Site Auditor](../wp-content/plugins/gawao-site-auditor/)** | 外掛 | `1.1.6` | 4-pillar site health audit: live Cloudflare Cache & TTFB probes, PageSpeed Insights, DB Autoload/Revisions cleanup, `6/6` Security Headers, Core Checksums, Error Log clear & Telegram alerts | [Guide](https://gawao.com/zh/free-tools-zh/) | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.1.6/gawao-site-auditor-v1.1.6.zip) |
 | **[Gawao User Avatar](../wp-content/plugins/gawao-user-avatar/)** | 外掛 | `1.0.1` | Zero-CDN local WebP user avatars, Vanilla JS drag-and-zoom square cropper, 1-click Gravatar GDPR disabler, Thai/CJK/Latin SVG initials & One User Avatar importer | [Free Tools Hub](https://gawao.com/zh/free-tools-zh/) | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-user-avatar-v1.0.1/gawao-user-avatar-v1.0.1.zip) |
 | **[Gawao Link Page](../wp-content/plugins/gawao-link-page/)** | 外掛 | `1.0.3` | 3-in-1 Visual WebP Resource Directory, `[gawao_bio]` Link-in-Bio Hub, and cookie-free `/go/<slug>` Click Analytics with async URL metadata auto-fetch & WP Links Page importer | [Free Tools Hub](https://gawao.com/zh/free-tools-zh/) | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-link-page-v1.0.3/gawao-link-page-v1.0.3.zip) |
 | **[Gawao Timeline](../wp-content/plugins/gawao-timeline/)** | 外掛 | `1.0.2` | Zero-bloat (`< 15 KB`) Vertical, Compact & Horizontal Roadmaps, unlimited groups, dynamic blog post mode (`source="posts"`), Gutenberg block, `ItemList` Schema & Cool Timeline importer | [Free Tools Hub](https://gawao.com/zh/free-tools-zh/) | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-timeline-v1.0.2/gawao-timeline-v1.0.2.zip) |
@@ -32,6 +32,7 @@
 | **[Gawao Instant Search (Ctrl+K)](../wp-content/plugins/gawao-instant-search/)** | 外掛 | `1.0.0` | Docs-style `Ctrl+K` / `Cmd+K` Command Palette search powered by Polylang-sharded Static JSON indexes — `< 5 ms` instant results with `0` MySQL queries and `0` `admin-ajax` hits | [Free Tools Hub](https://gawao.com/zh/free-tools-zh/) | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-instant-search-v1.0.0/gawao-instant-search-v1.0.0.zip) |
 | **[Gawao Review Box & Specs Table](../wp-content/plugins/gawao-review-box/)** | 外掛 | `1.0.0` | Pure-CSS (`0 KB` JS) multi-axis Scorecard bars, Pros & Cons, Buy If / Skip If decision box, multi-product Comparison Matrix, Google Pros/Cons `Review` Schema & `Gawao Link Page` `/go/` picker | [Free Tools Hub](https://gawao.com/zh/free-tools-zh/) | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-review-box-v1.0.0/gawao-review-box-v1.0.0.zip) |
 | **[Gawao Interactive FAQ, Checklist & Quiz](../wp-content/plugins/gawao-interactive-blocks/)** | 外掛 | `1.0.0` | 3-in-1 engagement blocks (`8.86 KB`, zero cookies, `100% CF=HIT` safe): searchable FAQ Accordion + `FAQPage` JSON-LD, `localStorage` tutorial Checklists & Visual Product Finder Quiz Studio | [Free Tools Hub](https://gawao.com/zh/free-tools-zh/) | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-interactive-blocks-v1.0.0/gawao-interactive-blocks-v1.0.0.zip) |
+| **[Gawao Cookie Consent (GDPR & PDPA)](../wp-content/plugins/gawao-cookie-consent/)** | 外掛 | `1.0.0` | 100% self-hosted Thailand PDPA, EU/UK GDPR, CCPA/GPC & Google Consent Mode v2 (all 7 signals): Prior-consent Script/Iframe Blocker, 1-Click Cookie Scanner, Zero-PII Consent Audit Log (CSV), 7-Right DSAR Portal & 9-language copy (`0` guest cookies) | [Free Tools Hub](https://gawao.com/zh/free-tools-zh/) | [下載 ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-cookie-consent-v1.0.0/gawao-cookie-consent-v1.0.0.zip) |
 
 > **小提示：** 請從上方表格或 **[GitHub Releases](https://github.com/BukHUM/gawao/releases)** 下載 `.zip` 安裝包，啟用任一外掛後即可於 **Gawao Suite → Suite Dashboard** 一鍵安裝其餘外掛！
 
@@ -42,8 +43,8 @@
 ### 1. Gawao WordPress Theme — 6-Zone Magazine Layout (Light & Dark Mode)
 ![1. Gawao WordPress Theme — 6-Zone Magazine Layout (Light & Dark Mode)](screenshots/gawao-theme-light-dark.webp)
 
-### 2. Gawao Suite Dashboard — Unified 14-Product Hub & 1-Click Queue Updater
-![2. Gawao Suite Dashboard — Unified 14-Product Hub & 1-Click Queue Updater](screenshots/gawao-suite-dashboard-zh.webp)
+### 2. Gawao Suite Dashboard — Unified 16-Product Hub & 1-Click Queue Updater
+![2. Gawao Suite Dashboard — Unified 16-Product Hub & 1-Click Queue Updater](screenshots/gawao-suite-dashboard-zh.webp)
 
 ### 3. Gawao SEO Content Audit — Google Index Status, Zombie URLs & 28-Day GSC Traffic
 ![3. Gawao SEO Content Audit — Google Index Status, Zombie URLs & 28-Day GSC Traffic](screenshots/gawao-content-audit-zh.webp)
@@ -86,6 +87,9 @@
 ### 15. Gawao Interactive FAQ, Checklist & Quiz — `FAQPage` Schema, `localStorage` Checklists & Quiz Studio
 ![15. Gawao Interactive FAQ, Checklist & Quiz — `FAQPage` Schema, `localStorage` Checklists & Quiz Studio](screenshots/gawao-interactive-blocks-zh.webp)
 
+### 16. Gawao Cookie Consent (GDPR & PDPA) — Google Consent Mode v2, Prior-Consent Script Blocker, CSV Audit Log & DSAR Portal
+![16. Gawao Cookie Consent (GDPR & PDPA) — Google Consent Mode v2, Prior-Consent Script Blocker, CSV Audit Log & DSAR Portal](screenshots/gawao-cookie-consent-zh.webp)
+
 ---
 
 ## 資料隱私與極致效能（100% 自架、零追蹤 Zero Telemetry）
@@ -98,7 +102,7 @@
 ## 安裝方式與自動更新
 
 1. 從 **[GitHub Releases](https://github.com/BukHUM/gawao/releases)** 下載 `.zip` 並於 WordPress 後台上傳啟用。
-2. 開啟 **Gawao Suite → Suite Dashboard** 一鍵安裝或佇列更新全部 14 款產品。
+2. 開啟 **Gawao Suite → Suite Dashboard** 一鍵安裝或佇列更新全部 16 款產品。
 3. 透過 [`catalog.json`](../catalog.json) 支援 WordPress 原生後台更新通知。
 
 ---

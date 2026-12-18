@@ -9,7 +9,7 @@
 #>
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet("gawao-suite-core", "gawao", "gawao-content-audit", "gawao-site-auditor", "gawao-web-tools", "gawao-user-avatar", "gawao-link-page", "gawao-timeline", "gawao-media-optimizer", "gawao-smart-toc", "gawao-code-snippets", "gawao-lite-embed", "gawao-login-shield", "gawao-instant-search", "gawao-review-box", "gawao-interactive-blocks", "all")]
+    [ValidateSet("gawao-suite-core", "gawao", "gawao-content-audit", "gawao-site-auditor", "gawao-web-tools", "gawao-user-avatar", "gawao-link-page", "gawao-timeline", "gawao-media-optimizer", "gawao-smart-toc", "gawao-code-snippets", "gawao-lite-embed", "gawao-login-shield", "gawao-instant-search", "gawao-review-box", "gawao-interactive-blocks", "gawao-cookie-consent", "all")]
     [string]$Product,
 
     [switch]$Publish,
@@ -105,6 +105,11 @@ $ProductMap = @{
         Type       = "plugin"
         SourceDir  = Join-Path $RepoRoot "wp-content\plugins\gawao-interactive-blocks"
         HeaderFile = "gawao-interactive-blocks.php"
+    }
+    "gawao-cookie-consent" = @{
+        Type       = "plugin"
+        SourceDir  = Join-Path $RepoRoot "wp-content\plugins\gawao-cookie-consent"
+        HeaderFile = "gawao-cookie-consent.php"
     }
 }
 
@@ -205,7 +210,7 @@ function Build-ProductZip {
     }
 }
 
-$targets = if ($Product -eq "all") { @("gawao-suite-core", "gawao", "gawao-content-audit", "gawao-site-auditor", "gawao-web-tools", "gawao-user-avatar", "gawao-link-page", "gawao-timeline", "gawao-media-optimizer", "gawao-smart-toc", "gawao-code-snippets", "gawao-lite-embed", "gawao-login-shield", "gawao-instant-search", "gawao-review-box", "gawao-interactive-blocks") } else { @($Product) }
+$targets = if ($Product -eq "all") { @("gawao-suite-core", "gawao", "gawao-content-audit", "gawao-site-auditor", "gawao-web-tools", "gawao-user-avatar", "gawao-link-page", "gawao-timeline", "gawao-media-optimizer", "gawao-smart-toc", "gawao-code-snippets", "gawao-lite-embed", "gawao-login-shield", "gawao-instant-search", "gawao-review-box", "gawao-interactive-blocks", "gawao-cookie-consent") } else { @($Product) }
 foreach ($t in $targets) {
     Build-ProductZip -Slug $t
 }

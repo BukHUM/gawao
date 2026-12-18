@@ -1,4 +1,4 @@
-# Gawao — WordPress Theme & 13-Plugin Suite
+# Gawao — WordPress Theme & 15-Plugin Suite
 
 [![License: GPL v2+](https://img.shields.io/badge/License-GPLv2%2B-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
 [![WordPress 6.0+](https://img.shields.io/badge/WordPress-6.0%2B-21759b.svg)](https://wordpress.org/)
@@ -7,19 +7,19 @@
 
 **Languages:** **English** · [ไทย](docs/README.th.md) · [Tiếng Việt](docs/README.vi.md) · [Deutsch](docs/README.de.md) · [Français](docs/README.fr.md) · [中文](docs/README.zh.md) · [Español](docs/README.es.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md)
 
-Official open-source repository for the **Gawao WordPress Suite** by **[gawao.com](https://gawao.com/en/)** — 14 fast, lightweight, zero-bloat WordPress products (`1 Theme + 13 Plugins`) unified under **Gawao Suite Dashboard** (install any single plugin to discover, 1-click install, and auto-update the entire suite right inside `wp-admin`).
+Official open-source repository for the **Gawao WordPress Suite** by **[gawao.com](https://gawao.com/en/)** — 16 fast, lightweight, zero-bloat WordPress products (`1 Theme + 15 Plugins`) unified under **Gawao Suite Dashboard** (install any single plugin to discover, 1-click install, and auto-update the entire suite right inside `wp-admin`).
 
-> 🚀 **Live Production Demo:** **[https://gawao.com/en/](https://gawao.com/en/)** runs on **Gawao Theme (`v1.3.1`)** and the **Gawao Suite** plugins across 9 languages (`TH`, `EN`, `VI`, `DE`, `FR`, `ZH`, `ES`, `JA`, `KO`) with `100%` Cloudflare Full-Page Edge Caching (`0` guest cookies).
+> 🚀 **Live Production Demo:** **[https://gawao.com/en/](https://gawao.com/en/)** runs on **Gawao Theme (`v1.3.2`)** and the **Gawao Suite** plugins across 9 languages (`TH`, `EN`, `VI`, `DE`, `FR`, `ZH`, `ES`, `JA`, `KO`) with `100%` Cloudflare Full-Page Edge Caching (`0` guest cookies).
 
 ---
 
-## Products in This Suite (14 Free GPLv2+ Releases)
+## Products in This Suite (16 Free GPLv2+ Releases)
 
 | Product | Type | Version | Highlights | Docs & Live Demo | Download |
 |---|---|---|---|---|---|
-| **[Gawao](wp-content/themes/gawao/)** | Theme | `1.3.1` | 9-language tech news & learning hub theme: 6-zone Magazine homepage (`1440px`), Lite YouTube player, Smart Floating TOC, Learning Path tracker, PWA, Dark Mode & Polylang | [Live Demo](https://gawao.com/en/) · [Guide](https://gawao.com/en/free-download-gawao-wordpress-theme-en/) | [Download ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-v1.3.1/gawao-v1.3.1.zip) |
+| **[Gawao](wp-content/themes/gawao/)** | Theme | `1.3.2` | 9-language tech news & learning hub theme: 6-zone Magazine homepage (`1440px`), Lite YouTube player, Smart Floating TOC, Learning Path tracker, PWA, Dark Mode & Polylang | [Live Demo](https://gawao.com/en/) · [Guide](https://gawao.com/en/free-download-gawao-wordpress-theme-en/) | [Download ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-v1.3.2/gawao-v1.3.2.zip) |
 | **[Gawao SEO Content Audit](wp-content/plugins/gawao-content-audit/)** | Plugin | `1.4.4` | Google Search Console index status & 28-day traffic across Posts & Pages, Smart 24h Re-inspect, Zombie URL detector, Google Indexing API batch submit & Gemini AI advisor | [Guide](https://gawao.com/en/free-gawao-seo-content-audit-wordpress-plugin-en/) | [Download ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.4.4/gawao-content-audit-v1.4.4.zip) |
-| **[Gawao Site Auditor](wp-content/plugins/gawao-site-auditor/)** | Plugin | `1.1.5` | 4-pillar site health audit: live Cloudflare Cache & TTFB probes, PageSpeed Insights, DB Autoload/Revisions cleanup, `6/6` Security Headers, Core Checksums, Error Log clear & Telegram alerts | [Guide](https://gawao.com/en/free-gawao-site-auditor-wordpress-plugin-en/) | [Download ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.1.5/gawao-site-auditor-v1.1.5.zip) |
+| **[Gawao Site Auditor](wp-content/plugins/gawao-site-auditor/)** | Plugin | `1.1.6` | 4-pillar site health audit: live Cloudflare Cache & TTFB probes, PageSpeed Insights, DB Autoload/Revisions cleanup, `6/6` Security Headers, Core Checksums, Error Log clear & Telegram alerts | [Guide](https://gawao.com/en/free-gawao-site-auditor-wordpress-plugin-en/) | [Download ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.1.6/gawao-site-auditor-v1.1.6.zip) |
 | **[Gawao User Avatar](wp-content/plugins/gawao-user-avatar/)** | Plugin | `1.0.1` | Zero-CDN local WebP user avatars, Vanilla JS drag-and-zoom square cropper, 1-click Gravatar GDPR disabler, Thai/CJK/Latin SVG initials & One User Avatar importer | [Free Tools Hub](https://gawao.com/en/free-tools/) | [Download ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-user-avatar-v1.0.1/gawao-user-avatar-v1.0.1.zip) |
 | **[Gawao Link Page](wp-content/plugins/gawao-link-page/)** | Plugin | `1.0.3` | 3-in-1 Visual WebP Resource Directory, `[gawao_bio]` Link-in-Bio Hub, and cookie-free `/go/<slug>` Click Analytics with async URL metadata auto-fetch & WP Links Page importer | [Free Tools Hub](https://gawao.com/en/free-tools/) | [Download ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-link-page-v1.0.3/gawao-link-page-v1.0.3.zip) |
 | **[Gawao Timeline](wp-content/plugins/gawao-timeline/)** | Plugin | `1.0.2` | Zero-bloat (`< 15 KB`) Vertical, Compact & Horizontal Roadmaps, unlimited groups, dynamic blog post mode (`source="posts"`), Gutenberg block, `ItemList` Schema & Cool Timeline importer | [Free Tools Hub](https://gawao.com/en/free-tools/) | [Download ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-timeline-v1.0.2/gawao-timeline-v1.0.2.zip) |
@@ -32,6 +32,7 @@ Official open-source repository for the **Gawao WordPress Suite** by **[gawao.co
 | **[Gawao Instant Search (Ctrl+K)](wp-content/plugins/gawao-instant-search/)** | Plugin | `1.0.0` | Docs-style `Ctrl+K` / `Cmd+K` Command Palette search powered by Polylang-sharded Static JSON indexes — `< 5 ms` instant results with `0` MySQL queries and `0` `admin-ajax` hits | [Free Tools Hub](https://gawao.com/en/free-tools/) | [Download ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-instant-search-v1.0.0/gawao-instant-search-v1.0.0.zip) |
 | **[Gawao Review Box & Specs Table](wp-content/plugins/gawao-review-box/)** | Plugin | `1.0.0` | Pure-CSS (`0 KB` JS) multi-axis Scorecard bars, Pros & Cons, Buy If / Skip If decision box, multi-product Comparison Matrix, Google Pros/Cons `Review` Schema & `Gawao Link Page` `/go/` picker | [Free Tools Hub](https://gawao.com/en/free-tools/) | [Download ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-review-box-v1.0.0/gawao-review-box-v1.0.0.zip) |
 | **[Gawao Interactive FAQ, Checklist & Quiz](wp-content/plugins/gawao-interactive-blocks/)** | Plugin | `1.0.0` | 3-in-1 engagement blocks (`8.86 KB`, zero cookies, `100% CF=HIT` safe): searchable FAQ Accordion + `FAQPage` JSON-LD, `localStorage` tutorial Checklists & Visual Product Finder Quiz Studio | [Free Tools Hub](https://gawao.com/en/free-tools/) | [Download ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-interactive-blocks-v1.0.0/gawao-interactive-blocks-v1.0.0.zip) |
+| **[Gawao Cookie Consent (GDPR & PDPA)](wp-content/plugins/gawao-cookie-consent/)** | Plugin | `1.0.0` | 100% self-hosted Thailand PDPA, EU/UK GDPR, CCPA/GPC & Google Consent Mode v2 (all 7 signals): Prior-consent Script/Iframe Blocker, 1-Click Cookie Scanner, Zero-PII Consent Audit Log (CSV), 7-Right DSAR Portal & 9-language copy (`0` guest cookies) | [Free Tools Hub](https://gawao.com/en/free-tools/) | [Download ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-cookie-consent-v1.0.0/gawao-cookie-consent-v1.0.0.zip) |
 
 > **Tip:** Download any single `.zip` from **[GitHub Releases](https://github.com/BukHUM/gawao/releases)** (not the green `Code → Download ZIP` button) and open **Gawao Suite → Suite Dashboard** in `wp-admin` to 1-click install, activate, or update all other Gawao products!
 
@@ -42,8 +43,8 @@ Official open-source repository for the **Gawao WordPress Suite** by **[gawao.co
 ### 1. Gawao WordPress Theme — 6-Zone Magazine Layout (Light & Dark Mode)
 ![1. Gawao WordPress Theme — 6-Zone Magazine Layout (Light & Dark Mode)](docs/screenshots/gawao-theme-light-dark.webp)
 
-### 2. Gawao Suite Dashboard — Unified 14-Product Hub & 1-Click Queue Updater
-![2. Gawao Suite Dashboard — Unified 14-Product Hub & 1-Click Queue Updater](docs/screenshots/gawao-suite-dashboard-en.webp)
+### 2. Gawao Suite Dashboard — Unified 16-Product Hub & 1-Click Queue Updater
+![2. Gawao Suite Dashboard — Unified 16-Product Hub & 1-Click Queue Updater](docs/screenshots/gawao-suite-dashboard-en.webp)
 
 ### 3. Gawao SEO Content Audit — Google Index Status, Zombie URLs & 28-Day GSC Traffic
 ![3. Gawao SEO Content Audit — Google Index Status, Zombie URLs & 28-Day GSC Traffic](docs/screenshots/gawao-content-audit-en.webp)
@@ -86,6 +87,9 @@ Official open-source repository for the **Gawao WordPress Suite** by **[gawao.co
 ### 15. Gawao Interactive FAQ, Checklist & Quiz — `FAQPage` Schema, `localStorage` Checklists & Quiz Studio
 ![15. Gawao Interactive FAQ, Checklist & Quiz — `FAQPage` Schema, `localStorage` Checklists & Quiz Studio](docs/screenshots/gawao-interactive-blocks-en.webp)
 
+### 16. Gawao Cookie Consent (GDPR & PDPA) — Google Consent Mode v2, Prior-Consent Script Blocker, CSV Audit Log & DSAR Portal
+![16. Gawao Cookie Consent (GDPR & PDPA) — Google Consent Mode v2, Prior-Consent Script Blocker, CSV Audit Log & DSAR Portal](docs/screenshots/gawao-cookie-consent-en.webp)
+
 ---
 
 ## API Requirements & Data Privacy (100% Self-Hosted & Zero Telemetry)
@@ -100,7 +104,7 @@ Every theme and plugin in **Gawao Suite** follows strict **100% Self-Hosted & Ze
 ## Installation & Unified Gawao Suite Dashboard
 
 1. Download any `.zip` package from **[GitHub Releases](https://github.com/BukHUM/gawao/releases)** and upload via **Appearance → Themes → Add New** or **Plugins → Add New → Upload Plugin**.
-2. Open **Gawao Suite → Suite Dashboard** in `wp-admin` to install, activate, or update any of the 14 suite products in 1 click (sequential queue with zero page-reload interruptions).
+2. Open **Gawao Suite → Suite Dashboard** in `wp-admin` to install, activate, or update any of the 16 suite products in 1 click (sequential queue with zero page-reload interruptions).
 3. **Native WordPress Auto-Updates:** Update alerts, **View version details** modals, and 1-click updates work natively via [`catalog.json`](catalog.json).
 
 ---

@@ -1,4 +1,4 @@
-# Gawao — 초경량 워드프레스 테마 & 13종 무료 플러그인 스위트
+# Gawao — 초경량 워드프레스 테마 & 15종 무료 플러그인 스위트
 
 [![License: GPL v2+](https://img.shields.io/badge/License-GPLv2%2B-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
 [![WordPress 6.0+](https://img.shields.io/badge/WordPress-6.0%2B-21759b.svg)](https://wordpress.org/)
@@ -7,19 +7,19 @@
 
 **Languages:** [English](../README.md) · [ไทย](README.th.md) · [Tiếng Việt](README.vi.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [中文](README.zh.md) · [Español](README.es.md) · [日本語](README.ja.md) · **한국어**
 
-**[gawao.com](https://gawao.com/en/)** 에서 개발한 **Gawao WordPress Suite** 공식 오픈소스 저장소입니다. **1개 테마 + 13종 고성능 플러그인**을 통합 대시보드 **Gawao Suite Dashboard** 에서 원클릭으로 설치하고 자동 업데이트할 수 있습니다 (방문자 쿠키 0개, Cloudflare 엣지 캐시 100% 호환).
+**[gawao.com](https://gawao.com/en/)** 에서 개발한 **Gawao WordPress Suite** 공식 오픈소스 저장소입니다. **1개 테마 + 15종 고성능 플러그인**을 통합 대시보드 **Gawao Suite Dashboard** 에서 원클릭으로 설치하고 자동 업데이트할 수 있습니다 (방문자 쿠키 0개, Cloudflare 엣지 캐시 100% 호환).
 
-> 🚀 **라이브 데모:** **[https://gawao.com/en/](https://gawao.com/en/)** 은 본 저장소의 **Gawao Theme (`v1.3.1`)** 및 플러그인 스위트로 운영되고 있습니다.
+> 🚀 **라이브 데모:** **[https://gawao.com/en/](https://gawao.com/en/)** 은 본 저장소의 **Gawao Theme (`v1.3.2`)** 및 플러그인 스위트로 운영되고 있습니다.
 
 ---
 
-## 전체 14종 제품 목록 (100% 무료 · GPLv2+)
+## 전체 16종 제품 목록 (100% 무료 · GPLv2+)
 
 | 제품명 | 유형 | 버전 | 핵심 기능 | 문서 및 데모 | 다운로드 |
 |---|---|---|---|---|---|
-| **[Gawao](../wp-content/themes/gawao/)** | 테마 | `1.3.1` | 9-language tech news & learning hub theme: 6-zone Magazine homepage (`1440px`), Lite YouTube player, Smart Floating TOC, Learning Path tracker, PWA, Dark Mode & Polylang | [Live Demo](https://gawao.com/en/) · [Guide](https://gawao.com/en/free-download-gawao-wordpress-theme-en/) | [ZIP 다운로드](https://github.com/BukHUM/gawao/releases/download/gawao-v1.3.1/gawao-v1.3.1.zip) |
+| **[Gawao](../wp-content/themes/gawao/)** | 테마 | `1.3.2` | 9-language tech news & learning hub theme: 6-zone Magazine homepage (`1440px`), Lite YouTube player, Smart Floating TOC, Learning Path tracker, PWA, Dark Mode & Polylang | [Live Demo](https://gawao.com/en/) · [Guide](https://gawao.com/en/free-download-gawao-wordpress-theme-en/) | [ZIP 다운로드](https://github.com/BukHUM/gawao/releases/download/gawao-v1.3.2/gawao-v1.3.2.zip) |
 | **[Gawao SEO Content Audit](../wp-content/plugins/gawao-content-audit/)** | 플러그인 | `1.4.4` | Google Search Console index status & 28-day traffic across Posts & Pages, Smart 24h Re-inspect, Zombie URL detector, Google Indexing API batch submit & Gemini AI advisor | [Guide](https://gawao.com/en/free-gawao-seo-content-audit-wordpress-plugin-en/) | [ZIP 다운로드](https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.4.4/gawao-content-audit-v1.4.4.zip) |
-| **[Gawao Site Auditor](../wp-content/plugins/gawao-site-auditor/)** | 플러그인 | `1.1.5` | 4-pillar site health audit: live Cloudflare Cache & TTFB probes, PageSpeed Insights, DB Autoload/Revisions cleanup, `6/6` Security Headers, Core Checksums, Error Log clear & Telegram alerts | [Guide](https://gawao.com/en/free-gawao-site-auditor-wordpress-plugin-en/) | [ZIP 다운로드](https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.1.5/gawao-site-auditor-v1.1.5.zip) |
+| **[Gawao Site Auditor](../wp-content/plugins/gawao-site-auditor/)** | 플러그인 | `1.1.6` | 4-pillar site health audit: live Cloudflare Cache & TTFB probes, PageSpeed Insights, DB Autoload/Revisions cleanup, `6/6` Security Headers, Core Checksums, Error Log clear & Telegram alerts | [Guide](https://gawao.com/en/free-gawao-site-auditor-wordpress-plugin-en/) | [ZIP 다운로드](https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.1.6/gawao-site-auditor-v1.1.6.zip) |
 | **[Gawao User Avatar](../wp-content/plugins/gawao-user-avatar/)** | 플러그인 | `1.0.1` | Zero-CDN local WebP user avatars, Vanilla JS drag-and-zoom square cropper, 1-click Gravatar GDPR disabler, Thai/CJK/Latin SVG initials & One User Avatar importer | [Free Tools Hub](https://gawao.com/en/free-tools/) | [ZIP 다운로드](https://github.com/BukHUM/gawao/releases/download/gawao-user-avatar-v1.0.1/gawao-user-avatar-v1.0.1.zip) |
 | **[Gawao Link Page](../wp-content/plugins/gawao-link-page/)** | 플러그인 | `1.0.3` | 3-in-1 Visual WebP Resource Directory, `[gawao_bio]` Link-in-Bio Hub, and cookie-free `/go/<slug>` Click Analytics with async URL metadata auto-fetch & WP Links Page importer | [Free Tools Hub](https://gawao.com/en/free-tools/) | [ZIP 다운로드](https://github.com/BukHUM/gawao/releases/download/gawao-link-page-v1.0.3/gawao-link-page-v1.0.3.zip) |
 | **[Gawao Timeline](../wp-content/plugins/gawao-timeline/)** | 플러그인 | `1.0.2` | Zero-bloat (`< 15 KB`) Vertical, Compact & Horizontal Roadmaps, unlimited groups, dynamic blog post mode (`source="posts"`), Gutenberg block, `ItemList` Schema & Cool Timeline importer | [Free Tools Hub](https://gawao.com/en/free-tools/) | [ZIP 다운로드](https://github.com/BukHUM/gawao/releases/download/gawao-timeline-v1.0.2/gawao-timeline-v1.0.2.zip) |
@@ -32,6 +32,7 @@
 | **[Gawao Instant Search (Ctrl+K)](../wp-content/plugins/gawao-instant-search/)** | 플러그인 | `1.0.0` | Docs-style `Ctrl+K` / `Cmd+K` Command Palette search powered by Polylang-sharded Static JSON indexes — `< 5 ms` instant results with `0` MySQL queries and `0` `admin-ajax` hits | [Free Tools Hub](https://gawao.com/en/free-tools/) | [ZIP 다운로드](https://github.com/BukHUM/gawao/releases/download/gawao-instant-search-v1.0.0/gawao-instant-search-v1.0.0.zip) |
 | **[Gawao Review Box & Specs Table](../wp-content/plugins/gawao-review-box/)** | 플러그인 | `1.0.0` | Pure-CSS (`0 KB` JS) multi-axis Scorecard bars, Pros & Cons, Buy If / Skip If decision box, multi-product Comparison Matrix, Google Pros/Cons `Review` Schema & `Gawao Link Page` `/go/` picker | [Free Tools Hub](https://gawao.com/en/free-tools/) | [ZIP 다운로드](https://github.com/BukHUM/gawao/releases/download/gawao-review-box-v1.0.0/gawao-review-box-v1.0.0.zip) |
 | **[Gawao Interactive FAQ, Checklist & Quiz](../wp-content/plugins/gawao-interactive-blocks/)** | 플러그인 | `1.0.0` | 3-in-1 engagement blocks (`8.86 KB`, zero cookies, `100% CF=HIT` safe): searchable FAQ Accordion + `FAQPage` JSON-LD, `localStorage` tutorial Checklists & Visual Product Finder Quiz Studio | [Free Tools Hub](https://gawao.com/en/free-tools/) | [ZIP 다운로드](https://github.com/BukHUM/gawao/releases/download/gawao-interactive-blocks-v1.0.0/gawao-interactive-blocks-v1.0.0.zip) |
+| **[Gawao Cookie Consent (GDPR & PDPA)](../wp-content/plugins/gawao-cookie-consent/)** | 플러그인 | `1.0.0` | 100% self-hosted Thailand PDPA, EU/UK GDPR, CCPA/GPC & Google Consent Mode v2 (all 7 signals): Prior-consent Script/Iframe Blocker, 1-Click Cookie Scanner, Zero-PII Consent Audit Log (CSV), 7-Right DSAR Portal & 9-language copy (`0` guest cookies) | [Free Tools Hub](https://gawao.com/en/free-tools/) | [ZIP 다운로드](https://github.com/BukHUM/gawao/releases/download/gawao-cookie-consent-v1.0.0/gawao-cookie-consent-v1.0.0.zip) |
 
 > **팁:** **[GitHub Releases](https://github.com/BukHUM/gawao/releases)** 에서 플러그인 하나만 설치하면 `wp-admin` 의 **Gawao Suite → Suite Dashboard** 에서 나머지 모든 플러그인과 테마를 원클릭으로 설치할 수 있습니다!
 
@@ -42,8 +43,8 @@
 ### 1. Gawao WordPress Theme — 6-Zone Magazine Layout (Light & Dark Mode)
 ![1. Gawao WordPress Theme — 6-Zone Magazine Layout (Light & Dark Mode)](screenshots/gawao-theme-light-dark.webp)
 
-### 2. Gawao Suite Dashboard — Unified 14-Product Hub & 1-Click Queue Updater
-![2. Gawao Suite Dashboard — Unified 14-Product Hub & 1-Click Queue Updater](screenshots/gawao-suite-dashboard-ko.webp)
+### 2. Gawao Suite Dashboard — Unified 16-Product Hub & 1-Click Queue Updater
+![2. Gawao Suite Dashboard — Unified 16-Product Hub & 1-Click Queue Updater](screenshots/gawao-suite-dashboard-ko.webp)
 
 ### 3. Gawao SEO Content Audit — Google Index Status, Zombie URLs & 28-Day GSC Traffic
 ![3. Gawao SEO Content Audit — Google Index Status, Zombie URLs & 28-Day GSC Traffic](screenshots/gawao-content-audit-ko.webp)
@@ -86,6 +87,9 @@
 ### 15. Gawao Interactive FAQ, Checklist & Quiz — `FAQPage` Schema, `localStorage` Checklists & Quiz Studio
 ![15. Gawao Interactive FAQ, Checklist & Quiz — `FAQPage` Schema, `localStorage` Checklists & Quiz Studio](screenshots/gawao-interactive-blocks-ko.webp)
 
+### 16. Gawao Cookie Consent (GDPR & PDPA) — Google Consent Mode v2, Prior-Consent Script Blocker, CSV Audit Log & DSAR Portal
+![16. Gawao Cookie Consent (GDPR & PDPA) — Google Consent Mode v2, Prior-Consent Script Blocker, CSV Audit Log & DSAR Portal](screenshots/gawao-cookie-consent-ko.webp)
+
 ---
 
 ## 데이터 프라이버시 및 성능 (100% 자체 호스팅 & 제로 텔레메트리)
@@ -98,7 +102,7 @@
 ## 설치 및 자동 업데이트
 
 1. **[GitHub Releases](https://github.com/BukHUM/gawao/releases)** 에서 `.zip` 파일을 받아 워드프레스 관리자에서 업로드합니다.
-2. **Gawao Suite → Suite Dashboard** 에서 14종 전체 제품을 새로고침 끊김 없이 원클릭 설치·업데이트합니다.
+2. **Gawao Suite → Suite Dashboard** 에서 16종 전체 제품을 새로고침 끊김 없이 원클릭 설치·업데이트합니다.
 3. [`catalog.json`](../catalog.json) 기반으로 워드프레스 기본 업데이트 알림을 지원합니다.
 
 ---

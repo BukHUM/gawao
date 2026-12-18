@@ -1,4 +1,4 @@
-# Gawao — ชุดธีมและปลั๊กอิน WordPress แจกฟรีครบวงจร (14 รายการ)
+# Gawao — ชุดธีมและปลั๊กอิน WordPress แจกฟรีครบวงจร (16 รายการ)
 
 [![License: GPL v2+](https://img.shields.io/badge/License-GPLv2%2B-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
 [![WordPress 6.0+](https://img.shields.io/badge/WordPress-6.0%2B-21759b.svg)](https://wordpress.org/)
@@ -7,19 +7,19 @@
 
 **Languages:** [English](../README.md) · **ไทย** · [Tiếng Việt](README.vi.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [中文](README.zh.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-คลังซอร์สโค้ดทางการของชุด **Gawao WordPress Suite** พัฒนาและใช้งานจริงบน **[gawao.com](https://gawao.com/)** รวม **1 ธีม + 13 ปลั๊กอิน** สายความเร็วสูง โค้ดเบา ไม่สร้างคุกกี้กวน Cloudflare Cache มาพร้อมระบบ **Gawao Suite Dashboard** (ติดตั้งเพียงตัวเดียวจะมีเมนูกลางให้กดติดตั้งและอัปเดตตัวอื่นทั้งชุดในคลิกเดียว)
+คลังซอร์สโค้ดทางการของชุด **Gawao WordPress Suite** พัฒนาและใช้งานจริงบน **[gawao.com](https://gawao.com/)** รวม **1 ธีม + 15 ปลั๊กอิน** สายความเร็วสูง โค้ดเบา ไม่สร้างคุกกี้กวน Cloudflare Cache มาพร้อมระบบ **Gawao Suite Dashboard** (ติดตั้งเพียงตัวเดียวจะมีเมนูกลางให้กดติดตั้งและอัปเดตตัวอื่นทั้งชุดในคลิกเดียว)
 
-> 🚀 **เว็บใช้งานจริง (Live Demo):** **[https://gawao.com/](https://gawao.com/)** รันด้วย **Gawao Theme (`v1.3.1`)** และชุดปลั๊กอินในคลังนี้ครบ 9 ภาษา (`TH, EN, VI, DE, FR, ZH, ES, JA, KO`)
+> 🚀 **เว็บใช้งานจริง (Live Demo):** **[https://gawao.com/](https://gawao.com/)** รันด้วย **Gawao Theme (`v1.3.2`)** และชุดปลั๊กอินในคลังนี้ครบ 9 ภาษา (`TH, EN, VI, DE, FR, ZH, ES, JA, KO`)
 
 ---
 
-## ธีมและปลั๊กอินทั้งหมดในชุดนี้ (14 รายการ · ฟรี 100% GPLv2+)
+## ธีมและปลั๊กอินทั้งหมดในชุดนี้ (16 รายการ · ฟรี 100% GPLv2+)
 
 | ชื่อสินค้า | ประเภท | เวอร์ชัน | จุดเด่นหลัก | คู่มือ & เดโม | ดาวน์โหลด |
 |---|---|---|---|---|---|
-| **[Gawao](../wp-content/themes/gawao/)** | ธีม (Theme) | `1.3.1` | ธีมข่าวไอทีและ Learning Hub รองรับ 9 ภาษา: หน้าแรก Magazine 6 โซน (`1440px`), Lite YouTube, สารบัญลอย, ระบบจำความคืบหน้าซีรีส์, PWA, Dark Mode และ Polylang | [Live Demo](https://gawao.com/) · [Guide](https://gawao.com/free-download-gawao-wordpress-theme/) | [ดาวน์โหลด ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-v1.3.1/gawao-v1.3.1.zip) |
+| **[Gawao](../wp-content/themes/gawao/)** | ธีม (Theme) | `1.3.2` | ธีมข่าวไอทีและ Learning Hub รองรับ 9 ภาษา: หน้าแรก Magazine 6 โซน (`1440px`), Lite YouTube, สารบัญลอย, ระบบจำความคืบหน้าซีรีส์, PWA, Dark Mode และ Polylang | [Live Demo](https://gawao.com/) · [Guide](https://gawao.com/free-download-gawao-wordpress-theme/) | [ดาวน์โหลด ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-v1.3.2/gawao-v1.3.2.zip) |
 | **[Gawao SEO Content Audit](../wp-content/plugins/gawao-content-audit/)** | ปลั๊กอิน (Plugin) | `1.4.4` | เช็กสถานะ Google Index และทราฟฟิก 28 วันทั้ง Posts & Pages, ตรวจซ้ำหน้ายังไม่ติด Index อัตโนมัติทุก 24 ชม., ส่ง Google Indexing API และคำแนะนำจาก Gemini AI | [Guide](https://gawao.com/free-gawao-seo-content-audit-wordpress-plugin/) | [ดาวน์โหลด ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-content-audit-v1.4.4/gawao-content-audit-v1.4.4.zip) |
-| **[Gawao Site Auditor](../wp-content/plugins/gawao-site-auditor/)** | ปลั๊กอิน (Plugin) | `1.1.5` | ตรวจสุขภาพเว็บ 4 เสาหลัก: ยิงเช็ก Cloudflare Cache & TTFB, ล้าง DB Autoload/Revisions/Error Log คลิกเดียว, Security Headers `6/6`, Core Checksums และแจ้งเตือน Telegram | [Guide](https://gawao.com/free-gawao-site-auditor-wordpress-plugin/) | [ดาวน์โหลด ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.1.5/gawao-site-auditor-v1.1.5.zip) |
+| **[Gawao Site Auditor](../wp-content/plugins/gawao-site-auditor/)** | ปลั๊กอิน (Plugin) | `1.1.6` | ตรวจสุขภาพเว็บ 4 เสาหลัก: ยิงเช็ก Cloudflare Cache & TTFB, ล้าง DB Autoload/Revisions/Error Log คลิกเดียว, Security Headers `6/6`, Core Checksums และแจ้งเตือน Telegram | [Guide](https://gawao.com/free-gawao-site-auditor-wordpress-plugin/) | [ดาวน์โหลด ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-site-auditor-v1.1.6/gawao-site-auditor-v1.1.6.zip) |
 | **[Gawao User Avatar](../wp-content/plugins/gawao-user-avatar/)** | ปลั๊กอิน (Plugin) | `1.0.1` | รูปโปรไฟล์ WebP ในเซิร์ฟเวอร์ไม่ง้อ CDN, ตัวครอปจัตุรัสซูม-ลากได้, ปิด Gravatar ตาม GDPR, สร้างอวาตาร์ตัวอักษร SVG ไทย/จีน/อังกฤษ และนำเข้าจาก One User Avatar | [Free Tools Hub](https://gawao.com/free-tools-th/) | [ดาวน์โหลด ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-user-avatar-v1.0.1/gawao-user-avatar-v1.0.1.zip) |
 | **[Gawao Link Page](../wp-content/plugins/gawao-link-page/)** | ปลั๊กอิน (Plugin) | `1.0.3` | 3-in-1 สมุดรวมเว็บพร้อมแคปภาพปก WebP อัตโนมัติ, หน้า `[gawao_bio]` Link-in-Bio และระบบนับยอดคลิกลิงก์สั้น `/go/<slug>` ไร้คุกกี้ พร้อมนำเข้าจาก WP Links Page | [Free Tools Hub](https://gawao.com/free-tools-th/) | [ดาวน์โหลด ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-link-page-v1.0.3/gawao-link-page-v1.0.3.zip) |
 | **[Gawao Timeline](../wp-content/plugins/gawao-timeline/)** | ปลั๊กอิน (Plugin) | `1.0.2` | ไทม์ไลน์แนวตั้ง กะทัดรัด และแนวนอน (Roadmap) เบาพิเศษ `< 15 KB` ไร้ jQuery/FontAwesome, ดึงโพสต์อัตโนมัติ, Gutenberg Block, `ItemList` Schema และนำเข้าจาก Cool Timeline | [Free Tools Hub](https://gawao.com/free-tools-th/) | [ดาวน์โหลด ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-timeline-v1.0.2/gawao-timeline-v1.0.2.zip) |
@@ -32,6 +32,7 @@
 | **[Gawao Instant Search (Ctrl+K)](../wp-content/plugins/gawao-instant-search/)** | ปลั๊กอิน (Plugin) | `1.0.0` | หน้าต่างค้นหาทันสมัย `Ctrl+K` สไตล์เว็บ Docs ใช้ไฟล์ Static JSON แยกตามภาษา Polylang ค้นหาไวระดับ `< 5 ms` รองรับไทย/เวียดนาม/CJK โดยไม่ยิง MySQL หรือ `admin-ajax.php` เลยแม้แต่ครั้งเดียว | [Free Tools Hub](https://gawao.com/free-tools-th/) | [ดาวน์โหลด ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-instant-search-v1.0.0/gawao-instant-search-v1.0.0.zip) |
 | **[Gawao Review Box & Specs Table](../wp-content/plugins/gawao-review-box/)** | ปลั๊กอิน (Plugin) | `1.0.0` | กล่องสรุปคะแนนรีวิวหลายแกน (`0 KB` JS), ข้อดี/ข้อสังเกต, เหมาะกับใคร/ข้ามไปก่อนถ้า, ตารางเทียบหลายรุ่น, Google Pros/Cons `Review` Schema และเชื่อมลิงก์ `/go/` ของ `Gawao Link Page` ในคลิกเดียว | [Free Tools Hub](https://gawao.com/free-tools-th/) | [ดาวน์โหลด ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-review-box-v1.0.0/gawao-review-box-v1.0.0.zip) |
 | **[Gawao Interactive FAQ, Checklist & Quiz](../wp-content/plugins/gawao-interactive-blocks/)** | ปลั๊กอิน (Plugin) | `1.0.0` | บล็อกเพิ่มการมีส่วนร่วม 3-in-1 (`8.86 KB` ไร้คุกกี้ ไม่พังแคช Cloudflare): กล่อง FAQ Accordion ค้นหาได้พร้อม `FAQPage` Schema, เช็กลิสต์จำความคืบหน้าใน `localStorage` และสตูดิโอสร้าง Quiz แนะนำสินค้า | [Free Tools Hub](https://gawao.com/free-tools-th/) | [ดาวน์โหลด ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-interactive-blocks-v1.0.0/gawao-interactive-blocks-v1.0.0.zip) |
+| **[Gawao Cookie Consent (GDPR & PDPA)](../wp-content/plugins/gawao-cookie-consent/)** | ปลั๊กอิน (Plugin) | `1.0.0` | ระบบจัดการความยินยอมคุกกี้ พ.ร.บ. PDPA ไทย + EU GDPR + CCPA/GPC และ Google Consent Mode v2 (ครบ 7 สัญญาณ): บล็อกสคริปต์ก่อนได้รับอนุญาต, สแกนคุกกี้ใน 1 คลิก, บันทึกหลักฐานนิรนามส่งออก CSV, ฟอร์มสิทธิเจ้าของข้อมูล DSAR 7 สิทธิ แปลอัตโนมัติ 9 ภาษา (`0` คุกกี้กวนแคช) | [Free Tools Hub](https://gawao.com/free-tools-th/) | [ดาวน์โหลด ZIP](https://github.com/BukHUM/gawao/releases/download/gawao-cookie-consent-v1.0.0/gawao-cookie-consent-v1.0.0.zip) |
 
 > **คำแนะนำ:** ดาวน์โหลดไฟล์ `.zip` จากตารางด้านบนหรือหน้า **[GitHub Releases](https://github.com/BukHUM/gawao/releases)** เสมอ (อย่ากดปุ่มสีเขียว `Code → Download ZIP`) หลังลงตัวแรกแล้วเปิดเมนู **Gawao Suite → Suite Dashboard** เพื่อติดตั้งตัวอื่นในชุดได้ในคลิกเดียว
 
@@ -42,8 +43,8 @@
 ### 1. Gawao WordPress Theme — 6-Zone Magazine Layout (Light & Dark Mode)
 ![1. Gawao WordPress Theme — 6-Zone Magazine Layout (Light & Dark Mode)](screenshots/gawao-theme-light-dark.webp)
 
-### 2. Gawao Suite Dashboard — Unified 14-Product Hub & 1-Click Queue Updater
-![2. Gawao Suite Dashboard — Unified 14-Product Hub & 1-Click Queue Updater](screenshots/gawao-suite-dashboard-th.webp)
+### 2. Gawao Suite Dashboard — Unified 16-Product Hub & 1-Click Queue Updater
+![2. Gawao Suite Dashboard — Unified 16-Product Hub & 1-Click Queue Updater](screenshots/gawao-suite-dashboard-th.webp)
 
 ### 3. Gawao SEO Content Audit — Google Index Status, Zombie URLs & 28-Day GSC Traffic
 ![3. Gawao SEO Content Audit — Google Index Status, Zombie URLs & 28-Day GSC Traffic](screenshots/gawao-content-audit-th.webp)
@@ -86,6 +87,9 @@
 ### 15. Gawao Interactive FAQ, Checklist & Quiz — `FAQPage` Schema, `localStorage` Checklists & Quiz Studio
 ![15. Gawao Interactive FAQ, Checklist & Quiz — `FAQPage` Schema, `localStorage` Checklists & Quiz Studio](screenshots/gawao-interactive-blocks-th.webp)
 
+### 16. Gawao Cookie Consent (GDPR & PDPA) — Google Consent Mode v2, Prior-Consent Script Blocker, CSV Audit Log & DSAR Portal
+![16. Gawao Cookie Consent (GDPR & PDPA) — Google Consent Mode v2, Prior-Consent Script Blocker, CSV Audit Log & DSAR Portal](screenshots/gawao-cookie-consent-th.webp)
+
 ---
 
 ## ความเป็นส่วนตัวของข้อมูล & ประสิทธิภาพ (100% Self-Hosted & Zero Telemetry)
@@ -100,7 +104,7 @@
 ## วิธีติดตั้ง & ระบบอัปเดตอัตโนมัติ (Gawao Suite Dashboard)
 
 1. ดาวน์โหลดไฟล์ `.zip` จาก **[GitHub Releases](https://github.com/BukHUM/gawao/releases)** แล้วอัปโหลดผ่านหน้า **ปลั๊กอิน → เพิ่มปลั๊กอินใหม่ → อัปโหลดปลั๊กอิน** (หรือหน้าธีม)
-2. เปิดเมนู **Gawao Suite → Suite Dashboard** เพื่อกดติดตั้ง เปิดใช้งาน หรืออัปเดตสินค้าทั้ง 14 ตัวแบบคิวต่อเนื่องโดยไม่รีเฟรชหน้าขัดจังหวะ
+2. เปิดเมนู **Gawao Suite → Suite Dashboard** เพื่อกดติดตั้ง เปิดใช้งาน หรืออัปเดตสินค้าทั้ง 16 ตัวแบบคิวต่อเนื่องโดยไม่รีเฟรชหน้าขัดจังหวะ
 3. **รองรับ Auto-Update ในหลังบ้าน WordPress:** เชื่อมต่อกับ [`catalog.json`](../catalog.json) แจ้งเตือนเวอร์ชันใหม่พร้อมพรีวิวรายละเอียดอัตโนมัติ
 
 ---
